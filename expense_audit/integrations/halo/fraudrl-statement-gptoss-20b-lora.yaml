@@ -1,0 +1,131 @@
+# Async GRPO with environments: gpt-oss-20b at low reasoning learns the full-context statement audit.
+#
+# DRAFT, NOT YET RUN ON GPUS. Derived from Halo's
+# examples/grpo/environmental/gptoss/vllm/gptoss-20b-code-contests-lora-ep1.yaml (competition branch, f08583f),
+# with the code-contests environment, tools, judge and reasoning-length economy removed.
+# Lines marked GUESS are starting values to tune; lines marked FROM RECIPE are copied because Halo's
+# gpt-oss guide (agent-docs/models/gpt-oss.md) says RL on this family needs them.
+#
+# Base model at this setting (60 test statements, OpenRouter, low reasoning): F1 0.384, about 475 tokens a reply.
+#
+# Hardware: 2 Blackwell GPUs on one machine (1 trainer + 1 vLLM server). Blackwell because this recipe
+# needs flash_attention_4; on Hopper (H100/H200) pass --attn_implementation=eager, which holds the full
+# attention matrix and limits row length. Halo's Modal guide has no recipe for environmental GRPO (the
+# rollout server needs its own container), so use a VM where docker compose runs.
+#
+# Data (from the fraudrl checkout):
+#   python integrations/halo/build_dataset.py --out data/halo --train 2000 --test 200
+#
+# Server (from the Halo checkout; GPU 1; see docker-compose.vllm.yml and agent-docs/infrastructure/rollout-servers.md):
+#   VLLM_MODEL=unsloth/gpt-oss-20b-BF16 VLLM_CUDA_DEVICES=1 VLLM_ENABLE_R3=1 \
+#   VLLM_CHAT_TEMPLATE=/jinja-templates/gpt-oss/gpt-oss-harmony.jinja \
+#   VLLM_REASONING_PARSER_PLUGIN=/opt/gpt_oss_reasoning_parser.py VLLM_REASONING_PARSER=openai_gptoss \
+#   VLLM_TOOL_CALLING_FLAGS= HALO_SCRATCH=<large volume> \
+#     docker compose -f docker-compose.vllm.yml up -d vllm-server
+#   whitehalo probe-server http://127.0.0.1:8000
+#
+# Trainer (from the Halo checkout; GPU 0):
+#   PYTHONPATH=<fraudrl>/integrations/halo:<fraudrl>:$PYTHONPATH CUDA_VISIBLE_DEVICES=0 DIST_NCCL_TIMEOUT_MINUTES=60 \
+#     torchrun --nproc_per_node=1 <fraudrl>/integrations/halo/train_fraudrl.py <this file>
+#
+# Smoke test first: add --max_steps=2 --eval_strategy=no --report_to=none and 16 training rows.
+
+# --- Model ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16   # FROM RECIPE: on-policy RL serves the BF16 checkpoint, not the MXFP4 release
+attn_implementation: flash_attention_4          # FROM RECIPE: carries the live attention sinks
+reset_sinks: false                              # FROM RECIPE: sinks stay frozen and equal to the server's
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja   # FROM RECIPE: must be the file the server uses
+force_chat_template: true
+moe_balancing: none                             # FROM RECIPE: required for on-policy RL
+
+# --- LoRA ---
+# Attention only. Halo's recipe also adapts the expert projections at r=64 and fully trains the
+# embeddings; start smaller and add those only if this plateaus.
+use_peft: true
+lora_r: 16                 # GUESS: the Fireworks run that learned this task used rank 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+lora_task_type: CAUSAL_LM
+
+# --- Environment ---
+environment_type: fraudrl_statement   # registered by train_fraudrl.py: whole statement in the prompt, no tools
+max_turns: 2                          # the answer, plus one retry after a length cut
+environment_kwargs:
+  reasoning_effort: low               # rendered by the harmony template; the setting the probe measured
+rewards:
+  - source: environment               # F1 over (txn_id, flag) findings, logged as reward/objective
+  # White Circle term for the hidden-instruction cases, once those exist:
+  # - {source: whitecircle, name: policy, weight: 0.5, environment_id: <id>, view: final}
+
+# --- Dataset ---
+dataset:
+- ./data/halo/full/train.jsonl
+test_size: 0.03                       # 60 of 2,000 rows held out for in-training eval; the real test set is data/halo/full/test.jsonl
+context_fields: [difficulty]          # splits the logged metrics by difficulty
+max_prompt_length: null
+
+# --- Rollout server ---
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 180.0
+request_timeout: 300.0
+episode_timeout: 900.0
+enable_prefetch: false
+rollout_actor_budget: 32
+max_concurrent_rollouts: 32
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 4096              # per turn; the base model's replies at low reasoning average about 475 tokens
+rollout_max_episode_tokens: 6144
+
+# --- GRPO objective (FROM RECIPE unless marked) ---
+num_generations: 8                    # GUESS: as in the Fireworks run
+num_generations_eval: 1
+use_chunked_grpo_logprobs: true       # required for gpt-oss (about 201k vocabulary)
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true          # skip statements whose 8 attempts all scored the same
+balance_token_mass: true
+top_entropy_quantile: 1.0
+routing_replay: rollout               # needs VLLM_ENABLE_R3=1 on the server
+mask_truncated_completions: false     # a cut-off reply is a real failure and should be learned from
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 32
+gradient_accumulation_steps: 32       # GUESS: 4 statements x 8 attempts per optimizer step; must divide by num_generations
+max_steps: 60                         # GUESS: the Fireworks run converged in 11 steps on a different model
+learning_rate: 1.0e-05                # GUESS: Halo's gpt-oss LoRA recipe uses 3e-6 at r=64; sweep 3e-6, 1e-5, 3e-5
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing_kwargs:
+  use_reentrant: true                 # FROM RECIPE: MoE runs reentrant gradient checkpointing
+fp32_grad_reduce: true
+
+# --- Eval ---
+eval_strategy: steps
+eval_steps: 10
+eval_on_start: true                   # score the base model before any update
+
+# --- Output and logging ---
+output_dir: checkpoints/fraudrl-statement-gptoss-20b-lora
+save_steps: 10
+save_total_limit: 6
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+save_completions: true                # trajectories are part of the submission
+report_to: wandb

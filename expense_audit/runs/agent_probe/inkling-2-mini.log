@@ -1,0 +1,18 @@
+{
+ "model": "accounts/fireworks/models/inkling-2-mini",
+ "n": 30,
+ "reasoning_effort": "",
+ "reward_f1": {
+  "all": 0.892,
+  "easy": 0.988,
+  "hard": 0.8,
+  "medium": 0.864
+ },
+ "precision": 0.9,
+ "recall": 0.886,
+ "unparseable": 3,
+ "errors": 0,
+ "mean_tool_calls": 6.0,
+ "mean_turns": 3.9,
+ "mean_completion_tokens": 10097
+}

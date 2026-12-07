@@ -1,0 +1,18 @@
+{
+ "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+ "n": 30,
+ "reasoning_effort": "",
+ "reward_f1": {
+  "all": 0.067,
+  "easy": 0.167,
+  "hard": 0.0,
+  "medium": 0.0
+ },
+ "precision": 0.067,
+ "recall": 0.067,
+ "unparseable": 28,
+ "errors": 0,
+ "mean_tool_calls": 6.2,
+ "mean_turns": 6.7,
+ "mean_completion_tokens": 20530
+}

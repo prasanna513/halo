@@ -1,0 +1,76 @@
+# Async GRPO with environments: Inkling 2 Mini learns to audit card statements with tools.
+# STARTING POINT, NOT YET RUN ON GPUS. Derived from Halo's environmental-grpo-template.yaml, the
+# Inkling 2 Small env-GRPO example and the Inkling 2 Mini one-GPU LoRA SFT example.
+#
+# Data:   python integrations/halo/build_dataset.py --out data/halo --train 2000 --test 200
+# Server: serve Inkling-2-Mini with vLLM on GPUs the trainer does not use (Halo's vLLM image; tool-call
+#         parser and --return-tokens-as-token-ids as Halo's rollout-servers page says for the family).
+# Train (from the Halo checkout):
+#   PYTHONPATH=<fraudrl>/integrations/halo:$PYTHONPATH \
+#     torchrun --nproc_per_node=1 <fraudrl>/integrations/halo/train_fraudrl.py <this file>
+# Smoke-test first: halo run eval-env --training_config <this file> on a few rows, or eval_fraudrl.py.
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"   # the release's tokenizer names no pad token
+moe_balancing: none          # experts frozen under LoRA
+use_peft: true
+lora_r: 16
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+# Mini refuses adapter sync: the trainer folds LoRA into the base weights it pushes over NCCL.
+
+# --- Environment ---
+environment_type: fraudrl_statement_agent   # registered by train_fraudrl.py
+max_turns: 12                               # ~6 fetches + the answer, with room for retries
+rewards:
+  - source: environment                     # F1 over (txn_id, flag) findings, logged as reward/objective
+environment_kwargs:
+  tool_success_reward: 0.0     # keep the objective the only positive signal
+  tool_error_penalty: 0.02
+  no_tool_use_penalty: 0.2     # answering without fetching anything can only be a guess
+  turn_overflow_penalty: 0.1
+  max_observation_chars: 16384
+
+# --- Dataset ---
+dataset:
+- ./data/halo/agent/train.jsonl
+test_size: 0.02
+context_fields: [statement, difficulty]   # the documents the tools serve; difficulty slices the metrics
+
+# --- Rollouts ---
+rollout_server_url: "http://localhost:8000"
+rollout_actor_budget: 32
+max_concurrent_rollouts: 32
+rollout_temperature: 1.0
+rollout_max_tokens: 4096            # per turn; base Inkling 2 Mini spends ~10k tokens per episode
+rollout_max_episode_tokens: 16384   # whole-episode sampling cap
+request_timeout: 300.0
+episode_timeout: 1200.0
+enable_prefetch: false
+
+# --- GRPO ---
+num_generations: 8
+beta: 0.0
+loss_type: dapo
+scale_rewards: batch
+drop_degenerate_groups: true
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+use_chunked_grpo_logprobs: true
+max_train_row_tokens: 9000   # Mini at EP1 on one 96 GB card ran rows of ~9.8k tokens and OOMed at 12.8k
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+max_steps: 60
+gradient_checkpointing_kwargs:
+  use_reentrant: true          # MoE runs reentrant gradient checkpointing
+
+# --- Output and logging ---
+output_dir: checkpoints/fraudrl-agent-inkling2-mini-lora
+save_steps: 20
+save_total_limit: 3
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+report_to: wandb

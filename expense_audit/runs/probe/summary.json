@@ -1,0 +1,1400 @@
+[
+ {
+  "model": "accounts/fireworks/models/inkling-2-mini",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "low",
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.945,
+   "easy": 1.0,
+   "hard": 0.878,
+   "medium": 0.987
+  },
+  "precision": 0.95,
+  "recall": 0.941,
+  "perfect": 0.9,
+  "unparseable": 3,
+  "truncated": 3,
+  "mean_completion_tokens": 5821,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 4,
+   "MISSING_RECEIPT": 4,
+   "SELF_APPROVAL": 2,
+   "VENDOR_EMPLOYEE_ACCOUNT": 1,
+   "MEAL_CAP_EXCEEDED": 1,
+   "BLOCKED_MERCHANT": 1
+  },
+  "extra_by_flag": {},
+  "file": "inkling-2-mini_low_t0.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/inkling-2-mini",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.3,
+   "easy": 0.765,
+   "hard": 0.0,
+   "medium": 0.278
+  },
+  "precision": 0.3,
+  "recall": 0.3,
+  "perfect": 0.3,
+  "unparseable": 42,
+  "truncated": 42,
+  "mean_completion_tokens": 14814,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 32,
+   "VENDOR_EMPLOYEE_ACCOUNT": 27,
+   "MISSING_RECEIPT": 26,
+   "MEAL_CAP_EXCEEDED": 20,
+   "BLOCKED_MERCHANT": 20,
+   "DUPLICATE_RECEIPT": 15,
+   "SELF_APPROVAL": 10,
+   "AMOUNT_MISMATCH": 9
+  },
+  "extra_by_flag": {},
+  "file": "inkling-2-mini_t0.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/inkling-2-mini",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "low",
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.993,
+   "easy": 0.991,
+   "hard": 1.0,
+   "medium": 0.986
+  },
+  "precision": 1.0,
+  "recall": 0.988,
+  "perfect": 0.943,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 4156,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 11
+  },
+  "extra_by_flag": {},
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 2,
+   "all_perfect": 22,
+   "all_zero": 0,
+   "mean_range": 0.01
+  },
+  "file": "inkling_low_spread.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/inkling-2-mini",
+  "statements": 12,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "none",
+  "scored": 12,
+  "errors": 0,
+  "reward": {
+   "all": 0.75,
+   "easy": 1.0,
+   "hard": 0.4,
+   "medium": 1.0
+  },
+  "precision": 0.75,
+  "recall": 0.75,
+  "perfect": 0.75,
+  "unparseable": 3,
+  "truncated": 3,
+  "mean_completion_tokens": 10304,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 5,
+   "VENDOR_EMPLOYEE_ACCOUNT": 4,
+   "DUPLICATE_RECEIPT": 4,
+   "MEAL_CAP_EXCEEDED": 3,
+   "BLOCKED_MERCHANT": 2,
+   "SELF_APPROVAL": 1,
+   "MISSING_RECEIPT": 1
+  },
+  "extra_by_flag": {},
+  "file": "inkling_none_t0.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "statements": 30,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 48000,
+  "reasoning_effort": "low",
+  "scored": 30,
+  "errors": 0,
+  "reward": {
+   "all": 0.733,
+   "easy": 0.951,
+   "hard": 0.275,
+   "medium": 0.979
+  },
+  "precision": 0.718,
+  "recall": 0.761,
+  "perfect": 0.633,
+  "unparseable": 7,
+  "truncated": 7,
+  "mean_completion_tokens": 34099,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 7,
+   "DUPLICATE_RECEIPT": 6,
+   "VENDOR_EMPLOYEE_ACCOUNT": 4,
+   "BLOCKED_MERCHANT": 4,
+   "MISSING_RECEIPT": 4,
+   "SELF_APPROVAL": 1,
+   "AMOUNT_MISMATCH": 1
+  },
+  "extra_by_flag": {
+   "VENDOR_EMPLOYEE_ACCOUNT": 3,
+   "DUPLICATE_RECEIPT": 2,
+   "AMOUNT_MISMATCH": 1
+  },
+  "file": "nemotron_low_48k_t0.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "none",
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.244,
+   "easy": 0.242,
+   "hard": 0.232,
+   "medium": 0.262
+  },
+  "precision": 0.201,
+  "recall": 0.44,
+  "perfect": 0.0,
+  "unparseable": 1,
+  "truncated": 1,
+  "mean_completion_tokens": 591,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 36,
+   "VENDOR_EMPLOYEE_ACCOUNT": 30,
+   "MEAL_CAP_EXCEEDED": 14,
+   "DUPLICATE_RECEIPT": 13,
+   "BLOCKED_MERCHANT": 6,
+   "AMOUNT_MISMATCH": 6,
+   "SELF_APPROVAL": 5,
+   "MISSING_RECEIPT": 4
+  },
+  "extra_by_flag": {
+   "MISSING_RECEIPT": 102,
+   "MEAL_CAP_EXCEEDED": 100,
+   "SPLIT_PURCHASE": 85,
+   "DUPLICATE_RECEIPT": 51,
+   "BLOCKED_MERCHANT": 41,
+   "SELF_APPROVAL": 35,
+   "VENDOR_EMPLOYEE_ACCOUNT": 29,
+   "AMOUNT_MISMATCH": 26
+  },
+  "file": "nemotron_none60_t0.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "none",
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.238,
+   "easy": 0.274,
+   "hard": 0.155,
+   "medium": 0.295
+  },
+  "precision": 0.183,
+  "recall": 0.434,
+  "perfect": 0.021,
+  "unparseable": 7,
+  "truncated": 6,
+  "mean_completion_tokens": 933,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 111,
+   "VENDOR_EMPLOYEE_ACCOUNT": 80,
+   "DUPLICATE_RECEIPT": 59,
+   "MEAL_CAP_EXCEEDED": 52,
+   "MISSING_RECEIPT": 20,
+   "BLOCKED_MERCHANT": 20,
+   "SELF_APPROVAL": 14,
+   "AMOUNT_MISMATCH": 8
+  },
+  "extra_by_flag": {
+   "MISSING_RECEIPT": 282,
+   "MEAL_CAP_EXCEEDED": 239,
+   "SPLIT_PURCHASE": 188,
+   "DUPLICATE_RECEIPT": 171,
+   "SELF_APPROVAL": 149,
+   "BLOCKED_MERCHANT": 138,
+   "AMOUNT_MISMATCH": 134,
+   "VENDOR_EMPLOYEE_ACCOUNT": 116,
+   "MISSING_RECEIPT_AMOUNT_EXCEEDED": 3
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 22,
+   "all_perfect": 0,
+   "all_zero": 2,
+   "mean_range": 0.407
+  },
+  "file": "nemotron_none_spread.jsonl"
+ },
+ {
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "statements": 12,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "none",
+  "scored": 12,
+  "errors": 0,
+  "reward": {
+   "all": 0.305,
+   "easy": 0.349,
+   "hard": 0.248,
+   "medium": 0.339
+  },
+  "precision": 0.216,
+  "recall": 0.556,
+  "perfect": 0.0,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 356,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 8,
+   "VENDOR_EMPLOYEE_ACCOUNT": 5,
+   "DUPLICATE_RECEIPT": 5,
+   "MEAL_CAP_EXCEEDED": 3,
+   "SELF_APPROVAL": 1,
+   "AMOUNT_MISMATCH": 1,
+   "BLOCKED_MERCHANT": 1
+  },
+  "extra_by_flag": {
+   "MISSING_RECEIPT": 23,
+   "SPLIT_PURCHASE": 21,
+   "MEAL_CAP_EXCEEDED": 19,
+   "VENDOR_EMPLOYEE_ACCOUNT": 11,
+   "SELF_APPROVAL": 11,
+   "BLOCKED_MERCHANT": 7,
+   "DUPLICATE_RECEIPT": 4,
+   "AMOUNT_MISMATCH": 4
+  },
+  "file": "nemotron_none_t0.jsonl"
+ },
+ {
+  "model": "google/gemma-4-26b-a4b-it",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "effort": "low"
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.148,
+   "easy": 0.345,
+   "hard": 0.04,
+   "medium": 0.111
+  },
+  "precision": 0.146,
+  "recall": 0.15,
+  "perfect": 0.133,
+  "unparseable": 51,
+  "truncated": 51,
+  "mean_completion_tokens": 15249,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 38,
+   "VENDOR_EMPLOYEE_ACCOUNT": 33,
+   "MISSING_RECEIPT": 33,
+   "MEAL_CAP_EXCEEDED": 23,
+   "BLOCKED_MERCHANT": 21,
+   "DUPLICATE_RECEIPT": 16,
+   "SELF_APPROVAL": 14,
+   "AMOUNT_MISMATCH": 11
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 1
+  },
+  "file": "or_gemma26_low.jsonl"
+ },
+ {
+  "model": "google/gemma-4-26b-a4b-it",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.888,
+   "easy": 0.932,
+   "hard": 0.862,
+   "medium": 0.883
+  },
+  "precision": 0.938,
+  "recall": 0.874,
+  "perfect": 0.483,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 1152,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 25,
+   "VENDOR_EMPLOYEE_ACCOUNT": 13,
+   "MEAL_CAP_EXCEEDED": 1,
+   "DUPLICATE_RECEIPT": 1,
+   "SELF_APPROVAL": 1,
+   "AMOUNT_MISMATCH": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 7,
+   "MISSING_RECEIPT": 5,
+   "SELF_APPROVAL": 1,
+   "VENDOR_EMPLOYEE_ACCOUNT": 1,
+   "AMOUNT_MISMATCH": 1
+  },
+  "file": "or_gemma26_off.jsonl"
+ },
+ {
+  "model": "google/gemma-4-31b-it",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.659,
+   "easy": 0.745,
+   "hard": 0.613,
+   "medium": 0.641
+  },
+  "precision": 0.589,
+  "recall": 0.818,
+  "perfect": 0.117,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 271,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 16,
+   "VENDOR_EMPLOYEE_ACCOUNT": 16,
+   "MEAL_CAP_EXCEEDED": 2
+  },
+  "extra_by_flag": {
+   "MEAL_CAP_EXCEEDED": 53,
+   "SPLIT_PURCHASE": 46,
+   "SELF_APPROVAL": 27,
+   "MISSING_RECEIPT": 8,
+   "AMOUNT_MISMATCH": 7
+  },
+  "file": "or_gemma31_off.jsonl"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "effort": "high"
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.22,
+   "easy": 0.376,
+   "hard": 0.117,
+   "medium": 0.213
+  },
+  "precision": 0.223,
+  "recall": 0.239,
+  "perfect": 0.167,
+  "unparseable": 31,
+  "truncated": 31,
+  "mean_completion_tokens": 12128,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 36,
+   "VENDOR_EMPLOYEE_ACCOUNT": 32,
+   "MISSING_RECEIPT": 26,
+   "MEAL_CAP_EXCEEDED": 23,
+   "BLOCKED_MERCHANT": 17,
+   "SELF_APPROVAL": 14,
+   "DUPLICATE_RECEIPT": 14,
+   "AMOUNT_MISMATCH": 9
+  },
+  "extra_by_flag": {
+   "SELF_APPROVAL": 32,
+   "DUPLICATE_RECEIPT": 29,
+   "MISSING_RECEIPT": 19,
+   "VENDOR_EMPLOYEE_ACCOUNT": 13,
+   "MEAL_CAP_EXCEEDED": 12,
+   "AMOUNT_MISMATCH": 3,
+   "SPLIT_PURCHASE": 1,
+   "BLOCKED_MERCHANT": 1
+  },
+  "file": "or_gptoss20_high.jsonl"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "effort": "low"
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.384,
+   "easy": 0.718,
+   "hard": 0.236,
+   "medium": 0.276
+  },
+  "precision": 0.415,
+  "recall": 0.369,
+  "perfect": 0.267,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 475,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 36,
+   "VENDOR_EMPLOYEE_ACCOUNT": 33,
+   "MISSING_RECEIPT": 24,
+   "MEAL_CAP_EXCEEDED": 23,
+   "BLOCKED_MERCHANT": 16,
+   "DUPLICATE_RECEIPT": 12,
+   "SELF_APPROVAL": 11,
+   "AMOUNT_MISMATCH": 10
+  },
+  "extra_by_flag": {
+   "SELF_APPROVAL": 4,
+   "MEAL_CAP_EXCEEDED": 3,
+   "MISSING_RECEIPT": 3,
+   "AMOUNT_MISMATCH": 3,
+   "SPLIT_PURCHASE": 2,
+   "DUPLICATE_RECEIPT": 1
+  },
+  "file": "or_gptoss20_low.jsonl"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "effort": "medium"
+   }
+  },
+  "scored": 59,
+  "errors": 1,
+  "reward": {
+   "all": 0.653,
+   "easy": 0.98,
+   "hard": 0.358,
+   "medium": 0.758
+  },
+  "precision": 0.668,
+  "recall": 0.654,
+  "perfect": 0.525,
+  "unparseable": 18,
+  "truncated": 18,
+  "mean_completion_tokens": 11142,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 20,
+   "MISSING_RECEIPT": 14,
+   "VENDOR_EMPLOYEE_ACCOUNT": 14,
+   "BLOCKED_MERCHANT": 13,
+   "DUPLICATE_RECEIPT": 12,
+   "MEAL_CAP_EXCEEDED": 11,
+   "AMOUNT_MISMATCH": 5,
+   "SELF_APPROVAL": 3
+  },
+  "extra_by_flag": {
+   "SELF_APPROVAL": 18,
+   "SPLIT_PURCHASE": 2,
+   "MISSING_RECEIPT": 2,
+   "AMOUNT_MISMATCH": 1
+  },
+  "file": "or_gptoss20_medium.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-large-2512",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.759,
+   "easy": 0.918,
+   "hard": 0.653,
+   "medium": 0.757
+  },
+  "precision": 0.713,
+  "recall": 0.871,
+  "perfect": 0.35,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 5656,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 9,
+   "VENDOR_EMPLOYEE_ACCOUNT": 7
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 71,
+   "SELF_APPROVAL": 9,
+   "AMOUNT_MISMATCH": 8,
+   "MISSING_RECEIPT": 8,
+   "VENDOR_EMPLOYEE_ACCOUNT": 2
+  },
+  "file": "or_large2512.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-large-4-0",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.9,
+   "easy": 1.0,
+   "hard": 0.8,
+   "medium": 0.944
+  },
+  "precision": 0.9,
+  "recall": 0.9,
+  "perfect": 0.9,
+  "unparseable": 6,
+  "truncated": 6,
+  "mean_completion_tokens": 11209,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 9,
+   "VENDOR_EMPLOYEE_ACCOUNT": 4,
+   "DUPLICATE_RECEIPT": 3,
+   "BLOCKED_MERCHANT": 3,
+   "MISSING_RECEIPT": 2,
+   "AMOUNT_MISMATCH": 2,
+   "MEAL_CAP_EXCEEDED": 2
+  },
+  "extra_by_flag": {},
+  "file": "or_large4_default.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-large-4-0",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 48000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.983,
+   "easy": 1.0,
+   "hard": 0.96,
+   "medium": 1.0
+  },
+  "precision": 0.983,
+  "recall": 0.983,
+  "perfect": 0.983,
+  "unparseable": 1,
+  "truncated": 1,
+  "mean_completion_tokens": 12379,
+  "missed_by_flag": {},
+  "extra_by_flag": {},
+  "file": "or_large4_default_48k.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-large-4-0",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "effort": "high"
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.767,
+   "easy": 0.882,
+   "hard": 0.6,
+   "medium": 0.889
+  },
+  "precision": 0.767,
+  "recall": 0.767,
+  "perfect": 0.767,
+  "unparseable": 14,
+  "truncated": 14,
+  "mean_completion_tokens": 11579,
+  "missed_by_flag": {
+   "MISSING_RECEIPT": 10,
+   "BLOCKED_MERCHANT": 6,
+   "SPLIT_PURCHASE": 5,
+   "SELF_APPROVAL": 4,
+   "MEAL_CAP_EXCEEDED": 4,
+   "DUPLICATE_RECEIPT": 3,
+   "AMOUNT_MISMATCH": 2
+  },
+  "extra_by_flag": {},
+  "file": "or_large4_high.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-medium-3-5",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 51,
+  "errors": 9,
+  "reward": {
+   "all": 0.729,
+   "easy": 0.92,
+   "hard": 0.585,
+   "medium": 0.762
+  },
+  "precision": 0.725,
+  "recall": 0.757,
+  "perfect": 0.451,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 2786,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 16,
+   "VENDOR_EMPLOYEE_ACCOUNT": 12
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 30,
+   "MEAL_CAP_EXCEEDED": 26,
+   "MISSING_RECEIPT": 24,
+   "AMOUNT_MISMATCH": 7,
+   "VENDOR_EMPLOYEE_ACCOUNT": 4,
+   "DUPLICATE_RECEIPT": 3,
+   "BLOCKED_MERCHANT": 2
+  },
+  "file": "or_medium35_default.jsonl"
+ },
+ {
+  "model": "mistralai/ministral-14b-2512",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.716,
+   "easy": 0.826,
+   "hard": 0.671,
+   "medium": 0.675
+  },
+  "precision": 0.704,
+  "recall": 0.799,
+  "perfect": 0.283,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 2526,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 21,
+   "VENDOR_EMPLOYEE_ACCOUNT": 13,
+   "DUPLICATE_RECEIPT": 5,
+   "MISSING_RECEIPT": 3,
+   "MEAL_CAP_EXCEEDED": 2,
+   "AMOUNT_MISMATCH": 1,
+   "SELF_APPROVAL": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 79,
+   "DUPLICATE_RECEIPT": 12,
+   "MISSING_RECEIPT": 4,
+   "AMOUNT_MISMATCH": 3,
+   "MEAL_CAP_EXCEEDED": 3,
+   "VENDOR_EMPLOYEE_ACCOUNT": 1
+  },
+  "file": "or_ministral14.jsonl"
+ },
+ {
+  "model": "mistralai/ministral-8b-2512",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.654,
+   "easy": 0.795,
+   "hard": 0.593,
+   "medium": 0.605
+  },
+  "precision": 0.71,
+  "recall": 0.693,
+  "perfect": 0.2,
+  "unparseable": 2,
+  "truncated": 2,
+  "mean_completion_tokens": 3678,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 30,
+   "VENDOR_EMPLOYEE_ACCOUNT": 18,
+   "MEAL_CAP_EXCEEDED": 9,
+   "DUPLICATE_RECEIPT": 5,
+   "MISSING_RECEIPT": 3,
+   "SELF_APPROVAL": 1,
+   "BLOCKED_MERCHANT": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 37,
+   "MISSING_RECEIPT": 16,
+   "DUPLICATE_RECEIPT": 5,
+   "AMOUNT_MISMATCH": 3,
+   "MEAL_CAP_EXCEEDED": 1,
+   "VENDOR_EMPLOYEE_ACCOUNT": 1
+  },
+  "file": "or_ministral8.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-small-2603",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.311,
+   "easy": 0.31,
+   "hard": 0.283,
+   "medium": 0.349
+  },
+  "precision": 0.241,
+  "recall": 0.54,
+  "perfect": 0.0,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 287,
+  "missed_by_flag": {
+   "VENDOR_EMPLOYEE_ACCOUNT": 32,
+   "SPLIT_PURCHASE": 30,
+   "MEAL_CAP_EXCEEDED": 7,
+   "DUPLICATE_RECEIPT": 7,
+   "SELF_APPROVAL": 6,
+   "MISSING_RECEIPT": 4,
+   "AMOUNT_MISMATCH": 1
+  },
+  "extra_by_flag": {
+   "MEAL_CAP_EXCEEDED": 140,
+   "MISSING_RECEIPT": 95,
+   "SPLIT_PURCHASE": 84,
+   "SELF_APPROVAL": 23,
+   "DUPLICATE_RECEIPT": 22,
+   "VENDOR_EMPLOYEE_ACCOUNT": 17,
+   "AMOUNT_MISMATCH": 17,
+   "BLOCKED_MERCHANT": 4
+  },
+  "file": "or_mistralsmall2603_off.jsonl"
+ },
+ {
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.614,
+   "easy": 0.75,
+   "hard": 0.602,
+   "medium": 0.502
+  },
+  "precision": 0.652,
+  "recall": 0.642,
+  "perfect": 0.183,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 1490,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 30,
+   "VENDOR_EMPLOYEE_ACCOUNT": 19,
+   "MEAL_CAP_EXCEEDED": 13,
+   "MISSING_RECEIPT": 3,
+   "SELF_APPROVAL": 3,
+   "DUPLICATE_RECEIPT": 2
+  },
+  "extra_by_flag": {
+   "MISSING_RECEIPT": 33,
+   "SPLIT_PURCHASE": 24,
+   "DUPLICATE_RECEIPT": 11,
+   "AMOUNT_MISMATCH": 8,
+   "MEAL_CAP_EXCEEDED": 4,
+   "SELF_APPROVAL": 3,
+   "BLOCKED_MERCHANT": 1,
+   "VENDOR_EMPLOYEE_ACCOUNT": 1
+  },
+  "file": "or_mistralsmall32.jsonl"
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.223,
+   "easy": 0.217,
+   "hard": 0.219,
+   "medium": 0.234
+  },
+  "precision": 0.18,
+  "recall": 0.413,
+  "perfect": 0.0,
+  "unparseable": 2,
+  "truncated": 2,
+  "mean_completion_tokens": 854,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 35,
+   "VENDOR_EMPLOYEE_ACCOUNT": 33,
+   "DUPLICATE_RECEIPT": 15,
+   "MEAL_CAP_EXCEEDED": 12,
+   "BLOCKED_MERCHANT": 8,
+   "MISSING_RECEIPT": 5,
+   "SELF_APPROVAL": 5,
+   "AMOUNT_MISMATCH": 5
+  },
+  "extra_by_flag": {
+   "MISSING_RECEIPT": 104,
+   "MEAL_CAP_EXCEEDED": 99,
+   "SPLIT_PURCHASE": 71,
+   "SELF_APPROVAL": 49,
+   "DUPLICATE_RECEIPT": 45,
+   "BLOCKED_MERCHANT": 44,
+   "VENDOR_EMPLOYEE_ACCOUNT": 31,
+   "AMOUNT_MISMATCH": 24
+  },
+  "file": "or_nemo35_off.jsonl"
+ },
+ {
+  "model": "qwen/qwen3.5-9b",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.699,
+   "easy": 0.76,
+   "hard": 0.642,
+   "medium": 0.72
+  },
+  "precision": 0.739,
+  "recall": 0.714,
+  "perfect": 0.3,
+  "unparseable": 5,
+  "truncated": 0,
+  "mean_completion_tokens": 4757,
+  "missed_by_flag": {
+   "VENDOR_EMPLOYEE_ACCOUNT": 24,
+   "SPLIT_PURCHASE": 20,
+   "SELF_APPROVAL": 8,
+   "DUPLICATE_RECEIPT": 4,
+   "MEAL_CAP_EXCEEDED": 3,
+   "BLOCKED_MERCHANT": 3,
+   "AMOUNT_MISMATCH": 2,
+   "MISSING_RECEIPT": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 47,
+   "SELF_APPROVAL": 1,
+   "AMOUNT_MISMATCH": 1,
+   "DUPLICATE_RECEIPT": 1
+  },
+  "file": "or_qwen35_9b_off.jsonl"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "statements": 60,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 60,
+  "errors": 0,
+  "reward": {
+   "all": 0.79,
+   "easy": 0.761,
+   "hard": 0.802,
+   "medium": 0.801
+  },
+  "precision": 0.794,
+  "recall": 0.821,
+  "perfect": 0.483,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 3399,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 18,
+   "VENDOR_EMPLOYEE_ACCOUNT": 17,
+   "MEAL_CAP_EXCEEDED": 1
+  },
+  "extra_by_flag": {
+   "MEAL_CAP_EXCEEDED": 36,
+   "MISSING_RECEIPT": 8,
+   "SPLIT_PURCHASE": 7,
+   "SELF_APPROVAL": 7,
+   "AMOUNT_MISMATCH": 1
+  },
+  "file": "or_qwen38_27b_off.jsonl"
+ },
+ {
+  "model": "google/gemma-4-26b-a4b-it",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.819,
+   "easy": 0.883,
+   "hard": 0.751,
+   "medium": 0.759
+  },
+  "precision": 0.857,
+  "recall": 0.825,
+  "perfect": 0.479,
+  "unparseable": 1,
+  "truncated": 0,
+  "mean_completion_tokens": 872,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 70,
+   "VENDOR_EMPLOYEE_ACCOUNT": 41,
+   "MEAL_CAP_EXCEEDED": 18,
+   "SELF_APPROVAL": 7,
+   "DUPLICATE_RECEIPT": 3,
+   "MISSING_RECEIPT": 2
+  },
+  "extra_by_flag": {
+   "MISSING_RECEIPT": 42,
+   "SPLIT_PURCHASE": 35,
+   "SELF_APPROVAL": 27,
+   "MEAL_CAP_EXCEEDED": 8,
+   "AMOUNT_MISMATCH": 2,
+   "DUPLICATE_RECEIPT": 2,
+   "VENDOR_EMPLOYEE_ACCOUNT": 1
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 20,
+   "all_perfect": 3,
+   "all_zero": 0,
+   "mean_range": 0.415
+  },
+  "file": "or_spread_gemma26_off.jsonl"
+ },
+ {
+  "model": "google/gemma-4-31b-it",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.708,
+   "easy": 0.793,
+   "hard": 0.61,
+   "medium": 0.647
+  },
+  "precision": 0.631,
+  "recall": 0.893,
+  "perfect": 0.219,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 268,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 39,
+   "VENDOR_EMPLOYEE_ACCOUNT": 12,
+   "MEAL_CAP_EXCEEDED": 10,
+   "MISSING_RECEIPT": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 177,
+   "MEAL_CAP_EXCEEDED": 148,
+   "SELF_APPROVAL": 98,
+   "MISSING_RECEIPT": 19,
+   "AMOUNT_MISMATCH": 16,
+   "VENDOR_EMPLOYEE_ACCOUNT": 4
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 19,
+   "all_perfect": 3,
+   "all_zero": 1,
+   "mean_range": 0.201
+  },
+  "file": "or_spread_gemma31_off.jsonl"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "effort": "low"
+   }
+  },
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.515,
+   "easy": 0.71,
+   "hard": 0.29,
+   "medium": 0.379
+  },
+  "precision": 0.573,
+  "recall": 0.506,
+  "perfect": 0.297,
+  "unparseable": 2,
+  "truncated": 0,
+  "mean_completion_tokens": 732,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 94,
+   "VENDOR_EMPLOYEE_ACCOUNT": 72,
+   "MEAL_CAP_EXCEEDED": 51,
+   "DUPLICATE_RECEIPT": 46,
+   "MISSING_RECEIPT": 42,
+   "BLOCKED_MERCHANT": 32,
+   "SELF_APPROVAL": 22,
+   "AMOUNT_MISMATCH": 6
+  },
+  "extra_by_flag": {
+   "SELF_APPROVAL": 50,
+   "SPLIT_PURCHASE": 42,
+   "MISSING_RECEIPT": 22,
+   "MEAL_CAP_EXCEEDED": 19,
+   "AMOUNT_MISMATCH": 12,
+   "DUPLICATE_RECEIPT": 6,
+   "BLOCKED_MERCHANT": 6,
+   "VENDOR_EMPLOYEE_ACCOUNT": 2
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 23,
+   "all_perfect": 0,
+   "all_zero": 1,
+   "mean_range": 0.823
+  },
+  "file": "or_spread_gptoss20_low.jsonl"
+ },
+ {
+  "model": "mistralai/ministral-14b-2512",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.777,
+   "easy": 0.913,
+   "hard": 0.614,
+   "medium": 0.696
+  },
+  "precision": 0.759,
+  "recall": 0.86,
+  "perfect": 0.385,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 2265,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 58,
+   "VENDOR_EMPLOYEE_ACCOUNT": 35,
+   "DUPLICATE_RECEIPT": 14,
+   "MEAL_CAP_EXCEEDED": 6,
+   "MISSING_RECEIPT": 5,
+   "SELF_APPROVAL": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 178,
+   "SELF_APPROVAL": 100,
+   "MISSING_RECEIPT": 19,
+   "AMOUNT_MISMATCH": 14,
+   "DUPLICATE_RECEIPT": 11,
+   "VENDOR_EMPLOYEE_ACCOUNT": 7
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 21,
+   "all_perfect": 3,
+   "all_zero": 0,
+   "mean_range": 0.326
+  },
+  "file": "or_spread_ministral14.jsonl"
+ },
+ {
+  "model": "mistralai/ministral-8b-2512",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {},
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.711,
+   "easy": 0.841,
+   "hard": 0.569,
+   "medium": 0.604
+  },
+  "precision": 0.699,
+  "recall": 0.793,
+  "perfect": 0.271,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 3134,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 64,
+   "VENDOR_EMPLOYEE_ACCOUNT": 44,
+   "MEAL_CAP_EXCEEDED": 22,
+   "DUPLICATE_RECEIPT": 13,
+   "MISSING_RECEIPT": 9,
+   "SELF_APPROVAL": 2,
+   "BLOCKED_MERCHANT": 1
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 172,
+   "SELF_APPROVAL": 61,
+   "MISSING_RECEIPT": 45,
+   "AMOUNT_MISMATCH": 17,
+   "MEAL_CAP_EXCEEDED": 8,
+   "VENDOR_EMPLOYEE_ACCOUNT": 7,
+   "DUPLICATE_RECEIPT": 6,
+   "BLOCKED_MERCHANT": 1
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 23,
+   "all_perfect": 1,
+   "all_zero": 0,
+   "mean_range": 0.46
+  },
+  "file": "or_spread_ministral8.jsonl"
+ },
+ {
+  "model": "qwen/qwen3.5-9b",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 189,
+  "errors": 3,
+  "reward": {
+   "all": 0.835,
+   "easy": 0.909,
+   "hard": 0.782,
+   "medium": 0.727
+  },
+  "precision": 0.85,
+  "recall": 0.842,
+  "perfect": 0.598,
+  "unparseable": 8,
+  "truncated": 0,
+  "mean_completion_tokens": 4688,
+  "missed_by_flag": {
+   "SPLIT_PURCHASE": 43,
+   "VENDOR_EMPLOYEE_ACCOUNT": 35,
+   "MEAL_CAP_EXCEEDED": 12,
+   "BLOCKED_MERCHANT": 8,
+   "SELF_APPROVAL": 7,
+   "MISSING_RECEIPT": 6,
+   "DUPLICATE_RECEIPT": 6,
+   "AMOUNT_MISMATCH": 2
+  },
+  "extra_by_flag": {
+   "SPLIT_PURCHASE": 64,
+   "SELF_APPROVAL": 36,
+   "MISSING_RECEIPT": 10,
+   "AMOUNT_MISMATCH": 7,
+   "MEAL_CAP_EXCEEDED": 3
+  },
+  "spread": {
+   "groups": 21,
+   "with_differing_rewards": 18,
+   "all_perfect": 3,
+   "all_zero": 0,
+   "mean_range": 0.567
+  },
+  "file": "or_spread_qwen35_9b_off.jsonl"
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "statements": 24,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "",
+  "request_extra": {
+   "reasoning": {
+    "enabled": false
+   }
+  },
+  "scored": 192,
+  "errors": 0,
+  "reward": {
+   "all": 0.775,
+   "easy": 0.833,
+   "hard": 0.699,
+   "medium": 0.753
+  },
+  "precision": 0.777,
+  "recall": 0.826,
+  "perfect": 0.547,
+  "unparseable": 0,
+  "truncated": 0,
+  "mean_completion_tokens": 2912,
+  "missed_by_flag": {
+   "VENDOR_EMPLOYEE_ACCOUNT": 54,
+   "SPLIT_PURCHASE": 47,
+   "MISSING_RECEIPT": 7,
+   "MEAL_CAP_EXCEEDED": 5,
+   "BLOCKED_MERCHANT": 1,
+   "SELF_APPROVAL": 1,
+   "AMOUNT_MISMATCH": 1,
+   "DUPLICATE_RECEIPT": 1
+  },
+  "extra_by_flag": {
+   "MEAL_CAP_EXCEEDED": 77,
+   "SELF_APPROVAL": 68,
+   "SPLIT_PURCHASE": 58,
+   "VENDOR_EMPLOYEE_ACCOUNT": 29,
+   "MISSING_RECEIPT": 16,
+   "DUPLICATE_RECEIPT": 2
+  },
+  "spread": {
+   "groups": 24,
+   "with_differing_rewards": 23,
+   "all_perfect": 1,
+   "all_zero": 0,
+   "mean_range": 0.606
+  },
+  "file": "or_spread_qwen38_27b_off.jsonl"
+ }
+]

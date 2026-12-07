@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.env
+runs/*/samples/
+cookbook/
+data/*.jsonl
+runs/smoke/
+data/statement/*.jsonl
+runs/full/
+data/halo/
+runs/probe/*.log

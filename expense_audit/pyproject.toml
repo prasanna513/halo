@@ -1,0 +1,19 @@
+[project]
+name = "fraudrl"
+version = "0.1.0"
+description = "A verifiable RL environment for business spend fraud review"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+fraudrl = "fraudrl.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fraudrl*"]

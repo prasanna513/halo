@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fraudRL: RL for spend fraud review</title>
+<meta name="description" content="A verifiable reinforcement-learning environment for business spend fraud review, with a GRPO run on Muse Glimmer 30B.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1f; --muted: #5f6368; --line: #e4e1da; --card: #ffffff;
+    --accent: #0f6e56; --accent-soft: #e3f2ec; --warn: #a33a17; --warn-soft: #fbe9e2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --fg: #ececed; --muted: #a0a3a8; --line: #2c2c30; --card: #1c1c1f;
+      --accent: #4fc29a; --accent-soft: #173229; --warn: #f08b63; --warn-soft: #3a2118;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.3rem; margin: 48px 0 12px; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 62ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .tag { font-size: .82rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  a { color: var(--accent); }
+  code { font-family: var(--mono); font-size: .88em; background: var(--card); border: 1px solid var(--line);
+         border-radius: 4px; padding: 1px 5px; }
+  pre { font-family: var(--mono); font-size: .84rem; background: var(--card); border: 1px solid var(--line);
+        border-radius: 8px; padding: 14px; overflow-x: auto; line-height: 1.45; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .reject { color: var(--warn); font-weight: 600; }
+  .review { color: var(--muted); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+  .bar { display: grid; grid-template-columns: 190px 1fr 52px; gap: 10px; align-items: center; margin: 7px 0; font-size: .92rem; }
+  .bar .track { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--muted); border-radius: 6px; }
+  .bar.best .fill { background: var(--accent); }
+  .bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .status { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: .88rem; }
+  @media (max-width: 560px) { .bar { grid-template-columns: 120px 1fr 44px; } h1 { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>fraudRL</h1>
+  <p class="lede">A verifiable reinforcement-learning environment for <strong>business spend fraud review</strong>,
+    and a 35-minute GRPO run that taught Muse Glimmer 30B to audit card statements with
+    <strong>5.3× fewer tokens</strong>. Under a fixed budget, held-out F1 rose from 0.05 to 0.954.</p>
+  <p class="lede" style="margin-top:10px">Ships as <strong><a href="https://github.com/whitecircle/halo">Halo</a>
+    async-GRPO environments</strong>: a multi-turn tool-use audit and a full-context audit, with launchers,
+    a dataset builder and tests against Halo's own environment classes
+    (<a href="https://github.com/ratnapukiran/fraudRL/tree/main/integrations/halo">integrations/halo</a>).</p>
+  <div class="tags">
+    <span class="tag">Halo environments</span>
+    <span class="tag">RL with verifiable rewards</span><span class="tag">GRPO + LoRA</span>
+    <span class="tag">Muse Glimmer 30B</span><span class="tag">Fireworks Serverless Training</span>
+    <span class="tag">stdlib-only environment</span>
+  </div>
+
+  <h2>Why this task</h2>
+  <p>Spend fraud review is rule-bound and checkable. A receipt either was reimbursed before or it wasn't. Purchases at
+    the same merchant either add up past the approval limit within the window or they don't. That makes the reward
+    exact: computed by code, with no LLM judge to game. The hard part is the mess: receipt IDs written
+    <code>RC-104233</code> in one place and <code>rc 104233</code> in another, bank accounts with and without spaces,
+    a hotel called "Golden Casino Resort", an approver who shares the submitter's first name.</p>
+
+  <h2>The episode</h2>
+  <p>The model sees one transaction plus its context and answers with a decision and the flags that apply.</p>
+  <div class="grid">
+    <div class="card"><h3>Input</h3><p>Transaction and receipt, the employee and their approval limit, the vendor
+      master record, an employee directory with payout accounts, and 3–15 recent transactions.</p></div>
+    <div class="card"><h3>Policy</h3><p>A written spend policy as the system prompt: eight fraud patterns and the rule
+      that maps them to APPROVE, REVIEW or REJECT.</p></div>
+    <div class="card"><h3>Output</h3><p><code>{"decision": "REJECT", "flags": ["DUPLICATE_RECEIPT"]}</code>,
+      after optional brief reasoning.</p></div>
+  </div>
+
+  <h2>Fraud patterns</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Flag</th><th>Fires when</th><th>Decision</th></tr>
+    <tr><td><code>DUPLICATE_RECEIPT</code></td><td>receipt ID already in history, ignoring case, spaces and hyphens</td><td class="reject">REJECT</td></tr>
+    <tr><td><code>BLOCKED_MERCHANT</code></td><td>liquor, pawn, dating or gambling MCC (by code, not name)</td><td class="reject">REJECT</td></tr>
+    <tr><td><code>VENDOR_EMPLOYEE_ACCOUNT</code></td><td>vendor payout account equals an employee's: a possible shell vendor</td><td class="reject">REJECT</td></tr>
+    <tr><td><code>SPLIT_PURCHASE</code></td><td>same-merchant spend within 3 days exceeds the approval limit</td><td class="review">REVIEW</td></tr>
+    <tr><td><code>MISSING_RECEIPT</code></td><td>no receipt and amount over $75</td><td class="review">REVIEW</td></tr>
+    <tr><td><code>AMOUNT_MISMATCH</code></td><td>claimed amount above the receipt total</td><td class="review">REVIEW</td></tr>
+    <tr><td><code>MEAL_CAP_EXCEEDED</code></td><td>meals over $75 per attendee</td><td class="review">REVIEW</td></tr>
+    <tr><td><code>SELF_APPROVAL</code></td><td>approver ID equals submitter ID</td><td class="review">REVIEW</td></tr>
+  </table></div>
+
+  <h2>Ground truth you can trust</h2>
+  <p>Each case is built clean. Then 0–3 fraud patterns are planted at known places, and decoys are added:
+    look-alikes that a careless reviewer flags but the policy allows. Examples include a recurring subscription with
+    the same amount but a new receipt, same-merchant spend just outside the split window, an under-claim, a meal at
+    exactly $75.00 a head, a transposed approver ID, and a vendor account sharing its last four digits with an
+    employee's. A reference solver that never sees the planted labels re-derives the answer from the documents, and
+    the test suite requires it to match on every generated case.</p>
+  <p><strong>Reward</strong> = 0.5 × decision correct + 0.4 × flag F1 + 0.1 × valid flag names.
+    It is 0 for unparseable output and 0 for approving a transaction that must be rejected.</p>
+
+  <h2>Shortcuts don't pay</h2>
+  <p>Mean reward of scripted policies on 1,000 held-out cases.</p>
+  <div>
+    <div class="bar"><span>approve everything</span><div class="track"><div class="fill" style="width:28.7%"></div></div><span>0.287</span></div>
+    <div class="bar"><span>flag everything</span><div class="track"><div class="fill" style="width:38.0%"></div></div><span>0.380</span></div>
+    <div class="bar"><span>review everything</span><div class="track"><div class="fill" style="width:38.6%"></div></div><span>0.386</span></div>
+    <div class="bar"><span>naive rules engine</span><div class="track"><div class="fill" style="width:63.0%"></div></div><span>0.630</span></div>
+    <div class="bar best"><span>reference solver</span><div class="track"><div class="fill" style="width:100%"></div></div><span>1.000</span></div>
+  </div>
+
+  <h2>Raising the bar: statement audits</h2>
+  <p>One transaction at a time was too easy for a 30B reasoning model: Muse Glimmer 30B scored 0.989 on hard cases
+    even at low reasoning strength. So the RL task is a <strong>whole monthly card statement</strong> of 8–30
+    transactions. It comes with prior-period history, a vendor master, an employee directory and several approvers.
+    A line's history is everything listed before it, so duplicates and split purchases can sit anywhere on the
+    statement. The model lists every <code>(txn_id, flag)</code> finding, and the reward is F1 against the reference
+    findings.</p>
+  <p>Without a token limit the base model still scores 0.992, but it spends <strong>3,642 tokens per statement</strong>,
+    nearly all of it hidden reasoning. The RL run targets that cost: give the model a 2,048-token budget, stated in
+    the prompt, and score a reply cut off before its JSON as 0.</p>
+
+  <h2>RL result</h2>
+  <div class="grid">
+    <div class="card"><h3 style="font-size:1.9rem;margin:0">0.05 → 0.954</h3><p>held-out F1 under a 2,048-token
+      budget, on 100 test statements</p></div>
+    <div class="card"><h3 style="font-size:1.9rem;margin:0">5.3× fewer</h3><p>tokens per statement than the
+      unbudgeted base model (686 vs 3,642), keeping 96% of its F1</p></div>
+    <div class="card"><h3 style="font-size:1.9rem;margin:0">35 min</h3><p>11 GRPO steps, LoRA rank 16, on Fireworks
+      Serverless Training</p></div>
+  </div>
+
+  <p style="margin-top:18px">Held-out results on 100 test statements of all difficulties, at temperature 0.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Model</th><th>Budget</th><th class="num">F1</th><th class="num">Precision</th><th class="num">Recall</th>
+      <th class="num">Cut off</th><th class="num">Tokens</th></tr>
+    <tr><td>Base</td><td>2,048</td><td class="num">0.050</td><td class="num">0.050</td><td class="num">0.050</td>
+      <td class="num">95%</td><td class="num">2,037</td></tr>
+    <tr><td><strong>RL-trained</strong></td><td>2,048</td><td class="num"><strong>0.954</strong></td><td class="num">0.988</td>
+      <td class="num">0.932</td><td class="num">0%</td><td class="num"><strong>686</strong></td></tr>
+    <tr><td>Base</td><td>none</td><td class="num">0.992</td><td class="num">0.997</td><td class="num">0.989</td>
+      <td class="num">0%</td><td class="num">3,642</td></tr>
+  </table></div>
+
+  <h2>How it learned</h2>
+  <p>Training used 80 easy and medium statements, with 4 statements × 8 completions per step. Groups whose
+    completions all scored the same were skipped. Reasoning length first collapsed, cut too deep around step 6
+    (reward dipped), then recovered to about 480 tokens as reward climbed to 0.98. Hard statements of 22–30
+    transactions, never seen in training, reached F1 0.958.</p>
+  <figure style="margin:0">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Tokens per completion and training reward by step"
+         style="width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px">
+      <g font-size="11" fill="var(--muted)">
+        <line x1="50" y1="220" x2="600" y2="220" stroke="var(--line)"/>
+        <line x1="50" y1="30" x2="50" y2="220" stroke="var(--line)"/>
+        <line x1="600" y1="30" x2="600" y2="220" stroke="var(--line)"/>
+        <text x="44" y="224" text-anchor="end">0</text><text x="44" y="129" text-anchor="end">1,000</text>
+        <text x="44" y="34" text-anchor="end">2,000</text>
+        <text x="606" y="224">0</text><text x="606" y="129">0.5</text><text x="606" y="34">1.0</text>
+        <text x="50" y="240">1</text><text x="325" y="240" text-anchor="middle">step</text>
+        <text x="600" y="240" text-anchor="end">11</text>
+      </g>
+      <!-- tokens: y = 220 - t/2000*190 ; x = 50 + (s-1)*55 -->
+      <polyline fill="none" stroke="var(--muted)" stroke-width="2.5"
+        points="50,34.4 105,48.9 160,136.3 215,187.7 270,198.0 325,207.3 380,202.3 435,192.8 490,179.2 545,182.5 600,174.1"/>
+      <!-- reward: y = 220 - r*190 -->
+      <polyline fill="none" stroke="var(--accent)" stroke-width="2.5"
+        points="50,184.3 105,67.8 160,43.5 215,51.1 270,56.0 325,76.6 380,62.3 435,46.3 490,48.4 545,32.9 600,34.0"/>
+      <g font-size="12">
+        <text x="430" y="166" fill="var(--muted)">tokens per completion</text>
+        <text x="440" y="64" fill="var(--accent)">training reward</text>
+      </g>
+    </svg>
+  </figure>
+
+  <p style="margin-top:18px"><strong>What it gave up.</strong> Recall per flag stayed at 1.00 for six of eight flags.
+    The two cross-referencing checks lost recall: split purchases fell from 0.93 to 0.75, and vendor-to-employee
+    account matches fell from 1.00 to 0.69. Those are the next target.</p>
+
+  <h2>Run it</h2>
+<pre>git clone https://github.com/ratnapukiran/fraudRL && cd fraudRL
+pip install -e ".[dev]" && pytest
+python -m fraudrl show --seed 7
+python -m fraudrl build --train 2000 --validation 200 --test 300 --out data
+python -m fraudrl baselines --n 1000
+python -m fraudrl build --task statement --train 1000 --validation 100 --test 200 --out data/statement
+# RL: see the README for the Fireworks Serverless Training command</pre>
+
+  <h2>Next</h2>
+  <p>Planned changes: multi-turn tool use, where the model fetches history, receipts and vendor records itself;
+    harder statements; and rewards aimed at the cross-referencing checks that the budgeted model still misses.</p>
+
+  <footer>fraudRL · <a href="https://github.com/ratnapukiran/fraudRL">source on GitHub</a></footer>
+</main>
+</body>
+</html>

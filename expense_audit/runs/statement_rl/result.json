@@ -1,0 +1,10 @@
+{
+  "steps": 11,
+  "accepted_groups": 44,
+  "resolved_rows": 80,
+  "training_session": "accounts/<account>/trainingSessions/ts-6d2ab2e6f8d44c0fb6f19c0201f7a462",
+  "training_run": "accounts/<account>/trainingRuns/run-681c40d2707c42fd9570a30e0c66e54b",
+  "final_sampler_snapshot": "<account>/run-681c40d2707c42fd9570a30e0c66e54b/fraud-step-11-48c6323c",
+  "periodic_training_checkpoints": [],
+  "final_training_checkpoint": "<account>/run-681c40d2707c42fd9570a30e0c66e54b/fraud-state-step-11"
+}
