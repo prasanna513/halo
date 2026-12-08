@@ -9,4 +9,6 @@ runs/smoke/
 data/statement/*.jsonl
 runs/full/
 data/halo/
+data/offline_grpo_v1/
+data/statement_v1/
 runs/probe/*.log

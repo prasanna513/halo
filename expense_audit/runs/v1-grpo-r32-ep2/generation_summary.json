@@ -1,0 +1,31 @@
+{
+  "total_prompts": 300,
+  "kept_grpo_groups": 287,
+  "dropped_degenerate": 13,
+  "dropped_too_small": 0,
+  "total_kept_completions": 2295,
+  "mean_reward_range": 0.8737,
+  "elapsed_sec": 783.6,
+  "providers": {
+    "openrouter": {
+      "model": "openai/gpt-oss-20b",
+      "ok": 1800,
+      "errors": 0,
+      "mean_reward": 0.474,
+      "perfect_rate": 0.235,
+      "with_reasoning": 1800,
+      "prompt_tokens": 8848611,
+      "completion_tokens": 1325257
+    },
+    "nebius": {
+      "model": "openai/gpt-oss-120b",
+      "ok": 600,
+      "errors": 0,
+      "mean_reward": 0.8791,
+      "perfect_rate": 0.5367,
+      "with_reasoning": 600,
+      "prompt_tokens": 2950514,
+      "completion_tokens": 881011
+    }
+  }
+}
