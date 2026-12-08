@@ -82,11 +82,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--out",
-        default="/Users/pk/code/explore/halo-private/expense_audit/data/firecrawl_policy_grounding.json",
+        default=str(Path(__file__).resolve().parent.parent / "data" / "firecrawl_policy_grounding.json"),
     )
     parser.add_argument(
         "--env-file",
-        default="/Users/pk/code/explore/halo-private/.env",
+        default=str(Path(__file__).resolve().parents[2] / ".env"),
     )
     args = parser.parse_args()
 

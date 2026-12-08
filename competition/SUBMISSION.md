@@ -10,7 +10,7 @@
 
 ## What changed and why
 
-We post-trained `openai/gpt-oss-20b` (`unsloth/gpt-oss-20b-BF16`, LoRA `r=32`, `alpha=64`, Flash Attention 4 with live frozen attention sinks and `gpt-oss-harmony.jinja`) using **Halo Offline GRPO** (`scripts/training/grpo/offline.py`) on a verifiable corporate expense statement audit task (`expense_audit/`). Each statement contains 8–30 transactions plus employee directories, vendor master records, receipts, approvals, and prior-period history; an exact deterministic solver grades `(txn_id, flag)` findings by F1 across 8 real-world spend-policy rules (duplicate receipts, 3-day split purchases, missing receipts over $75, amount mismatches, blocked MCCs, meal caps, self-approval, and shell-vendor employee payout accounts). Because base `openai/gpt-oss-20b` under-reports cross-referencing fraud at `reasoning_effort=low` (F1 `0.4798`), we built a 287-group (2,295-completion) Offline GRPO dataset pairing on-policy `openai/gpt-oss-20b` rollouts (OpenRouter) with same-family `openai/gpt-oss-120b` Harmony teacher contrast rollouts (Nebius Token Factory), preserving both `analysis` (`thinking`) and `final` channels, and trained for 2 epochs (272 steps) on a single Modal B200.
+We post-trained `openai/gpt-oss-20b` (`unsloth/gpt-oss-20b-BF16`, LoRA `r=32`, `alpha=64`, Flash Attention 4 with live frozen attention sinks and `gpt-oss-harmony.jinja`) using **teacher-assisted Halo Offline GRPO** (`scripts/training/grpo/offline.py`) on a verifiable corporate expense statement audit task (`expense_audit/`). Each statement contains 8–30 transactions plus employee directories, vendor master records, receipts, approvals, and prior-period history; an exact deterministic solver grades `(txn_id, flag)` findings by F1 across 8 real-world spend-policy rules (duplicate receipts, 3-day split purchases, missing receipts over $75, amount mismatches, blocked MCCs, meal caps, self-approval, and shell-vendor employee payout accounts). Because base `openai/gpt-oss-20b` under-reports cross-referencing fraud at `reasoning_effort=low` (F1 `0.4798`), we built a 287-group (2,295-completion) Offline GRPO dataset mixing 6 on-policy `openai/gpt-oss-20b` attempts (OpenRouter) with 2 stronger-model `openai/gpt-oss-120b` teacher contrast attempts (Nebius Token Factory) per prompt — explicitly combining off-policy teacher distillation with group-relative negative pressure against 20B's own errors — preserving both `analysis` (`thinking`) and `final` channels, and trained for 2 epochs (272 steps) on a single Modal B200.
 
 ## Result
 
@@ -41,7 +41,16 @@ torchrun --nproc_per_node=1 scripts/training/grpo/offline.py \
     --report_to=none
 ```
 
-Requires **1× B200 GPU** (~28.5 minutes on Halo `blackwell-1.3.0`). To run via Modal:
+Requires **1× B200 GPU** (~28.5 minutes on Halo `blackwell-1.3.0`). Self-contained 3-seed evaluation (no pre-started server, no API keys, no extra packages; generates the exact 100-statement held-out split deterministically from stdlib `fraudrl`):
+
+```bash
+# Trained LoRA adapter (auto-detects adapter_config.json):
+python3 expense_audit/scripts/run_judge_eval.py --model prasanna513/gpt-oss-20b-expense-audit-grpo --seeds 42,43,44 --temperature 0.6 --max-tokens 4096 --reasoning-effort low
+# Base model:
+python3 expense_audit/scripts/run_judge_eval.py --model unsloth/gpt-oss-20b-BF16 --seeds 42,43,44 --temperature 0.6 --max-tokens 4096 --reasoning-effort low
+```
+
+To run training and eval via Modal:
 
 ```bash
 MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach expense_audit/integrations/halo/modal_train.py::train_offline_grpo
@@ -55,7 +64,7 @@ MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run --detach expense_audit/integration
 
 ## Limits
 
-Trained and evaluated at `reasoning_effort=low` with `max_tokens=4096` on full-context statements (up to 30 transactions). Cross-referencing rules (`SPLIT_PURCHASE` and `VENDOR_EMPLOYEE_ACCOUNT`) still account for most remaining misses (~45 and ~33 misses per 100-statement seed vs. ~62 and ~50 for base), and 2–6% of trained replies truncate at 4,096 tokens on the longest hard statements.
+Because each training group mixes 2 `openai/gpt-oss-120b` completions alongside 6 `openai/gpt-oss-20b` completions, `v1` is **teacher-assisted Offline GRPO** (closer to off-policy preference distillation from a stronger model than pure self-play RL); a 20B-only ablation (`v2-grpo-r32-ep2-selfonly`) is planned to isolate how much of the `+0.2849` F1 gain comes from 20B's own attempts versus the 120B contrast attempts. Trained and evaluated at `reasoning_effort=low` with `max_tokens=4096` on full-context statements (up to 30 transactions). Cross-referencing rules (`SPLIT_PURCHASE` and `VENDOR_EMPLOYEE_ACCOUNT`) still account for most remaining misses (~45 and ~33 misses per 100-statement seed vs. ~62 and ~50 for base), and 2–6% of trained replies truncate at 4,096 tokens on the longest hard statements.
 
 ## Acknowledgment
 

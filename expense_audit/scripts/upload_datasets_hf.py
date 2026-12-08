@@ -30,15 +30,15 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument(
         "--train-jsonl",
-        default="/Users/pk/code/explore/halo-private/expense_audit/data/offline_grpo_v1/offline_grpo_train.jsonl",
+        default=str(Path(__file__).resolve().parent.parent / "data" / "offline_grpo_v1" / "offline_grpo_train.jsonl"),
     )
     p.add_argument(
         "--eval-jsonl",
-        default="/Users/pk/code/explore/halo-private/expense_audit/data/statement_v1/test.jsonl",
+        default=str(Path(__file__).resolve().parent.parent / "data" / "statement_v1" / "test.jsonl"),
     )
     p.add_argument("--train-repo", default="prasanna513/expense-audit-offline-grpo")
     p.add_argument("--eval-repo", default="prasanna513/expense-audit-eval")
-    p.add_argument("--env-file", default="/Users/pk/code/explore/halo-private/.env")
+    p.add_argument("--env-file", default=str(Path(__file__).resolve().parents[2] / ".env"))
     p.add_argument("--private", action="store_true", default=True)
     args = p.parse_args()
 

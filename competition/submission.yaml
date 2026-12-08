@@ -16,16 +16,17 @@ title: "Post-training openai/gpt-oss-20b with Halo Offline GRPO for Corporate Ex
 
 description: >
   We post-trained openai/gpt-oss-20b (unsloth/gpt-oss-20b-BF16, LoRA r=32 with live frozen attention sinks and
-  Flash Attention 4) using Halo Offline GRPO on a verifiable corporate expense statement audit benchmark covering
-  8 deterministic spend-policy fraud rules (duplicate receipts, split purchases across 3-day windows, missing
-  receipts over $75, receipt amount mismatches, blocked MCCs, meal caps, self-approval, and shell-vendor
-  employee payout account matches). Training data consists of 287 disjoint prompt groups (2,295 graded
-  completions with full OpenAI Harmony analysis + final channels) combining on-policy openai/gpt-oss-20b
-  rollouts from OpenRouter with same-family openai/gpt-oss-120b teacher contrast rollouts from Nebius Token
-  Factory, grounded against real-world IRS/MCC/T&E audit standards via Firecrawl. On 100 disjoint held-out
-  statements evaluated across 3 seeds on the same Modal B200 vLLM server, Halo Offline GRPO raises mean F1
-  from 0.4798 to 0.7647 (+0.2849 absolute, +59.4% relative), more than doubling medium-statement F1
-  (0.3761 -> 0.7759) and lifting hard-statement F1 from 0.3839 to 0.7103.
+  Flash Attention 4) using teacher-assisted Halo Offline GRPO on a verifiable corporate expense statement audit
+  benchmark covering 8 deterministic spend-policy fraud rules (duplicate receipts, split purchases across 3-day
+  windows, missing receipts over $75, receipt amount mismatches, blocked MCCs, meal caps, self-approval, and
+  shell-vendor employee payout account matches). Each of the 287 disjoint training groups (2,295 graded
+  completions with full OpenAI Harmony analysis + final channels) mixes 6 on-policy openai/gpt-oss-20b attempts
+  (OpenRouter) with 2 stronger-model openai/gpt-oss-120b teacher contrast attempts (Nebius Token Factory), so
+  training combines off-policy teacher distillation with group-relative negative pressure against 20B's own
+  failure modes; all 8 policy rules were grounded against real-world IRS/MCC/T&E audit standards via Firecrawl.
+  On 100 disjoint held-out statements evaluated across 3 seeds on the same Modal B200 vLLM server, post-training
+  raises mean F1 from 0.4798 to 0.7647 (+0.2849 absolute, +59.4% relative), more than doubling medium-statement
+  F1 (0.3761 -> 0.7759) and lifting hard-statement F1 from 0.3839 to 0.7103.
 
 base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 
@@ -81,7 +82,7 @@ finetune:
   generated_with:
     - "openrouter: openai/gpt-oss-20b"
     - "nebius: openai/gpt-oss-120b"
-  eval_command: "python3 expense_audit/scripts/eval_statement_3seed.py --data prasanna513/expense-audit-eval --hf-split test --base-url http://127.0.0.1:8000/v1 --model unsloth/gpt-oss-20b-BF16 --seeds 42,43,44 --temperature 0.6 --max-tokens 4096 --reasoning-effort low"
+  eval_command: "python3 expense_audit/scripts/run_judge_eval.py --model prasanna513/gpt-oss-20b-expense-audit-grpo --seeds 42,43,44 --temperature 0.6 --max-tokens 4096 --reasoning-effort low"
   eval_data: "prasanna513/expense-audit-eval"
   post: ""
 
@@ -131,10 +132,15 @@ notes: >
   currently private while working and will be made public alongside final_review: true, writeup URL, and
   X post URL before pushing to the public prasanna513/halo fork.
 limitations: >
-  Trained and evaluated at reasoning_effort=low with max_tokens=4096 on full-context statements (up to 30
-  transactions). The two hardest cross-referencing rules (SPLIT_PURCHASE and VENDOR_EMPLOYEE_ACCOUNT) still
-  account for the majority of remaining misses (~45 and ~33 misses per 100-statement seed vs. ~62 and ~50
-  for base), and 2-6% of trained replies hit the 4096-token cap on the longest hard statements.
+  (1) Because each training group includes 2 completions from openai/gpt-oss-120b alongside 6 from
+  openai/gpt-oss-20b, v1 is teacher-assisted Offline GRPO (combining off-policy distillation from a stronger
+  same-family model with group-relative RL over 20B's own attempts) rather than pure self-play RL; a 20B-only
+  ablation (v2-grpo-r32-ep2-selfonly) is planned to isolate how much of the +0.2849 F1 gain comes from 20B's
+  own attempts vs. the 120B contrast completions. (2) Trained and evaluated at reasoning_effort=low with
+  max_tokens=4096 on full-context statements (up to 30 transactions). The two hardest cross-referencing rules
+  (SPLIT_PURCHASE and VENDOR_EMPLOYEE_ACCOUNT) still account for the majority of remaining misses (~45 and ~33
+  misses per 100-statement seed vs. ~62 and ~50 for base), and 2-6% of trained replies hit the 4096-token cap
+  on the longest hard statements.
 extra:
   model: "openai/gpt-oss-20b"
   run_id: "v1-grpo-r32-ep2"

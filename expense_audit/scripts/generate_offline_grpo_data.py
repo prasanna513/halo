@@ -111,7 +111,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--data", required=True, help="Path to train.jsonl")
     p.add_argument("--out-dir", required=True)
-    p.add_argument("--env-file", default="/Users/pk/code/explore/halo-private/.env")
+    p.add_argument("--env-file", default=str(Path(__file__).resolve().parents[2] / ".env"))
     p.add_argument("--limit", type=int, default=300)
     p.add_argument("--student-samples", type=int, default=6)
     p.add_argument("--teacher-samples", type=int, default=2)

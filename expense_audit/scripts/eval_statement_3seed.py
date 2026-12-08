@@ -30,8 +30,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from fraudrl.dataset import read_jsonl  # noqa: E402
+from fraudrl.dataset import SPLIT_SEEDS, read_jsonl  # noqa: E402
 from fraudrl.grader import grade_statement  # noqa: E402
+from fraudrl.statement import make_statement_row  # noqa: E402
 
 
 def load_dotenv(path: Path) -> dict[str, str]:
@@ -116,11 +117,16 @@ def std(xs: list[float]) -> float:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--data", required=True, help="Path to test.jsonl (or HF dataset id if --hf-split is set)")
+    p.add_argument(
+        "--data",
+        default="builtin:test",
+        help="Path to test.jsonl, 'builtin:test' (deterministic 100-statement stdlib split), or HF dataset id with --hf-split",
+    )
     p.add_argument("--hf-split", default="", help="If set, load --data from HuggingFace datasets with this split")
+    p.add_argument("--n-builtin", type=int, default=100, help="Number of statements when --data builtin:test")
     p.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     p.add_argument("--api-key-env", default="", help="Env var name holding Bearer token (optional for local vLLM)")
-    p.add_argument("--env-file", default="/Users/pk/code/explore/halo-private/.env")
+    p.add_argument("--env-file", default=str(Path(__file__).resolve().parents[2] / ".env"))
     p.add_argument("--model", required=True)
     p.add_argument("--limit", type=int, default=0, help="0 = all rows")
     p.add_argument("--seeds", default="42,43,44")
@@ -138,7 +144,9 @@ def main() -> None:
         if not api_key:
             raise SystemExit(f"Missing API key in env or {args.env_file}: {args.api_key_env}")
 
-    if args.hf_split:
+    if args.data == "builtin:test":
+        rows = [make_statement_row(SPLIT_SEEDS["test"] + i, "test") for i in range(args.n_builtin)]
+    elif args.hf_split:
         from datasets import load_dataset
         ds = load_dataset(args.data, split=args.hf_split)
         rows = [dict(r) for r in ds]
