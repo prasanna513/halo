@@ -1,0 +1,9214 @@
+{
+  "summary": {
+    "model": "openai/gpt-oss-20b",
+    "base_url": "https://openrouter.ai/api/v1",
+    "n_statements": 100,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "temperature": 0.6,
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "elapsed_sec": 136.2,
+    "total_prompt_tokens": 1527832,
+    "total_completion_tokens": 201784,
+    "mean_f1": 0.468,
+    "std_f1": 0.0214,
+    "mean_precision": 0.4994,
+    "mean_recall": 0.4797,
+    "mean_perfect": 0.2767,
+    "mean_by_difficulty": {
+      "easy": 0.7307,
+      "hard": 0.4119,
+      "medium": 0.3535
+    },
+    "per_seed": {
+      "42": {
+        "scored": 100,
+        "errors": 0,
+        "f1": 0.4451,
+        "precision": 0.4864,
+        "recall": 0.4588,
+        "perfect": 0.27,
+        "unparseable": 0,
+        "truncated": 0,
+        "mean_completion_tokens": 678.1,
+        "by_difficulty": {
+          "easy": 0.6367,
+          "hard": 0.3796,
+          "medium": 0.3905
+        },
+        "missed_by_flag": {
+          "SPLIT_PURCHASE": 64,
+          "VENDOR_EMPLOYEE_ACCOUNT": 50,
+          "MEAL_CAP_EXCEEDED": 31,
+          "MISSING_RECEIPT": 28,
+          "BLOCKED_MERCHANT": 24,
+          "DUPLICATE_RECEIPT": 19,
+          "SELF_APPROVAL": 17,
+          "AMOUNT_MISMATCH": 14
+        },
+        "extra_by_flag": {
+          "SELF_APPROVAL": 31,
+          "MISSING_RECEIPT": 17,
+          "DUPLICATE_RECEIPT": 16,
+          "AMOUNT_MISMATCH": 15,
+          "MEAL_CAP_EXCEEDED": 14,
+          "SPLIT_PURCHASE": 8,
+          "VENDOR_EMPLOYEE_ACCOUNT": 6,
+          "BLOCKED_MERCHANT": 4
+        }
+      },
+      "43": {
+        "scored": 100,
+        "errors": 0,
+        "f1": 0.4714,
+        "precision": 0.4951,
+        "recall": 0.4784,
+        "perfect": 0.28,
+        "unparseable": 0,
+        "truncated": 0,
+        "mean_completion_tokens": 625.6,
+        "by_difficulty": {
+          "easy": 0.7817,
+          "hard": 0.4335,
+          "medium": 0.3029
+        },
+        "missed_by_flag": {
+          "SPLIT_PURCHASE": 65,
+          "VENDOR_EMPLOYEE_ACCOUNT": 50,
+          "MISSING_RECEIPT": 27,
+          "MEAL_CAP_EXCEEDED": 25,
+          "BLOCKED_MERCHANT": 22,
+          "SELF_APPROVAL": 20,
+          "DUPLICATE_RECEIPT": 18,
+          "AMOUNT_MISMATCH": 18
+        },
+        "extra_by_flag": {
+          "DUPLICATE_RECEIPT": 26,
+          "MISSING_RECEIPT": 17,
+          "MEAL_CAP_EXCEEDED": 11,
+          "AMOUNT_MISMATCH": 9,
+          "SELF_APPROVAL": 9,
+          "SPLIT_PURCHASE": 6,
+          "VENDOR_EMPLOYEE_ACCOUNT": 1,
+          "BLOCKED_MERCHANT": 1
+        }
+      },
+      "44": {
+        "scored": 100,
+        "errors": 0,
+        "f1": 0.4875,
+        "precision": 0.5166,
+        "recall": 0.5018,
+        "perfect": 0.28,
+        "unparseable": 2,
+        "truncated": 1,
+        "mean_completion_tokens": 714.1,
+        "by_difficulty": {
+          "easy": 0.7738,
+          "hard": 0.4226,
+          "medium": 0.3672
+        },
+        "missed_by_flag": {
+          "SPLIT_PURCHASE": 58,
+          "VENDOR_EMPLOYEE_ACCOUNT": 47,
+          "BLOCKED_MERCHANT": 26,
+          "MISSING_RECEIPT": 24,
+          "MEAL_CAP_EXCEEDED": 23,
+          "SELF_APPROVAL": 22,
+          "AMOUNT_MISMATCH": 20,
+          "DUPLICATE_RECEIPT": 18
+        },
+        "extra_by_flag": {
+          "AMOUNT_MISMATCH": 24,
+          "MEAL_CAP_EXCEEDED": 17,
+          "MISSING_RECEIPT": 13,
+          "VENDOR_EMPLOYEE_ACCOUNT": 11,
+          "DUPLICATE_RECEIPT": 6,
+          "SPLIT_PURCHASE": 6,
+          "SELF_APPROVAL": 6,
+          "BLOCKED_MERCHANT": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "id": "stmt-test-20000000",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1276206",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3096,
+      "completion_tokens": 24,
+      "reasoning_chars": 33,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000001",
+      "difficulty": "easy",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T6938568",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3039,
+      "completion_tokens": 1071,
+      "reasoning_chars": 3418,
+      "content_chars": 113
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000002",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0277973",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T0327413",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0327413",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6470623",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6879463",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6879463",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7025779",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 7028,
+      "completion_tokens": 29,
+      "reasoning_chars": 59,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000003",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0186129",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T0758979",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3141094",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3687728",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3687728",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6959808",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T8420618",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8420618",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9246855",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6752,
+      "completion_tokens": 29,
+      "reasoning_chars": 55,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000004",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1654850",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T4004980",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6263905",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7688088",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9474068",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6380,
+      "completion_tokens": 27,
+      "reasoning_chars": 46,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000005",
+      "difficulty": "medium",
+      "reward": 0.6,
+      "precision": 0.6,
+      "recall": 0.6,
+      "valid": true,
+      "missed": [
+        [
+          "T1798749",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8197620",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T8801477",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8888106",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5044,
+      "completion_tokens": 3218,
+      "reasoning_chars": 8747,
+      "content_chars": 272
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000006",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T5739577",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8389824",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8729275",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9572990",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6909,
+      "completion_tokens": 42,
+      "reasoning_chars": 114,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000007",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3699,
+      "completion_tokens": 1830,
+      "reasoning_chars": 6018,
+      "content_chars": 66
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000008",
+      "difficulty": "hard",
+      "reward": 0.444444,
+      "precision": 0.3333333333333333,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T3734899",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T3751440",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3854266",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4562390",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7729618",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6006,
+      "completion_tokens": 129,
+      "reasoning_chars": 79,
+      "content_chars": 309
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000009",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3448,
+      "completion_tokens": 2798,
+      "reasoning_chars": 8081,
+      "content_chars": 115
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000010",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3433,
+      "completion_tokens": 2248,
+      "reasoning_chars": 7799,
+      "content_chars": 167
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000011",
+      "difficulty": "medium",
+      "reward": 0.2,
+      "precision": 0.16666666666666666,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T0901094",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2322185",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9681137",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [
+        [
+          "T1386585",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6001736",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6300580",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7344627",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8807672",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4389,
+      "completion_tokens": 138,
+      "reasoning_chars": 93,
+      "content_chars": 315
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000012",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3382,
+      "completion_tokens": 1811,
+      "reasoning_chars": 6346,
+      "content_chars": 72
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000013",
+      "difficulty": "easy",
+      "reward": 0.75,
+      "precision": 0.6,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T5087952",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5910707",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3661,
+      "completion_tokens": 1329,
+      "reasoning_chars": 3391,
+      "content_chars": 260
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000014",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0143617",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2032390",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6944881",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9909762",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3786,
+      "completion_tokens": 26,
+      "reasoning_chars": 40,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000015",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0941934",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4397115",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6082,
+      "completion_tokens": 36,
+      "reasoning_chars": 82,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000016",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T8444196",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3832,
+      "completion_tokens": 31,
+      "reasoning_chars": 66,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000017",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T8732777",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8732777",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9240757",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T9780304",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3380,
+      "completion_tokens": 26,
+      "reasoning_chars": 40,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000018",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0988145",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1063906",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2302796",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T3399614",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7045549",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7045549",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5101,
+      "completion_tokens": 27,
+      "reasoning_chars": 48,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000019",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T6860737",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3284,
+      "completion_tokens": 950,
+      "reasoning_chars": 3236,
+      "content_chars": 64
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000020",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T9620354",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6629,
+      "completion_tokens": 29,
+      "reasoning_chars": 59,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000021",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0985854",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6568575",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8095017",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9825128",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5083,
+      "completion_tokens": 35,
+      "reasoning_chars": 78,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000022",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5798,
+      "completion_tokens": 33,
+      "reasoning_chars": 75,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000023",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3117,
+      "completion_tokens": 1390,
+      "reasoning_chars": 4714,
+      "content_chars": 110
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000024",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1629454",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2330877",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9920225",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6578,
+      "completion_tokens": 37,
+      "reasoning_chars": 101,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000025",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T7097670",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4374,
+      "completion_tokens": 1354,
+      "reasoning_chars": 4066,
+      "content_chars": 64
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000026",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0535241",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1537911",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3741521",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8899162",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5864,
+      "completion_tokens": 27,
+      "reasoning_chars": 46,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000027",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5441,
+      "completion_tokens": 1536,
+      "reasoning_chars": 4388,
+      "content_chars": 219
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000028",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2916718",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5723755",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6394216",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4685,
+      "completion_tokens": 28,
+      "reasoning_chars": 47,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000029",
+      "difficulty": "medium",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T3669841",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6054409",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4734,
+      "completion_tokens": 1076,
+      "reasoning_chars": 3327,
+      "content_chars": 72
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000030",
+      "difficulty": "medium",
+      "reward": 0.4,
+      "precision": 1.0,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T3531116",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4468827",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9978936",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4463,
+      "completion_tokens": 299,
+      "reasoning_chars": 949,
+      "content_chars": 65
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000031",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0696957",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0696957",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6894731",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6961663",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6820,
+      "completion_tokens": 34,
+      "reasoning_chars": 85,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000032",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3939,
+      "completion_tokens": 2786,
+      "reasoning_chars": 7667,
+      "content_chars": 62
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000033",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2765018",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T3795232",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6760553",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5996,
+      "completion_tokens": 92,
+      "reasoning_chars": 291,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000034",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5689,
+      "completion_tokens": 533,
+      "reasoning_chars": 1731,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000035",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0627948",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1675160",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4279131",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6721731",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4649,
+      "completion_tokens": 40,
+      "reasoning_chars": 97,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000036",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6426,
+      "completion_tokens": 98,
+      "reasoning_chars": 287,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000037",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3515538",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4454546",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8559322",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6969,
+      "completion_tokens": 34,
+      "reasoning_chars": 76,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000038",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3144,
+      "completion_tokens": 1169,
+      "reasoning_chars": 3103,
+      "content_chars": 180
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000039",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0368770",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T2971771",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4093093",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7376511",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5653,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000040",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1891453",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7191122",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8170341",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6183,
+      "completion_tokens": 32,
+      "reasoning_chars": 78,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000041",
+      "difficulty": "easy",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T9633558",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3723,
+      "completion_tokens": 466,
+      "reasoning_chars": 1273,
+      "content_chars": 114
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000042",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T6825665",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6825665",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8548434",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9313352",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4923,
+      "completion_tokens": 47,
+      "reasoning_chars": 145,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000043",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3760343",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T4061689",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6107350",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3232,
+      "completion_tokens": 1299,
+      "reasoning_chars": 3699,
+      "content_chars": 114
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000044",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2515040",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4646278",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5835760",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6443477",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6458033",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7420650",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6747,
+      "completion_tokens": 28,
+      "reasoning_chars": 51,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000045",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1903588",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2814699",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3515922",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3619006",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5792595",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6449128",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7454286",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7796699",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6396,
+      "completion_tokens": 28,
+      "reasoning_chars": 52,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000046",
+      "difficulty": "medium",
+      "reward": 0.222222,
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T5363077",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7463392",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7463392",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T1147390",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1147390",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2075472",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2696784",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2769676",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2786033",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3240473",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3679738",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5363077",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5444879",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6147390",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6203893",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6384595",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7093896",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7093896",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7666018",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9796211",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9814517",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5620,
+      "completion_tokens": 1107,
+      "reasoning_chars": 3069,
+      "content_chars": 902
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000047",
+      "difficulty": "easy",
+      "reward": 0.181818,
+      "precision": 0.1,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0713149",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T0930695",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6137536",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6137536",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6585359",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7403614",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9502117",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9857373",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9934390",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 2929,
+      "completion_tokens": 967,
+      "reasoning_chars": 3217,
+      "content_chars": 443
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000048",
+      "difficulty": "medium",
+      "reward": 0.571429,
+      "precision": 1.0,
+      "recall": 0.4,
+      "valid": true,
+      "missed": [
+        [
+          "T2740924",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2973674",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9639294",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5223,
+      "completion_tokens": 324,
+      "reasoning_chars": 914,
+      "content_chars": 112
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000049",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6099,
+      "completion_tokens": 29,
+      "reasoning_chars": 59,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000050",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4016,
+      "completion_tokens": 657,
+      "reasoning_chars": 1984,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000051",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0896447",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1426801",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1426801",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1994941",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T2866405",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T3663260",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4330548",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6967274",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7101649",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7709727",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9452696",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6936,
+      "completion_tokens": 32,
+      "reasoning_chars": 74,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000052",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5769,
+      "completion_tokens": 31,
+      "reasoning_chars": 64,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000053",
+      "difficulty": "medium",
+      "reward": 0.769231,
+      "precision": 0.7142857142857143,
+      "recall": 0.8333333333333334,
+      "valid": true,
+      "missed": [
+        [
+          "T7754163",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T3190654",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3571319",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5035,
+      "completion_tokens": 3468,
+      "reasoning_chars": 9693,
+      "content_chars": 387
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000054",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5891,
+      "completion_tokens": 1831,
+      "reasoning_chars": 5096,
+      "content_chars": 215
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000055",
+      "difficulty": "hard",
+      "reward": 0.2,
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "valid": true,
+      "missed": [
+        [
+          "T0123153",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1214260",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4529758",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4597819",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5549147",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7040625",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9818125",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9818125",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6575,
+      "completion_tokens": 172,
+      "reasoning_chars": 535,
+      "content_chars": 64
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000056",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2920738",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3458945",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7545507",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5177,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000057",
+      "difficulty": "medium",
+      "reward": 0.666667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T4408866",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9254517",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5360,
+      "completion_tokens": 496,
+      "reasoning_chars": 1514,
+      "content_chars": 115
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000058",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T0104934",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2328662",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6510,
+      "completion_tokens": 403,
+      "reasoning_chars": 1053,
+      "content_chars": 219
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000059",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0514299",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T0632188",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2691574",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3767602",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5121227",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6349871",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7803861",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8817647",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5319,
+      "completion_tokens": 29,
+      "reasoning_chars": 49,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000060",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4907,
+      "completion_tokens": 32,
+      "reasoning_chars": 67,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000061",
+      "difficulty": "hard",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T5554788",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6432,
+      "completion_tokens": 814,
+      "reasoning_chars": 2545,
+      "content_chars": 169
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000062",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3312,
+      "completion_tokens": 2111,
+      "reasoning_chars": 5793,
+      "content_chars": 115
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000063",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0585907",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T3144303",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9149950",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9256160",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9259786",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4979,
+      "completion_tokens": 40,
+      "reasoning_chars": 102,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000064",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6133,
+      "completion_tokens": 1630,
+      "reasoning_chars": 4525,
+      "content_chars": 373
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000065",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6084,
+      "completion_tokens": 28,
+      "reasoning_chars": 47,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000066",
+      "difficulty": "hard",
+      "reward": 0.4,
+      "precision": 1.0,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T1345291",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1345291",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2156359",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5060160",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8726986",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9919699",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6393,
+      "completion_tokens": 1192,
+      "reasoning_chars": 3787,
+      "content_chars": 113
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000067",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6052,
+      "completion_tokens": 51,
+      "reasoning_chars": 157,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000068",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3099095",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5991,
+      "completion_tokens": 45,
+      "reasoning_chars": 127,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000069",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3296,
+      "completion_tokens": 1771,
+      "reasoning_chars": 5434,
+      "content_chars": 64
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000070",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2987045",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5512888",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5629586",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6699371",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7168616",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6761,
+      "completion_tokens": 31,
+      "reasoning_chars": 66,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000071",
+      "difficulty": "hard",
+      "reward": 0.181818,
+      "precision": 0.14285714285714285,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T3482096",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6815320",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T8499850",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T1610741",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T2327703",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T2908420",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8304372",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8566419",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9476677",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 7033,
+      "completion_tokens": 159,
+      "reasoning_chars": 100,
+      "content_chars": 370
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000072",
+      "difficulty": "hard",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T4830345",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5830,
+      "completion_tokens": 1273,
+      "reasoning_chars": 3752,
+      "content_chars": 217
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000073",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 2548,
+      "completion_tokens": 1981,
+      "reasoning_chars": 6339,
+      "content_chars": 64
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000074",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0053974",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T2807198",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4419145",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9419668",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9473821",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4994,
+      "completion_tokens": 30,
+      "reasoning_chars": 54,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000075",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3367692",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T4904446",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5038012",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5288828",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5129,
+      "completion_tokens": 27,
+      "reasoning_chars": 39,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000076",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0215247",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5626234",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5645152",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5645152",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5775386",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5827124",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6217196",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6351799",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9276569",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6933,
+      "completion_tokens": 50,
+      "reasoning_chars": 167,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000077",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4192,
+      "completion_tokens": 1964,
+      "reasoning_chars": 5485,
+      "content_chars": 170
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000078",
+      "difficulty": "hard",
+      "reward": 0.444444,
+      "precision": 0.8,
+      "recall": 0.3076923076923077,
+      "valid": true,
+      "missed": [
+        [
+          "T1485357",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3441869",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3919664",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4793795",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5332203",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5580476",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6577745",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6714702",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8658731",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T5039916",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6481,
+      "completion_tokens": 1402,
+      "reasoning_chars": 4021,
+      "content_chars": 248
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000079",
+      "difficulty": "medium",
+      "reward": 0.857143,
+      "precision": 0.75,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T3377333",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4621,
+      "completion_tokens": 789,
+      "reasoning_chars": 2346,
+      "content_chars": 212
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000080",
+      "difficulty": "medium",
+      "reward": 0.545455,
+      "precision": 1.0,
+      "recall": 0.375,
+      "valid": true,
+      "missed": [
+        [
+          "T1175549",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3717930",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5587262",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7692901",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8316797",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5022,
+      "completion_tokens": 1518,
+      "reasoning_chars": 4318,
+      "content_chars": 165
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000081",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2704188",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6833121",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6833121",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7933220",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9674825",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4729,
+      "completion_tokens": 47,
+      "reasoning_chars": 135,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000082",
+      "difficulty": "medium",
+      "reward": 0.074074,
+      "precision": 0.045454545454545456,
+      "recall": 0.2,
+      "valid": true,
+      "missed": [
+        [
+          "T0883178",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4904427",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4919108",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8548358",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T1498274",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2058391",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2396203",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T2462870",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2988234",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3009707",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3378746",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T3614772",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4556108",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4904427",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5127330",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5539184",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5698470",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T5839195",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6209417",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6353300",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8016424",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8152505",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8548358",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8963777",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9437091",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5595,
+      "completion_tokens": 407,
+      "reasoning_chars": 51,
+      "content_chars": 1156
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000083",
+      "difficulty": "easy",
+      "reward": 0.4,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T2930109",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T0323416",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9450317",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3061,
+      "completion_tokens": 1863,
+      "reasoning_chars": 6038,
+      "content_chars": 164
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000084",
+      "difficulty": "easy",
+      "reward": 0.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0143385",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7452829",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3730,
+      "completion_tokens": 999,
+      "reasoning_chars": 2447,
+      "content_chars": 160
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000085",
+      "difficulty": "hard",
+      "reward": 0.923077,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T5672899",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6419,
+      "completion_tokens": 1173,
+      "reasoning_chars": 3270,
+      "content_chars": 305
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000086",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4486,
+      "completion_tokens": 975,
+      "reasoning_chars": 2597,
+      "content_chars": 115
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000087",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4901,
+      "completion_tokens": 2115,
+      "reasoning_chars": 5721,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000088",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4295,
+      "completion_tokens": 35,
+      "reasoning_chars": 93,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000089",
+      "difficulty": "easy",
+      "reward": 0.181818,
+      "precision": 0.125,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T2875171",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5301500",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T0446895",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1641797",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3439135",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T4916943",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5301500",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6333168",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6333168",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3623,
+      "completion_tokens": 170,
+      "reasoning_chars": 99,
+      "content_chars": 396
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000090",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1052709",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4488224",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T5205736",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7883748",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4887,
+      "completion_tokens": 39,
+      "reasoning_chars": 110,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000091",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3026,
+      "completion_tokens": 1376,
+      "reasoning_chars": 4491,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000092",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0368111",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0961483",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1526806",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7032207",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7987372",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9604939",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6198,
+      "completion_tokens": 27,
+      "reasoning_chars": 42,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000093",
+      "difficulty": "medium",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T3480035",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4822,
+      "completion_tokens": 957,
+      "reasoning_chars": 2618,
+      "content_chars": 112
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000094",
+      "difficulty": "hard",
+      "reward": 0.090909,
+      "precision": 0.0625,
+      "recall": 0.16666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T1629817",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2757566",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4087153",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8344699",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T8980281",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [
+        [
+          "T0445863",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0445863",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1747569",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T1747569",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T1747569",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4145439",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T4145439",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4145439",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5779369",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5779369",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5779369",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6811227",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8175630",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8175630",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8175630",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6915,
+      "completion_tokens": 1014,
+      "reasoning_chars": 3204,
+      "content_chars": 567
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000095",
+      "difficulty": "hard",
+      "reward": 0.333333,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T2996922",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4769906",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5106362",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5425235",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5757095",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9810703",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [
+        [
+          "T3463436",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T3851552",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4769906",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4769906",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9561559",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9810703",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6068,
+      "completion_tokens": 173,
+      "reasoning_chars": 51,
+      "content_chars": 438
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000096",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T4003729",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4563,
+      "completion_tokens": 1384,
+      "reasoning_chars": 4248,
+      "content_chars": 282
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000097",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0450780",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4604931",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5555571",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4632,
+      "completion_tokens": 46,
+      "reasoning_chars": 139,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000098",
+      "difficulty": "medium",
+      "reward": 0.571429,
+      "precision": 0.4,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T5188736",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7227504",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9471038",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3957,
+      "completion_tokens": 103,
+      "reasoning_chars": 62,
+      "content_chars": 235
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000099",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2185319",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6564491",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7669270",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4745,
+      "completion_tokens": 25,
+      "reasoning_chars": 39,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000000",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3109,
+      "completion_tokens": 1201,
+      "reasoning_chars": 3676,
+      "content_chars": 64
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000001",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3026,
+      "completion_tokens": 1279,
+      "reasoning_chars": 4246,
+      "content_chars": 171
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000002",
+      "difficulty": "hard",
+      "reward": 0.923077,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "valid": true,
+      "missed": [
+        [
+          "T0327413",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 7041,
+      "completion_tokens": 1512,
+      "reasoning_chars": 3972,
+      "content_chars": 287
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000003",
+      "difficulty": "hard",
+      "reward": 0.285714,
+      "precision": 0.4,
+      "recall": 0.2222222222222222,
+      "valid": true,
+      "missed": [
+        [
+          "T0186129",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3141094",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3687728",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3687728",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6959808",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T8420618",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9246855",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T5964921",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6959808",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8636796",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6765,
+      "completion_tokens": 350,
+      "reasoning_chars": 818,
+      "content_chars": 272
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000004",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1654850",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T4004980",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6263905",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7688088",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9474068",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6380,
+      "completion_tokens": 39,
+      "reasoning_chars": 100,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000005",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1798749",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2564835",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8197620",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8516004",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8552304",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5044,
+      "completion_tokens": 29,
+      "reasoning_chars": 55,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000006",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T5739577",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8389824",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8729275",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9572990",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6909,
+      "completion_tokens": 30,
+      "reasoning_chars": 64,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000007",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3699,
+      "completion_tokens": 741,
+      "reasoning_chars": 2442,
+      "content_chars": 66
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000008",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T3734899",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6019,
+      "completion_tokens": 1138,
+      "reasoning_chars": 3327,
+      "content_chars": 115
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000009",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3448,
+      "completion_tokens": 874,
+      "reasoning_chars": 2688,
+      "content_chars": 115
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000010",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3433,
+      "completion_tokens": 2053,
+      "reasoning_chars": 6829,
+      "content_chars": 167
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000011",
+      "difficulty": "medium",
+      "reward": 0.2,
+      "precision": 0.16666666666666666,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T0901094",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2322185",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9681137",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [
+        [
+          "T4266984",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6001736",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6300580",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7344627",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8807672",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4402,
+      "completion_tokens": 128,
+      "reasoning_chars": 93,
+      "content_chars": 287
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000012",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2455801",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3369,
+      "completion_tokens": 1015,
+      "reasoning_chars": 2969,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000013",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0856760",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T3425796",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4673369",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3648,
+      "completion_tokens": 25,
+      "reasoning_chars": 39,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000014",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3786,
+      "completion_tokens": 2070,
+      "reasoning_chars": 6454,
+      "content_chars": 234
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000015",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T6784964",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6079,
+      "completion_tokens": 1231,
+      "reasoning_chars": 3524,
+      "content_chars": 169
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000016",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3819,
+      "completion_tokens": 1727,
+      "reasoning_chars": 6276,
+      "content_chars": 65
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000017",
+      "difficulty": "easy",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T8732777",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3380,
+      "completion_tokens": 1265,
+      "reasoning_chars": 4179,
+      "content_chars": 167
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000018",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0988145",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1063906",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2302796",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T3399614",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7045549",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7045549",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5101,
+      "completion_tokens": 72,
+      "reasoning_chars": 249,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000019",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T6860737",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3297,
+      "completion_tokens": 258,
+      "reasoning_chars": 821,
+      "content_chars": 64
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000020",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T9620354",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6616,
+      "completion_tokens": 29,
+      "reasoning_chars": 59,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000021",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0985854",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6568575",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8095017",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9825128",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5096,
+      "completion_tokens": 39,
+      "reasoning_chars": 101,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000022",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5808,
+      "completion_tokens": 60,
+      "reasoning_chars": 216,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000023",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3117,
+      "completion_tokens": 1062,
+      "reasoning_chars": 3311,
+      "content_chars": 110
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000024",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1629454",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2330877",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9920225",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6591,
+      "completion_tokens": 41,
+      "reasoning_chars": 112,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000025",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T7097670",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4374,
+      "completion_tokens": 868,
+      "reasoning_chars": 2553,
+      "content_chars": 64
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000026",
+      "difficulty": "hard",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T1537911",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5877,
+      "completion_tokens": 1891,
+      "reasoning_chars": 5663,
+      "content_chars": 163
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000027",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T6689643",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5441,
+      "completion_tokens": 1732,
+      "reasoning_chars": 4710,
+      "content_chars": 268
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000028",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2916718",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5723755",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6394216",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4685,
+      "completion_tokens": 27,
+      "reasoning_chars": 41,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000029",
+      "difficulty": "medium",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T3669841",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6054409",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4747,
+      "completion_tokens": 274,
+      "reasoning_chars": 769,
+      "content_chars": 72
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000030",
+      "difficulty": "medium",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T4468827",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4476,
+      "completion_tokens": 1224,
+      "reasoning_chars": 3261,
+      "content_chars": 161
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000031",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0696957",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0696957",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6894731",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6961663",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6820,
+      "completion_tokens": 27,
+      "reasoning_chars": 42,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000032",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3926,
+      "completion_tokens": 1653,
+      "reasoning_chars": 4478,
+      "content_chars": 62
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000033",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2765018",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T3795232",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6760553",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5996,
+      "completion_tokens": 51,
+      "reasoning_chars": 157,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000034",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5689,
+      "completion_tokens": 29,
+      "reasoning_chars": 55,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000035",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0627948",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1675160",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4279131",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6721731",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4662,
+      "completion_tokens": 41,
+      "reasoning_chars": 103,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000036",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6439,
+      "completion_tokens": 236,
+      "reasoning_chars": 715,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000037",
+      "difficulty": "hard",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T3515538",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4454546",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6969,
+      "completion_tokens": 819,
+      "reasoning_chars": 2352,
+      "content_chars": 66
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000038",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3157,
+      "completion_tokens": 1320,
+      "reasoning_chars": 3859,
+      "content_chars": 180
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000039",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5640,
+      "completion_tokens": 1625,
+      "reasoning_chars": 4351,
+      "content_chars": 213
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000040",
+      "difficulty": "hard",
+      "reward": 0.1,
+      "precision": 0.058823529411764705,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T1891453",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8170341",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T0182270",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T0777107",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1077330",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1451669",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1891453",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3689702",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3767149",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5141594",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5381174",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5832563",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6011899",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T6179632",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6666678",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8144246",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8170341",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9858049",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6196,
+      "completion_tokens": 310,
+      "reasoning_chars": 66,
+      "content_chars": 860
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000041",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T8124804",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [
+        [
+          "T9307580",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3710,
+      "completion_tokens": 1024,
+      "reasoning_chars": 3019,
+      "content_chars": 160
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000042",
+      "difficulty": "medium",
+      "reward": 0.16,
+      "precision": 0.09523809523809523,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T6825665",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9313352",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T0433017",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T0881587",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T0882785",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T1513396",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3375120",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T3555389",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T3567620",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3843711",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5046916",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5458102",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5969666",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6474268",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6763413",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7457807",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T7580355",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8548434",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8739176",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9313352",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9831630",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4936,
+      "completion_tokens": 405,
+      "reasoning_chars": 81,
+      "content_chars": 1064
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000043",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3760343",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T6107350",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3245,
+      "completion_tokens": 1031,
+      "reasoning_chars": 3334,
+      "content_chars": 64
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000044",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2515040",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4646278",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5835760",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6443477",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6458033",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7420650",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6760,
+      "completion_tokens": 32,
+      "reasoning_chars": 68,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000045",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1903588",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2814699",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3515922",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3619006",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5792595",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6449128",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7454286",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7796699",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6409,
+      "completion_tokens": 27,
+      "reasoning_chars": 42,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000046",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2458035",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3240473",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5363077",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6147390",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7463392",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7463392",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5607,
+      "completion_tokens": 27,
+      "reasoning_chars": 46,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000047",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T6585359",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 2929,
+      "completion_tokens": 1744,
+      "reasoning_chars": 5617,
+      "content_chars": 113
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000048",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2116271",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2740924",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2973674",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4929423",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9639294",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5236,
+      "completion_tokens": 28,
+      "reasoning_chars": 54,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000049",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6086,
+      "completion_tokens": 28,
+      "reasoning_chars": 47,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000050",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4016,
+      "completion_tokens": 486,
+      "reasoning_chars": 1538,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000051",
+      "difficulty": "hard",
+      "reward": 0.625,
+      "precision": 1.0,
+      "recall": 0.45454545454545453,
+      "valid": true,
+      "missed": [
+        [
+          "T1426801",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2866405",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4330548",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6967274",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7709727",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9452696",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6939,
+      "completion_tokens": 1539,
+      "reasoning_chars": 4003,
+      "content_chars": 266
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000052",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5782,
+      "completion_tokens": 120,
+      "reasoning_chars": 394,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000053",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0351488",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4323425",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5840506",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6168453",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7646593",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7754163",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5022,
+      "completion_tokens": 29,
+      "reasoning_chars": 61,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000054",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0733168",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T1096138",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1459545",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9564982",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5878,
+      "completion_tokens": 44,
+      "reasoning_chars": 126,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000055",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0123153",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1214260",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4529758",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4597819",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5549147",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6152209",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7040625",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9818125",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9818125",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6575,
+      "completion_tokens": 31,
+      "reasoning_chars": 65,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000056",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2920738",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3458945",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7545507",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5177,
+      "completion_tokens": 28,
+      "reasoning_chars": 50,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000057",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3991832",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4408866",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7428171",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T9254517",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5360,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000058",
+      "difficulty": "hard",
+      "reward": 0.727273,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T0104934",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2328662",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [
+        [
+          "T8997956",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6510,
+      "completion_tokens": 524,
+      "reasoning_chars": 1256,
+      "content_chars": 269
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000059",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0514299",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T0632188",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2691574",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3767602",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5121227",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6349871",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7803861",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8817647",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5322,
+      "completion_tokens": 46,
+      "reasoning_chars": 134,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000060",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4907,
+      "completion_tokens": 48,
+      "reasoning_chars": 142,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000061",
+      "difficulty": "hard",
+      "reward": 0.4,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T5554788",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6939370",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T0695888",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6872761",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8940554",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9404591",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6429,
+      "completion_tokens": 131,
+      "reasoning_chars": 99,
+      "content_chars": 289
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000062",
+      "difficulty": "easy",
+      "reward": 0.571429,
+      "precision": 0.4,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T4356312",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4356312",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6279185",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3315,
+      "completion_tokens": 1478,
+      "reasoning_chars": 4398,
+      "content_chars": 231
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000063",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0585907",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T3144303",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9149950",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9256160",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9259786",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4982,
+      "completion_tokens": 24,
+      "reasoning_chars": 36,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000064",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1014461",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1266205",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2045145",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3398501",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T3735682",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4571387",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7138281",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6133,
+      "completion_tokens": 35,
+      "reasoning_chars": 91,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000065",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6097,
+      "completion_tokens": 369,
+      "reasoning_chars": 1143,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000066",
+      "difficulty": "hard",
+      "reward": 0.571429,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T1345291",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2156359",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8726986",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9919699",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [
+        [
+          "T3832993",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4960639",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6393,
+      "completion_tokens": 130,
+      "reasoning_chars": 50,
+      "content_chars": 315
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000067",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6052,
+      "completion_tokens": 774,
+      "reasoning_chars": 2200,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000068",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3099095",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5978,
+      "completion_tokens": 1488,
+      "reasoning_chars": 4278,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000069",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3296,
+      "completion_tokens": 746,
+      "reasoning_chars": 2079,
+      "content_chars": 64
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000070",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2987045",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5512888",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5629586",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6699371",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7168616",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6748,
+      "completion_tokens": 29,
+      "reasoning_chars": 62,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000071",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3482096",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6815320",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T8499850",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9586630",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 7033,
+      "completion_tokens": 23,
+      "reasoning_chars": 23,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000072",
+      "difficulty": "hard",
+      "reward": 0.75,
+      "precision": 1.0,
+      "recall": 0.6,
+      "valid": true,
+      "missed": [
+        [
+          "T4807211",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T9035736",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5843,
+      "completion_tokens": 454,
+      "reasoning_chars": 1315,
+      "content_chars": 167
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000073",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 2548,
+      "completion_tokens": 864,
+      "reasoning_chars": 2631,
+      "content_chars": 64
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000074",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T9419668",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5007,
+      "completion_tokens": 1173,
+      "reasoning_chars": 2923,
+      "content_chars": 218
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000075",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3367692",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T4904446",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5038012",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5288828",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5129,
+      "completion_tokens": 45,
+      "reasoning_chars": 127,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000076",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0215247",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5626234",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5645152",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5645152",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5775386",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5827124",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6217196",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6351799",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9276569",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6933,
+      "completion_tokens": 35,
+      "reasoning_chars": 75,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000077",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4192,
+      "completion_tokens": 2976,
+      "reasoning_chars": 9083,
+      "content_chars": 170
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000078",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1485357",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3441869",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3919664",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4793795",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5010859",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5039916",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5332203",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5580476",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5580476",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6577745",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6714702",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7130486",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8658731",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6468,
+      "completion_tokens": 38,
+      "reasoning_chars": 97,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000079",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2652676",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5111494",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6768506",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4621,
+      "completion_tokens": 30,
+      "reasoning_chars": 54,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000080",
+      "difficulty": "medium",
+      "reward": 0.933333,
+      "precision": 1.0,
+      "recall": 0.875,
+      "valid": true,
+      "missed": [
+        [
+          "T8316797",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5009,
+      "completion_tokens": 2106,
+      "reasoning_chars": 6265,
+      "content_chars": 397
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000081",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2704188",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6833121",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6833121",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7933220",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9674825",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4716,
+      "completion_tokens": 43,
+      "reasoning_chars": 108,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000082",
+      "difficulty": "medium",
+      "reward": 0.105263,
+      "precision": 0.07142857142857142,
+      "recall": 0.2,
+      "valid": true,
+      "missed": [
+        [
+          "T0883178",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4904427",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4919108",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8548358",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T1498274",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2058391",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2396203",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3614772",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4026146",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4399584",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4556108",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T5127330",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5698470",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6209417",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6353300",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8548358",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9437091",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5595,
+      "completion_tokens": 1070,
+      "reasoning_chars": 3088,
+      "content_chars": 707
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000083",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0323416",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9450317",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3074,
+      "completion_tokens": 1723,
+      "reasoning_chars": 5051,
+      "content_chars": 213
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000084",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3730,
+      "completion_tokens": 851,
+      "reasoning_chars": 2499,
+      "content_chars": 62
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000085",
+      "difficulty": "hard",
+      "reward": 0.769231,
+      "precision": 0.7142857142857143,
+      "recall": 0.8333333333333334,
+      "valid": true,
+      "missed": [
+        [
+          "T6251241",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T2808305",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T3954421",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6429,
+      "completion_tokens": 1557,
+      "reasoning_chars": 4242,
+      "content_chars": 333
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000086",
+      "difficulty": "medium",
+      "reward": 0.666667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T5448344",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9731981",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4499,
+      "completion_tokens": 86,
+      "reasoning_chars": 68,
+      "content_chars": 184
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000087",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4901,
+      "completion_tokens": 997,
+      "reasoning_chars": 2200,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000088",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4282,
+      "completion_tokens": 36,
+      "reasoning_chars": 80,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000089",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T5301500",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T3439135",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3623,
+      "completion_tokens": 1192,
+      "reasoning_chars": 3314,
+      "content_chars": 170
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000090",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1052709",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4488224",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T5205736",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7883748",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4900,
+      "completion_tokens": 30,
+      "reasoning_chars": 66,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000091",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3026,
+      "completion_tokens": 1511,
+      "reasoning_chars": 4302,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000092",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0368111",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0961483",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1526806",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7032207",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7987372",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9604939",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6198,
+      "completion_tokens": 59,
+      "reasoning_chars": 192,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000093",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3480035",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4629198",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6414760",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4822,
+      "completion_tokens": 43,
+      "reasoning_chars": 119,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000094",
+      "difficulty": "hard",
+      "reward": 0.666667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T2757566",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8344699",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T8980281",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6915,
+      "completion_tokens": 477,
+      "reasoning_chars": 1252,
+      "content_chars": 170
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000095",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2996922",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3225034",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4769906",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5106362",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5425235",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5757095",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7947124",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9810703",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9907072",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6081,
+      "completion_tokens": 29,
+      "reasoning_chars": 66,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000096",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3703897",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5910498",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7407749",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8094708",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4576,
+      "completion_tokens": 28,
+      "reasoning_chars": 50,
+      "content_chars": 16
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000097",
+      "difficulty": "medium",
+      "reward": 0.4,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T4604931",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5555571",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T7548445",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4619,
+      "completion_tokens": 588,
+      "reasoning_chars": 1646,
+      "content_chars": 112
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000098",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3957,
+      "completion_tokens": 1587,
+      "reasoning_chars": 4486,
+      "content_chars": 115
+    },
+    {
+      "seed": 43,
+      "id": "stmt-test-20000099",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2185319",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6564491",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7669270",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4732,
+      "completion_tokens": 43,
+      "reasoning_chars": 111,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000000",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3109,
+      "completion_tokens": 1098,
+      "reasoning_chars": 3449,
+      "content_chars": 64
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000001",
+      "difficulty": "easy",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T6938568",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8611276",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3039,
+      "completion_tokens": 1587,
+      "reasoning_chars": 4994,
+      "content_chars": 63
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000002",
+      "difficulty": "hard",
+      "reward": 0.714286,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143,
+      "valid": true,
+      "missed": [
+        [
+          "T0327413",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6879463",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [
+        [
+          "T1289915",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1848239",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 7041,
+      "completion_tokens": 150,
+      "reasoning_chars": 55,
+      "content_chars": 371
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000003",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0186129",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T0758979",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3141094",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3687728",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3687728",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6959808",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T8420618",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8420618",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9246855",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6765,
+      "completion_tokens": 53,
+      "reasoning_chars": 158,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000004",
+      "difficulty": "hard",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T6263905",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6367,
+      "completion_tokens": 1583,
+      "reasoning_chars": 4101,
+      "content_chars": 213
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000005",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T1798749",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5031,
+      "completion_tokens": 1839,
+      "reasoning_chars": 5251,
+      "content_chars": 217
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000006",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T5739577",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8389824",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8729275",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9572990",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6896,
+      "completion_tokens": 34,
+      "reasoning_chars": 75,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000007",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3699,
+      "completion_tokens": 1936,
+      "reasoning_chars": 6093,
+      "content_chars": 66
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000008",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6019,
+      "completion_tokens": 3514,
+      "reasoning_chars": 9271,
+      "content_chars": 167
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000009",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3448,
+      "completion_tokens": 2155,
+      "reasoning_chars": 7321,
+      "content_chars": 115
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000010",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T7342775",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T5628869",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3433,
+      "completion_tokens": 879,
+      "reasoning_chars": 3661,
+      "content_chars": 165
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000011",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0901094",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2322185",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4266984",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T9681137",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4389,
+      "completion_tokens": 27,
+      "reasoning_chars": 47,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000012",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3382,
+      "completion_tokens": 1463,
+      "reasoning_chars": 4864,
+      "content_chars": 72
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000013",
+      "difficulty": "easy",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T0856760",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4673369",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3661,
+      "completion_tokens": 1000,
+      "reasoning_chars": 3018,
+      "content_chars": 64
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000014",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3799,
+      "completion_tokens": 788,
+      "reasoning_chars": 2161,
+      "content_chars": 234
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000015",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6082,
+      "completion_tokens": 411,
+      "reasoning_chars": 1189,
+      "content_chars": 117
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000016",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3819,
+      "completion_tokens": 1878,
+      "reasoning_chars": 5481,
+      "content_chars": 65
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000017",
+      "difficulty": "easy",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T8732777",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3393,
+      "completion_tokens": 910,
+      "reasoning_chars": 2724,
+      "content_chars": 167
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000018",
+      "difficulty": "medium",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T0988145",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1063906",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2302796",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7045549",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5101,
+      "completion_tokens": 859,
+      "reasoning_chars": 2190,
+      "content_chars": 117
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000019",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3297,
+      "completion_tokens": 1373,
+      "reasoning_chars": 3969,
+      "content_chars": 122
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000020",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T9620354",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6616,
+      "completion_tokens": 32,
+      "reasoning_chars": 63,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000021",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0985854",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6568575",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8095017",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9825128",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5083,
+      "completion_tokens": 28,
+      "reasoning_chars": 47,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000022",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5811,
+      "completion_tokens": 537,
+      "reasoning_chars": 1544,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000023",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3117,
+      "completion_tokens": 582,
+      "reasoning_chars": 1877,
+      "content_chars": 110
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000024",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1629454",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2330877",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9920225",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6578,
+      "completion_tokens": 29,
+      "reasoning_chars": 56,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000025",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4374,
+      "completion_tokens": 179,
+      "reasoning_chars": 578,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000026",
+      "difficulty": "hard",
+      "reward": 0.888889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T6063516",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5877,
+      "completion_tokens": 2315,
+      "reasoning_chars": 5921,
+      "content_chars": 267
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000027",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5441,
+      "completion_tokens": 1090,
+      "reasoning_chars": 3084,
+      "content_chars": 219
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000028",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2916718",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5723755",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6394216",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4698,
+      "completion_tokens": 39,
+      "reasoning_chars": 90,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000029",
+      "difficulty": "medium",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T3669841",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6054409",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4747,
+      "completion_tokens": 1052,
+      "reasoning_chars": 3197,
+      "content_chars": 72
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000030",
+      "difficulty": "medium",
+      "reward": 0.285714,
+      "precision": 0.2,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T4468827",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9978936",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [
+        [
+          "T0265792",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1237602",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T2590452",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4007900",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6540528",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8021847",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9183651",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9315104",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4476,
+      "completion_tokens": 206,
+      "reasoning_chars": 74,
+      "content_chars": 520
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000031",
+      "difficulty": "hard",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T0696957",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6820,
+      "completion_tokens": 650,
+      "reasoning_chars": 1705,
+      "content_chars": 167
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000032",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3926,
+      "completion_tokens": 1255,
+      "reasoning_chars": 3400,
+      "content_chars": 62
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000033",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2765018",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T3795232",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6760553",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5996,
+      "completion_tokens": 42,
+      "reasoning_chars": 111,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000034",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5676,
+      "completion_tokens": 733,
+      "reasoning_chars": 2146,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000035",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0627948",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1675160",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4279131",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6721731",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4662,
+      "completion_tokens": 40,
+      "reasoning_chars": 111,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000036",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6439,
+      "completion_tokens": 1262,
+      "reasoning_chars": 3657,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000037",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3515538",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4454546",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8559322",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6969,
+      "completion_tokens": 26,
+      "reasoning_chars": 46,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000038",
+      "difficulty": "easy",
+      "reward": 0.857143,
+      "precision": 0.75,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T9937280",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3144,
+      "completion_tokens": 894,
+      "reasoning_chars": 2626,
+      "content_chars": 229
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000039",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0368770",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T2971771",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4093093",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7376511",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5653,
+      "completion_tokens": 42,
+      "reasoning_chars": 119,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000040",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1891453",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7191122",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8170341",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6183,
+      "completion_tokens": 131,
+      "reasoning_chars": 439,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000041",
+      "difficulty": "easy",
+      "reward": 0.857143,
+      "precision": 0.75,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T9421763",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3723,
+      "completion_tokens": 1162,
+      "reasoning_chars": 3039,
+      "content_chars": 212
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000042",
+      "difficulty": "medium",
+      "reward": 0.166667,
+      "precision": 0.1,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T6825665",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8548434",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [
+        [
+          "T0433017",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T0881587",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T0882785",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T1513396",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3375120",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T3555389",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T3567620",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3843711",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5046916",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5458102",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5969666",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6474268",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6763413",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7457807",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7580355",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8548434",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8739176",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9831630",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4923,
+      "completion_tokens": 377,
+      "reasoning_chars": 63,
+      "content_chars": 1122
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000043",
+      "difficulty": "easy",
+      "reward": 0.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T4061689",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6107350",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3232,
+      "completion_tokens": 1015,
+      "reasoning_chars": 3079,
+      "content_chars": 172
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000044",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2515040",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4646278",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5835760",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6443477",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6458033",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7420650",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6747,
+      "completion_tokens": 30,
+      "reasoning_chars": 55,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000045",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": false,
+      "missed": [
+        [
+          "T1903588",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2814699",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3515922",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T3619006",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5792595",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6449128",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7454286",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7796699",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6409,
+      "completion_tokens": 1259,
+      "reasoning_chars": 3335,
+      "content_chars": 1296
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000046",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2458035",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3240473",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5363077",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6147390",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7463392",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T7463392",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5620,
+      "completion_tokens": 53,
+      "reasoning_chars": 160,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000047",
+      "difficulty": "easy",
+      "reward": 0.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T6137536",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6585359",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 2929,
+      "completion_tokens": 2140,
+      "reasoning_chars": 6545,
+      "content_chars": 163
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000048",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2116271",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T2740924",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2973674",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4929423",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9639294",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5223,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000049",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6096,
+      "completion_tokens": 41,
+      "reasoning_chars": 99,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000050",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4003,
+      "completion_tokens": 501,
+      "reasoning_chars": 1665,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000051",
+      "difficulty": "hard",
+      "reward": 0.4,
+      "precision": 0.75,
+      "recall": 0.2727272727272727,
+      "valid": true,
+      "missed": [
+        [
+          "T0896447",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1426801",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1426801",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2866405",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4330548",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6967274",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7709727",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9452696",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T1791147",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6926,
+      "completion_tokens": 2404,
+      "reasoning_chars": 6806,
+      "content_chars": 214
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000052",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5782,
+      "completion_tokens": 40,
+      "reasoning_chars": 104,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000053",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5035,
+      "completion_tokens": 2250,
+      "reasoning_chars": 6275,
+      "content_chars": 320
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000054",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0244147",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T0628596",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5891,
+      "completion_tokens": 491,
+      "reasoning_chars": 1235,
+      "content_chars": 315
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000055",
+      "difficulty": "hard",
+      "reward": 0.363636,
+      "precision": 1.0,
+      "recall": 0.2222222222222222,
+      "valid": true,
+      "missed": [
+        [
+          "T0123153",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1214260",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4529758",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4597819",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5549147",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7040625",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9818125",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6575,
+      "completion_tokens": 295,
+      "reasoning_chars": 795,
+      "content_chars": 116
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000056",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2920738",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T3458945",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7545507",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5177,
+      "completion_tokens": 28,
+      "reasoning_chars": 47,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000057",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3991832",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T4408866",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7428171",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T9254517",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5360,
+      "completion_tokens": 27,
+      "reasoning_chars": 46,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000058",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0104934",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T1315584",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2328662",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4046959",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7232471",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T7239237",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6497,
+      "completion_tokens": 27,
+      "reasoning_chars": 46,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000059",
+      "difficulty": "medium",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T2691574",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6349871",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5319,
+      "completion_tokens": 1098,
+      "reasoning_chars": 2953,
+      "content_chars": 356
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000060",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4894,
+      "completion_tokens": 317,
+      "reasoning_chars": 1051,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000061",
+      "difficulty": "hard",
+      "reward": 0.888889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T9560971",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6432,
+      "completion_tokens": 1323,
+      "reasoning_chars": 3702,
+      "content_chars": 267
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000062",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T4356312",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4356312",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3315,
+      "completion_tokens": 1359,
+      "reasoning_chars": 3815,
+      "content_chars": 182
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000063",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0585907",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T3144303",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T9149950",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9256160",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9259786",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4982,
+      "completion_tokens": 40,
+      "reasoning_chars": 99,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000064",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1014461",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1266205",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2045145",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T3398501",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T3735682",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4571387",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7138281",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6133,
+      "completion_tokens": 45,
+      "reasoning_chars": 133,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000065",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6097,
+      "completion_tokens": 47,
+      "reasoning_chars": 135,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000066",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1345291",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1345291",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T2156359",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5060160",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8018026",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8726986",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9827576",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T9919699",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6380,
+      "completion_tokens": 27,
+      "reasoning_chars": 51,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000067",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6052,
+      "completion_tokens": 28,
+      "reasoning_chars": 51,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000068",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3099095",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5978,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000069",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3283,
+      "completion_tokens": 1059,
+      "reasoning_chars": 3215,
+      "content_chars": 64
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000070",
+      "difficulty": "hard",
+      "reward": 0.285714,
+      "precision": 0.5,
+      "recall": 0.2,
+      "valid": true,
+      "missed": [
+        [
+          "T2987045",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5512888",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5629586",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6699371",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T7168616",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6748,
+      "completion_tokens": 179,
+      "reasoning_chars": 500,
+      "content_chars": 84
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000071",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3482096",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6815320",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T8499850",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9586630",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 7046,
+      "completion_tokens": 31,
+      "reasoning_chars": 60,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000072",
+      "difficulty": "hard",
+      "reward": 0.266667,
+      "precision": 0.2,
+      "recall": 0.4,
+      "valid": true,
+      "missed": [
+        [
+          "T4807211",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T4830345",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9035736",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [
+        [
+          "T0085782",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T0247079",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T1865272",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T3088929",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T4422353",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5719640",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T5866953",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8506232",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5843,
+      "completion_tokens": 222,
+      "reasoning_chars": 103,
+      "content_chars": 554
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000073",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 2535,
+      "completion_tokens": 1004,
+      "reasoning_chars": 3133,
+      "content_chars": 64
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000074",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T9419668",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5007,
+      "completion_tokens": 884,
+      "reasoning_chars": 2299,
+      "content_chars": 218
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000075",
+      "difficulty": "medium",
+      "reward": 0.307692,
+      "precision": 0.2222222222222222,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T4904446",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5038012",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T3811920",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4824162",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5038012",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5132903",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5145274",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5179713",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T8224417",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5116,
+      "completion_tokens": 651,
+      "reasoning_chars": 1391,
+      "content_chars": 454
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000076",
+      "difficulty": "hard",
+      "reward": 0.666667,
+      "precision": 0.8333333333333334,
+      "recall": 0.5555555555555556,
+      "valid": true,
+      "missed": [
+        [
+          "T5645152",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5827124",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6217196",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6351799",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T0215247",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6933,
+      "completion_tokens": 1532,
+      "reasoning_chars": 3193,
+      "content_chars": 1343
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000077",
+      "difficulty": "medium",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T9394563",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4192,
+      "completion_tokens": 1602,
+      "reasoning_chars": 4579,
+      "content_chars": 112
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000078",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1485357",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3441869",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3919664",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4793795",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5010859",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5039916",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5332203",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5580476",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5580476",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6577745",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6714702",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7130486",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8658731",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6481,
+      "completion_tokens": 30,
+      "reasoning_chars": 55,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000079",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2652676",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5111494",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6768506",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4634,
+      "completion_tokens": 37,
+      "reasoning_chars": 98,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000080",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": false,
+      "missed": [
+        [
+          "T1175549",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3717930",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5587262",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6661889",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7692901",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7978469",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T8316797",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9400170",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "length",
+      "prompt_tokens": 5009,
+      "completion_tokens": 4096,
+      "reasoning_chars": 11333,
+      "content_chars": 161
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000081",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2704188",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T6833121",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6833121",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7933220",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9674825",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4716,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000082",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0883178",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T4026146",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T4904427",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4919108",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8548358",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5582,
+      "completion_tokens": 27,
+      "reasoning_chars": 43,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000083",
+      "difficulty": "easy",
+      "reward": 0.666667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0323416",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9450317",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3074,
+      "completion_tokens": 1701,
+      "reasoning_chars": 5073,
+      "content_chars": 213
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000084",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T6973032",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3730,
+      "completion_tokens": 26,
+      "reasoning_chars": 41,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000085",
+      "difficulty": "hard",
+      "reward": 0.307692,
+      "precision": 0.2857142857142857,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T0161300",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T6251241",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6251241",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9429241",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T0161300",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2808305",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T3954421",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T7942198",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9429241",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6432,
+      "completion_tokens": 407,
+      "reasoning_chars": 19,
+      "content_chars": 1161
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000086",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T5448344",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T8316713",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4499,
+      "completion_tokens": 44,
+      "reasoning_chars": 127,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000087",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0196679",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T0333651",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1557231",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2517452",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2669545",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T2741637",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T3951650",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5130249",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T5647286",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6179611",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T6233869",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T8262431",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T8301503",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T8616040",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T9356958",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T9740170",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4901,
+      "completion_tokens": 1172,
+      "reasoning_chars": 2970,
+      "content_chars": 1025
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000088",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4295,
+      "completion_tokens": 35,
+      "reasoning_chars": 74,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000089",
+      "difficulty": "easy",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0888950",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T2875171",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T5301500",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T6333168",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3623,
+      "completion_tokens": 620,
+      "reasoning_chars": 1802,
+      "content_chars": 64
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000090",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1052709",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T4488224",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T5205736",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7883748",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4900,
+      "completion_tokens": 35,
+      "reasoning_chars": 92,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000091",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3013,
+      "completion_tokens": 566,
+      "reasoning_chars": 1594,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000092",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T0368111",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T0961483",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1526806",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T7032207",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7987372",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9604939",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6185,
+      "completion_tokens": 26,
+      "reasoning_chars": 38,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000093",
+      "difficulty": "medium",
+      "reward": 0.857143,
+      "precision": 0.75,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T3370973",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4809,
+      "completion_tokens": 1109,
+      "reasoning_chars": 3072,
+      "content_chars": 210
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000094",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T1629817",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T2757566",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4087153",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T7729188",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8344699",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T8980281",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6915,
+      "completion_tokens": 35,
+      "reasoning_chars": 92,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000095",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2996922",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3225034",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T4769906",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T5106362",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5425235",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5757095",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7947124",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T9810703",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T9907072",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6081,
+      "completion_tokens": 32,
+      "reasoning_chars": 67,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000096",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T3703897",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5910498",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7407749",
+          "SELF_APPROVAL"
+        ],
+        [
+          "T8094708",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4563,
+      "completion_tokens": 43,
+      "reasoning_chars": 123,
+      "content_chars": 16
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000097",
+      "difficulty": "medium",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T4604931",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4629,
+      "completion_tokens": 672,
+      "reasoning_chars": 1889,
+      "content_chars": 112
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000098",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3957,
+      "completion_tokens": 2296,
+      "reasoning_chars": 6060,
+      "content_chars": 115
+    },
+    {
+      "seed": 44,
+      "id": "stmt-test-20000099",
+      "difficulty": "medium",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T2185319",
+          "MISSING_RECEIPT"
+        ],
+        [
+          "T6564491",
+          "AMOUNT_MISMATCH"
+        ],
+        [
+          "T7669270",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4732,
+      "completion_tokens": 35,
+      "reasoning_chars": 82,
+      "content_chars": 16
+    }
+  ]
+}

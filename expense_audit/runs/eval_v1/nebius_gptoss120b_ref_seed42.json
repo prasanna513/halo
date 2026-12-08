@@ -1,0 +1,2124 @@
+{
+  "summary": {
+    "model": "openai/gpt-oss-120b",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "n_statements": 100,
+    "seeds": [
+      42
+    ],
+    "temperature": 0.6,
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "elapsed_sec": 38.0,
+    "total_prompt_tokens": 509452,
+    "total_completion_tokens": 150399,
+    "mean_f1": 0.8805,
+    "std_f1": 0.0,
+    "mean_precision": 0.9241,
+    "mean_recall": 0.867,
+    "mean_perfect": 0.59,
+    "mean_by_difficulty": {
+      "easy": 0.9673,
+      "hard": 0.8344,
+      "medium": 0.875
+    },
+    "per_seed": {
+      "42": {
+        "scored": 100,
+        "errors": 0,
+        "f1": 0.8805,
+        "precision": 0.9241,
+        "recall": 0.867,
+        "perfect": 0.59,
+        "unparseable": 0,
+        "truncated": 0,
+        "mean_completion_tokens": 1504.0,
+        "by_difficulty": {
+          "easy": 0.9673,
+          "hard": 0.8344,
+          "medium": 0.875
+        },
+        "missed_by_flag": {
+          "VENDOR_EMPLOYEE_ACCOUNT": 31,
+          "SPLIT_PURCHASE": 31,
+          "BLOCKED_MERCHANT": 3,
+          "MISSING_RECEIPT": 1,
+          "SELF_APPROVAL": 1,
+          "MEAL_CAP_EXCEEDED": 1,
+          "AMOUNT_MISMATCH": 1
+        },
+        "extra_by_flag": {
+          "SPLIT_PURCHASE": 19,
+          "DUPLICATE_RECEIPT": 9,
+          "VENDOR_EMPLOYEE_ACCOUNT": 2,
+          "MEAL_CAP_EXCEEDED": 1,
+          "MISSING_RECEIPT": 1,
+          "BLOCKED_MERCHANT": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "id": "stmt-test-20000000",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3106,
+      "completion_tokens": 1420,
+      "reasoning_chars": 4349,
+      "content_chars": 98
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000001",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3036,
+      "completion_tokens": 1460,
+      "reasoning_chars": 4319,
+      "content_chars": 257
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000002",
+      "difficulty": "hard",
+      "reward": 0.875,
+      "precision": 0.7777777777777778,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T1289915",
+          "MEAL_CAP_EXCEEDED"
+        ],
+        [
+          "T1289915",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 7038,
+      "completion_tokens": 1461,
+      "reasoning_chars": 3978,
+      "content_chars": 540
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000003",
+      "difficulty": "hard",
+      "reward": 0.588235,
+      "precision": 0.625,
+      "recall": 0.5555555555555556,
+      "valid": true,
+      "missed": [
+        [
+          "T0186129",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3687728",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8420618",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T9246855",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T0186129",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T5964921",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T6407133",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6762,
+      "completion_tokens": 1901,
+      "reasoning_chars": 5305,
+      "content_chars": 651
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000004",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6377,
+      "completion_tokens": 1558,
+      "reasoning_chars": 4506,
+      "content_chars": 400
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000005",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T1798749",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5041,
+      "completion_tokens": 2302,
+      "reasoning_chars": 6676,
+      "content_chars": 329
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000006",
+      "difficulty": "hard",
+      "reward": 0.333333,
+      "precision": 0.5,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T5739577",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8729275",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9572990",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T5710221",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6906,
+      "completion_tokens": 1689,
+      "reasoning_chars": 5040,
+      "content_chars": 178
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000007",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3696,
+      "completion_tokens": 1465,
+      "reasoning_chars": 4496,
+      "content_chars": 100
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000008",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6016,
+      "completion_tokens": 1990,
+      "reasoning_chars": 5686,
+      "content_chars": 253
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000009",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3445,
+      "completion_tokens": 836,
+      "reasoning_chars": 2511,
+      "content_chars": 175
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000010",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3430,
+      "completion_tokens": 1439,
+      "reasoning_chars": 4289,
+      "content_chars": 253
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000011",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4399,
+      "completion_tokens": 2772,
+      "reasoning_chars": 8292,
+      "content_chars": 327
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000012",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3379,
+      "completion_tokens": 1293,
+      "reasoning_chars": 4332,
+      "content_chars": 106
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000013",
+      "difficulty": "easy",
+      "reward": 0.857143,
+      "precision": 0.75,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T5910707",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3658,
+      "completion_tokens": 1496,
+      "reasoning_chars": 4081,
+      "content_chars": 323
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000014",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3796,
+      "completion_tokens": 1774,
+      "reasoning_chars": 5002,
+      "content_chars": 346
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000015",
+      "difficulty": "hard",
+      "reward": 0.571429,
+      "precision": 0.4,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T2064476",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6958127",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6999525",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6079,
+      "completion_tokens": 1897,
+      "reasoning_chars": 5681,
+      "content_chars": 402
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000016",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3829,
+      "completion_tokens": 923,
+      "reasoning_chars": 3210,
+      "content_chars": 69
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000017",
+      "difficulty": "easy",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T8732777",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3390,
+      "completion_tokens": 919,
+      "reasoning_chars": 2933,
+      "content_chars": 179
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000018",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5098,
+      "completion_tokens": 2593,
+      "reasoning_chars": 8473,
+      "content_chars": 423
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000019",
+      "difficulty": "easy",
+      "reward": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T3422759",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "extra": [
+        [
+          "T3422749",
+          "MISSING_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 3294,
+      "completion_tokens": 1437,
+      "reasoning_chars": 4502,
+      "content_chars": 182
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000020",
+      "difficulty": "hard",
+      "reward": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "valid": true,
+      "missed": [
+        [
+          "T9620354",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6626,
+      "completion_tokens": 752,
+      "reasoning_chars": 2028,
+      "content_chars": 20
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000021",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5093,
+      "completion_tokens": 1399,
+      "reasoning_chars": 3999,
+      "content_chars": 342
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000022",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5808,
+      "completion_tokens": 1702,
+      "reasoning_chars": 5166,
+      "content_chars": 20
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000023",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3114,
+      "completion_tokens": 773,
+      "reasoning_chars": 2434,
+      "content_chars": 170
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000024",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6588,
+      "completion_tokens": 872,
+      "reasoning_chars": 2457,
+      "content_chars": 250
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000025",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4384,
+      "completion_tokens": 1637,
+      "reasoning_chars": 5185,
+      "content_chars": 20
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000026",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5874,
+      "completion_tokens": 2232,
+      "reasoning_chars": 6454,
+      "content_chars": 327
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000027",
+      "difficulty": "medium",
+      "reward": 0.8,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T6145717",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6689643",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5438,
+      "completion_tokens": 2062,
+      "reasoning_chars": 5832,
+      "content_chars": 481
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000028",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4695,
+      "completion_tokens": 2133,
+      "reasoning_chars": 6826,
+      "content_chars": 255
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000029",
+      "difficulty": "medium",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T6054409",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4744,
+      "completion_tokens": 1316,
+      "reasoning_chars": 4092,
+      "content_chars": 190
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000030",
+      "difficulty": "medium",
+      "reward": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T9978936",
+          "SELF_APPROVAL"
+        ]
+      ],
+      "extra": [
+        [
+          "T8021847",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4473,
+      "completion_tokens": 1568,
+      "reasoning_chars": 4635,
+      "content_chars": 323
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000031",
+      "difficulty": "hard",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T0696957",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6817,
+      "completion_tokens": 1215,
+      "reasoning_chars": 3273,
+      "content_chars": 253
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000032",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3936,
+      "completion_tokens": 1280,
+      "reasoning_chars": 4002,
+      "content_chars": 96
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000033",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5993,
+      "completion_tokens": 1730,
+      "reasoning_chars": 4758,
+      "content_chars": 258
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000034",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5686,
+      "completion_tokens": 545,
+      "reasoning_chars": 1614,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000035",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4659,
+      "completion_tokens": 2137,
+      "reasoning_chars": 6192,
+      "content_chars": 329
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000036",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6436,
+      "completion_tokens": 949,
+      "reasoning_chars": 2827,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000037",
+      "difficulty": "hard",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T3515538",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8559322",
+          "MEAL_CAP_EXCEEDED"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6979,
+      "completion_tokens": 723,
+      "reasoning_chars": 2160,
+      "content_chars": 96
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000038",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3154,
+      "completion_tokens": 1352,
+      "reasoning_chars": 4171,
+      "content_chars": 266
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000039",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5650,
+      "completion_tokens": 1825,
+      "reasoning_chars": 5523,
+      "content_chars": 325
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000040",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6193,
+      "completion_tokens": 1387,
+      "reasoning_chars": 3757,
+      "content_chars": 253
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000041",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3720,
+      "completion_tokens": 1583,
+      "reasoning_chars": 4652,
+      "content_chars": 249
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000042",
+      "difficulty": "medium",
+      "reward": 0.666667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T6825665",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9313352",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4933,
+      "completion_tokens": 1646,
+      "reasoning_chars": 5342,
+      "content_chars": 176
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000043",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3242,
+      "completion_tokens": 1647,
+      "reasoning_chars": 5202,
+      "content_chars": 106
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000044",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T4646278",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7420650",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6757,
+      "completion_tokens": 1062,
+      "reasoning_chars": 3089,
+      "content_chars": 331
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000045",
+      "difficulty": "hard",
+      "reward": 0.933333,
+      "precision": 1.0,
+      "recall": 0.875,
+      "valid": true,
+      "missed": [
+        [
+          "T7796699",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6406,
+      "completion_tokens": 2932,
+      "reasoning_chars": 7935,
+      "content_chars": 561
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000046",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5617,
+      "completion_tokens": 2386,
+      "reasoning_chars": 6070,
+      "content_chars": 419
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000047",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 2926,
+      "completion_tokens": 1007,
+      "reasoning_chars": 3182,
+      "content_chars": 98
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000048",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 1.0,
+      "recall": 0.8,
+      "valid": true,
+      "missed": [
+        [
+          "T2740924",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5233,
+      "completion_tokens": 1135,
+      "reasoning_chars": 3213,
+      "content_chars": 325
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000049",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6096,
+      "completion_tokens": 1314,
+      "reasoning_chars": 3543,
+      "content_chars": 20
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000050",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4013,
+      "completion_tokens": 991,
+      "reasoning_chars": 3337,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000051",
+      "difficulty": "hard",
+      "reward": 0.666667,
+      "precision": 0.7,
+      "recall": 0.6363636363636364,
+      "valid": true,
+      "missed": [
+        [
+          "T0896447",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1426801",
+          "BLOCKED_MERCHANT"
+        ],
+        [
+          "T1426801",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9452696",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T3457577",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T3720870",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5507000",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6936,
+      "completion_tokens": 1382,
+      "reasoning_chars": 2974,
+      "content_chars": 781
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000052",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5779,
+      "completion_tokens": 303,
+      "reasoning_chars": 1057,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000053",
+      "difficulty": "medium",
+      "reward": 0.6,
+      "precision": 0.75,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T4323425",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5840506",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7754163",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T2981457",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5032,
+      "completion_tokens": 1936,
+      "reasoning_chars": 5333,
+      "content_chars": 325
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000054",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5888,
+      "completion_tokens": 1449,
+      "reasoning_chars": 3889,
+      "content_chars": 327
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000055",
+      "difficulty": "hard",
+      "reward": 0.5,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "valid": true,
+      "missed": [
+        [
+          "T0123153",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T4529758",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T4597819",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5549147",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7040625",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9818125",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6572,
+      "completion_tokens": 1863,
+      "reasoning_chars": 5016,
+      "content_chars": 252
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000056",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5187,
+      "completion_tokens": 1147,
+      "reasoning_chars": 3339,
+      "content_chars": 255
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000057",
+      "difficulty": "medium",
+      "reward": 0.571429,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T4408866",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T9254517",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [
+        [
+          "T9090571",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5357,
+      "completion_tokens": 1604,
+      "reasoning_chars": 4921,
+      "content_chars": 250
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000058",
+      "difficulty": "hard",
+      "reward": 0.909091,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "valid": true,
+      "missed": [
+        [
+          "T0104934",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6507,
+      "completion_tokens": 1251,
+      "reasoning_chars": 3602,
+      "content_chars": 409
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000059",
+      "difficulty": "medium",
+      "reward": 0.4,
+      "precision": 1.0,
+      "recall": 0.25,
+      "valid": true,
+      "missed": [
+        [
+          "T0514299",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T0632188",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T2691574",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5121227",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7803861",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8817647",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5319,
+      "completion_tokens": 2655,
+      "reasoning_chars": 7711,
+      "content_chars": 174
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000060",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4904,
+      "completion_tokens": 710,
+      "reasoning_chars": 2227,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000061",
+      "difficulty": "hard",
+      "reward": 0.888889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T9560971",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6429,
+      "completion_tokens": 1956,
+      "reasoning_chars": 5483,
+      "content_chars": 405
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000062",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3312,
+      "completion_tokens": 1303,
+      "reasoning_chars": 3771,
+      "content_chars": 175
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000063",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4979,
+      "completion_tokens": 1831,
+      "reasoning_chars": 4869,
+      "content_chars": 400
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000064",
+      "difficulty": "hard",
+      "reward": 0.923077,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "valid": true,
+      "missed": [
+        [
+          "T4571387",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6130,
+      "completion_tokens": 1249,
+      "reasoning_chars": 3207,
+      "content_chars": 479
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000065",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6094,
+      "completion_tokens": 1522,
+      "reasoning_chars": 4038,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000066",
+      "difficulty": "hard",
+      "reward": 0.857143,
+      "precision": 1.0,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T2156359",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8726986",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6390,
+      "completion_tokens": 1644,
+      "reasoning_chars": 4308,
+      "content_chars": 419
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000067",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6062,
+      "completion_tokens": 1301,
+      "reasoning_chars": 3957,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000068",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5988,
+      "completion_tokens": 1326,
+      "reasoning_chars": 3901,
+      "content_chars": 97
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000069",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3293,
+      "completion_tokens": 1335,
+      "reasoning_chars": 4106,
+      "content_chars": 98
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000070",
+      "difficulty": "hard",
+      "reward": 0.571429,
+      "precision": 1.0,
+      "recall": 0.4,
+      "valid": true,
+      "missed": [
+        [
+          "T2987045",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5512888",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6699371",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6758,
+      "completion_tokens": 1211,
+      "reasoning_chars": 3828,
+      "content_chars": 175
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000071",
+      "difficulty": "hard",
+      "reward": 0.571429,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T3482096",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T6815320",
+          "AMOUNT_MISMATCH"
+        ]
+      ],
+      "extra": [
+        [
+          "T8909444",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 7043,
+      "completion_tokens": 881,
+      "reasoning_chars": 2570,
+      "content_chars": 254
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000072",
+      "difficulty": "hard",
+      "reward": 0.909091,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T3950914",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5840,
+      "completion_tokens": 2149,
+      "reasoning_chars": 6259,
+      "content_chars": 482
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000073",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 2545,
+      "completion_tokens": 1047,
+      "reasoning_chars": 3142,
+      "content_chars": 98
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000074",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5004,
+      "completion_tokens": 1555,
+      "reasoning_chars": 4893,
+      "content_chars": 405
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000075",
+      "difficulty": "medium",
+      "reward": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "valid": true,
+      "missed": [
+        [
+          "T5038012",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T5179713",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5126,
+      "completion_tokens": 905,
+      "reasoning_chars": 2449,
+      "content_chars": 330
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000076",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 0.7272727272727273,
+      "recall": 0.8888888888888888,
+      "valid": true,
+      "missed": [
+        [
+          "T5645152",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T0215247",
+          "DUPLICATE_RECEIPT"
+        ],
+        [
+          "T1541172",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5626234",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6930,
+      "completion_tokens": 1355,
+      "reasoning_chars": 3379,
+      "content_chars": 746
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000077",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4189,
+      "completion_tokens": 1667,
+      "reasoning_chars": 5191,
+      "content_chars": 256
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000078",
+      "difficulty": "hard",
+      "reward": 0.7,
+      "precision": 1.0,
+      "recall": 0.5384615384615384,
+      "valid": true,
+      "missed": [
+        [
+          "T1485357",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T3441869",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T5332203",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6577745",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T6714702",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8658731",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6478,
+      "completion_tokens": 1551,
+      "reasoning_chars": 4424,
+      "content_chars": 529
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000079",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4631,
+      "completion_tokens": 1004,
+      "reasoning_chars": 2802,
+      "content_chars": 248
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000080",
+      "difficulty": "medium",
+      "reward": 0.888889,
+      "precision": 0.8,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T2515181",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T8316797",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 5019,
+      "completion_tokens": 2265,
+      "reasoning_chars": 6631,
+      "content_chars": 773
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000081",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4726,
+      "completion_tokens": 2813,
+      "reasoning_chars": 8227,
+      "content_chars": 344
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000082",
+      "difficulty": "medium",
+      "reward": 0.75,
+      "precision": 1.0,
+      "recall": 0.6,
+      "valid": true,
+      "missed": [
+        [
+          "T4919108",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T8548358",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 5592,
+      "completion_tokens": 937,
+      "reasoning_chars": 3277,
+      "content_chars": 261
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000083",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3071,
+      "completion_tokens": 1400,
+      "reasoning_chars": 4372,
+      "content_chars": 173
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000084",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3727,
+      "completion_tokens": 1551,
+      "reasoning_chars": 4985,
+      "content_chars": 96
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000085",
+      "difficulty": "hard",
+      "reward": 0.857143,
+      "precision": 0.75,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [
+        [
+          "T0161300",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T5672899",
+          "DUPLICATE_RECEIPT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 6429,
+      "completion_tokens": 2086,
+      "reasoning_chars": 6190,
+      "content_chars": 463
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000086",
+      "difficulty": "medium",
+      "reward": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "valid": true,
+      "missed": [
+        [
+          "T8316713",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "extra": [
+        [
+          "T8316717",
+          "BLOCKED_MERCHANT"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4496,
+      "completion_tokens": 1795,
+      "reasoning_chars": 5199,
+      "content_chars": 175
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000087",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4898,
+      "completion_tokens": 991,
+      "reasoning_chars": 2904,
+      "content_chars": 20
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000088",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4292,
+      "completion_tokens": 2166,
+      "reasoning_chars": 6831,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000089",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3620,
+      "completion_tokens": 1595,
+      "reasoning_chars": 5264,
+      "content_chars": 253
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000090",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4897,
+      "completion_tokens": 1728,
+      "reasoning_chars": 4967,
+      "content_chars": 325
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000091",
+      "difficulty": "easy",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3023,
+      "completion_tokens": 1087,
+      "reasoning_chars": 3642,
+      "content_chars": 16
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000092",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T7032207",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7987372",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6195,
+      "completion_tokens": 1344,
+      "reasoning_chars": 3869,
+      "content_chars": 330
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000093",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4819,
+      "completion_tokens": 1322,
+      "reasoning_chars": 3815,
+      "content_chars": 247
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000094",
+      "difficulty": "hard",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T2757566",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ],
+        [
+          "T7729188",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6912,
+      "completion_tokens": 631,
+      "reasoning_chars": 1815,
+      "content_chars": 326
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000095",
+      "difficulty": "hard",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 6078,
+      "completion_tokens": 1427,
+      "reasoning_chars": 3987,
+      "content_chars": 734
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000096",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4573,
+      "completion_tokens": 2130,
+      "reasoning_chars": 6208,
+      "content_chars": 342
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000097",
+      "difficulty": "medium",
+      "reward": 0.571429,
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T0450780",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "extra": [
+        [
+          "T6035448",
+          "SPLIT_PURCHASE"
+        ],
+        [
+          "T7548445",
+          "SPLIT_PURCHASE"
+        ]
+      ],
+      "finish_reason": "stop",
+      "prompt_tokens": 4629,
+      "completion_tokens": 1041,
+      "reasoning_chars": 2809,
+      "content_chars": 325
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000098",
+      "difficulty": "medium",
+      "reward": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "valid": true,
+      "missed": [],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 3954,
+      "completion_tokens": 1988,
+      "reasoning_chars": 5684,
+      "content_chars": 175
+    },
+    {
+      "seed": 42,
+      "id": "stmt-test-20000099",
+      "difficulty": "medium",
+      "reward": 0.8,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "valid": true,
+      "missed": [
+        [
+          "T7669270",
+          "VENDOR_EMPLOYEE_ACCOUNT"
+        ]
+      ],
+      "extra": [],
+      "finish_reason": "stop",
+      "prompt_tokens": 4742,
+      "completion_tokens": 1093,
+      "reasoning_chars": 3383,
+      "content_chars": 174
+    }
+  ]
+}
