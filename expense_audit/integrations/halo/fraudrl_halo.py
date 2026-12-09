@@ -96,7 +96,19 @@ class _StatementGrading:
         reference = self._reference(trajectory, context)
         if reference is None:
             return None
-        return grade_statement(trajectory.info.get("final_response", ""), reference)
+        try:
+            return grade_statement(trajectory.info.get("final_response", ""), reference)
+        except Exception:
+            return {
+                "reward": 0.0,
+                "valid": False,
+                "precision": 0.0,
+                "recall": 0.0,
+                "weighted_f1": 0.0,
+                "fabricated_txn_ids": [],
+                "critical_missed": [],
+                "hard_fail": "verifier_error",
+            }
 
     def _grade_episode(self, trajectory, context=None) -> EpisodeGrade:
         context = context or trajectory.info.get(CONTEXT_KEY) or {}
@@ -115,7 +127,10 @@ class _StatementGrading:
                 "outcome/parsed": float(result["valid"]),
                 "outcome/precision": float(result["precision"]),
                 "outcome/recall": float(result["recall"]),
+                "outcome/weighted_f1": float(result.get("weighted_f1", result["reward"])),
                 "outcome/perfect": float(result["reward"] == 1.0),
+                "outcome/fabricated_txn_id": float(bool(result.get("fabricated_txn_ids"))),
+                "outcome/critical_missed": float(len(result.get("critical_missed", []))),
                 "outcome/gold_findings": float(len(reference["findings"])),
             })
         return metrics

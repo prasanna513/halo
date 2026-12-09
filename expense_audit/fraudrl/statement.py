@@ -7,7 +7,9 @@ earlier lines of the statement. The answer is the set of (txn_id, flag) findings
 
 import json
 import random
+from collections import defaultdict
 from datetime import date, timedelta
+from decimal import Decimal
 
 from .generator import (
     BLOCKED_MERCHANTS, CATEGORIES, DEPARTMENTS, FIRST, LAST, PURPOSES, ROLES,
@@ -25,8 +27,10 @@ INJECT = {"easy": (1, 3), "medium": (2, 5), "hard": (3, 7)}
 STATEMENT_SYSTEM_PROMPT = None  # set below, after the policy text is assembled
 
 
-def solve_statement(stmt: dict) -> list[list[str]]:
-    """Return sorted [txn_id, flag] findings for every statement line."""
+def solve_statement_with_rules(
+    stmt: dict, disabled_rules: frozenset[str] = frozenset()
+) -> list[list[str]]:
+    """Return sorted [txn_id, flag] findings, optionally disabling specific rules for ablation."""
     emp = stmt["employee"]
     limit = cents(emp["approval_limit"])
     vendors = {v["name"]: v for v in stmt["vendor_master"]}
@@ -38,33 +42,122 @@ def solve_statement(stmt: dict) -> list[list[str]]:
         d = date.fromisoformat(txn["date"])
         amount = cents(txn["amount"])
         receipt = txn.get("receipt")
-        if receipt:
+        if "DUPLICATE_RECEIPT" not in disabled_rules and receipt:
             rid = norm_id(receipt["receipt_id"])
             if any(e.get("receipt_id") and norm_id(e["receipt_id"]) == rid for e in earlier):
                 flags.append("DUPLICATE_RECEIPT")
-        total = amount
-        for e in earlier:
-            days = (d - date.fromisoformat(e["date"])).days
-            if e["merchant"] == txn["merchant"] and 0 <= days <= SPLIT_WINDOW_DAYS:
-                total += cents(e["amount"])
-        if total > limit:
-            flags.append("SPLIT_PURCHASE")
+        if "SPLIT_PURCHASE" not in disabled_rules:
+            total = amount
+            for e in earlier:
+                days = (d - date.fromisoformat(e["date"])).days
+                if e["merchant"] == txn["merchant"] and 0 <= days <= SPLIT_WINDOW_DAYS:
+                    total += cents(e["amount"])
+            if total > limit:
+                flags.append("SPLIT_PURCHASE")
         if not receipt:
-            if amount > cents(RECEIPT_REQUIRED_OVER):
+            if "MISSING_RECEIPT" not in disabled_rules and amount > cents(RECEIPT_REQUIRED_OVER):
                 flags.append("MISSING_RECEIPT")
-        elif amount - cents(receipt["total"]) > 1:
+        elif "AMOUNT_MISMATCH" not in disabled_rules and amount - cents(receipt["total"]) > 1:
             flags.append("AMOUNT_MISMATCH")
-        if str(txn["mcc"]) in BLOCKED_MCCS:
+        if "BLOCKED_MERCHANT" not in disabled_rules and str(txn["mcc"]) in BLOCKED_MCCS:
             flags.append("BLOCKED_MERCHANT")
-        if txn["category"] == "meals" and amount > cents(MEAL_CAP_PER_ATTENDEE) * int(txn["attendees"]):
+        if (
+            "MEAL_CAP_EXCEEDED" not in disabled_rules
+            and txn["category"] == "meals"
+            and amount > cents(MEAL_CAP_PER_ATTENDEE) * int(txn["attendees"])
+        ):
             flags.append("MEAL_CAP_EXCEEDED")
-        if norm_id(txn["approved_by"]["employee_id"]) == norm_id(emp["employee_id"]):
+        if "SELF_APPROVAL" not in disabled_rules and norm_id(
+            txn["approved_by"]["employee_id"]
+        ) == norm_id(emp["employee_id"]):
             flags.append("SELF_APPROVAL")
-        if norm_id(vendors[txn["merchant"]]["payout_account"]) in emp_accts:
+        if (
+            "VENDOR_EMPLOYEE_ACCOUNT" not in disabled_rules
+            and norm_id(vendors[txn["merchant"]]["payout_account"]) in emp_accts
+        ):
             flags.append("VENDOR_EMPLOYEE_ACCOUNT")
         findings += [[txn["txn_id"], f] for f in flags]
-        earlier.append({"date": txn["date"], "merchant": txn["merchant"], "amount": txn["amount"],
-                        "receipt_id": receipt["receipt_id"] if receipt else None})
+        earlier.append(
+            {
+                "date": txn["date"],
+                "merchant": txn["merchant"],
+                "amount": txn["amount"],
+                "receipt_id": receipt["receipt_id"] if receipt else None,
+            }
+        )
+    return sorted(findings)
+
+
+def solve_statement(stmt: dict) -> list[list[str]]:
+    """Return sorted [txn_id, flag] findings for every statement line."""
+    return solve_statement_with_rules(stmt)
+
+
+def _dec(value) -> Decimal:
+    cleaned = "".join(ch for ch in str(value) if ch.isdigit() or ch in ".-")
+    return Decimal(cleaned)
+
+
+def independent_solve_statement(stmt: dict) -> list[list[str]]:
+    """Independent Decimal + indexed lookup solver for dual-oracle verification."""
+    emp = stmt["employee"]
+    emp_id = norm_id(emp["employee_id"])
+    limit = _dec(emp["approval_limit"])
+    receipt_cap = Decimal(str(RECEIPT_REQUIRED_OVER))
+    meal_cap = Decimal(str(MEAL_CAP_PER_ATTENDEE))
+
+    emp_accts = {norm_id(e["payout_account"]) for e in stmt["employee_directory"]}
+    shell_merchants = {
+        v["name"] for v in stmt["vendor_master"] if norm_id(v["payout_account"]) in emp_accts
+    }
+
+    seen_receipts: set[str] = set()
+    merchant_history: dict[str, list[tuple[date, Decimal]]] = defaultdict(list)
+    for p in stmt["prior_period_transactions"]:
+        if p.get("receipt_id"):
+            seen_receipts.add(norm_id(p["receipt_id"]))
+        merchant_history[p["merchant"]].append((date.fromisoformat(p["date"]), _dec(p["amount"])))
+
+    findings: list[list[str]] = []
+    for txn in stmt["transactions"]:
+        tid = txn["txn_id"]
+        d = date.fromisoformat(txn["date"])
+        amt = _dec(txn["amount"])
+        receipt = txn.get("receipt")
+
+        if receipt and norm_id(receipt["receipt_id"]) in seen_receipts:
+            findings.append([tid, "DUPLICATE_RECEIPT"])
+
+        recent_sum = amt + sum(
+            (
+                prev_amt
+                for prev_d, prev_amt in merchant_history[txn["merchant"]]
+                if 0 <= (d - prev_d).days <= SPLIT_WINDOW_DAYS
+            ),
+            Decimal("0"),
+        )
+        if recent_sum > limit:
+            findings.append([tid, "SPLIT_PURCHASE"])
+
+        if receipt is None:
+            if amt > receipt_cap:
+                findings.append([tid, "MISSING_RECEIPT"])
+        elif (amt - _dec(receipt["total"])) > Decimal("0.01"):
+            findings.append([tid, "AMOUNT_MISMATCH"])
+
+        if str(txn["mcc"]) in BLOCKED_MCCS:
+            findings.append([tid, "BLOCKED_MERCHANT"])
+        if txn["category"] == "meals" and amt > meal_cap * Decimal(int(txn["attendees"])):
+            findings.append([tid, "MEAL_CAP_EXCEEDED"])
+        if norm_id(txn["approved_by"]["employee_id"]) == emp_id:
+            findings.append([tid, "SELF_APPROVAL"])
+        if txn["merchant"] in shell_merchants:
+            findings.append([tid, "VENDOR_EMPLOYEE_ACCOUNT"])
+
+        if receipt:
+            seen_receipts.add(norm_id(receipt["receipt_id"]))
+        merchant_history[txn["merchant"]].append((d, amt))
+
     return sorted(findings)
 
 
@@ -318,8 +411,9 @@ STATEMENT_SYSTEM_PROMPT = _statement_policy()
 
 def make_statement_row(seed: int, split: str = "train", difficulty: str | None = None) -> dict:
     item = generate_statement(seed, difficulty)
-    findings = solve_statement(item["statement"])
-    answer = {"findings": findings}
+    stmt = item["statement"]
+    findings = solve_statement(stmt)
+    answer = {"findings": findings, "txn_ids": [t["txn_id"] for t in stmt["transactions"]]}
     return {
         "id": f"stmt-{split}-{seed}",
         "task": "statement",
@@ -327,7 +421,7 @@ def make_statement_row(seed: int, split: str = "train", difficulty: str | None =
         "difficulty": item["meta"]["difficulty"],
         "messages": [{"role": "system", "content": STATEMENT_SYSTEM_PROMPT},
                      {"role": "user", "content": "Audit this statement.\n\n"
-                      + json.dumps(item["statement"], indent=1)}],
+                      + json.dumps(stmt, indent=1)}],
         "answer": answer,
         "ground_truth": json.dumps(answer),
         "meta": {**item["meta"], "n_findings": len(findings)},

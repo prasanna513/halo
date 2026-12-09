@@ -69,12 +69,22 @@ def test_statement_reference_scores_one_and_shortcuts_low():
 
 
 def test_agent_tools_expose_everything_the_solver_needs():
-    from fraudrl.agent import ToolError, call_tool, make_agent_row, rebuild_from_tools
+    from fraudrl.agent import (
+        ToolError,
+        call_tool,
+        make_agent_row,
+        rebuild_from_tools,
+        reference_episode,
+        reference_episode_chunked,
+        reference_episode_reverse,
+    )
     from fraudrl.statement import generate_statement, solve_statement
 
-    for seed in range(300):
+    for seed in range(100):
         stmt = generate_statement(seed)["statement"]
-        assert solve_statement(rebuild_from_tools(stmt)) == solve_statement(stmt), seed
+        gold = solve_statement(stmt)
+        for ep_fn in (reference_episode, reference_episode_chunked, reference_episode_reverse):
+            assert solve_statement(rebuild_from_tools(stmt, ep_fn(stmt))) == gold, seed
     stmt = generate_statement(1)["statement"]
     with pytest.raises(ToolError):
         call_tool(stmt, "get_receipts", {"txn_ids": ""})
@@ -83,3 +93,89 @@ def test_agent_tools_expose_everything_the_solver_needs():
     assert "unknown transaction ID" in call_tool(stmt, "get_receipts", {"txn_ids": "T0000000"})
     row = make_agent_row(5)
     assert "transactions" not in row["prompt"] and json.loads(row["statement"])["transactions"]
+
+
+def test_dual_solvers_and_rule_ablation():
+    from fraudrl.solver import independent_solve
+    from fraudrl.statement import (
+        generate_statement,
+        independent_solve_statement,
+        solve_statement,
+        solve_statement_with_rules,
+    )
+
+    for seed in range(200):
+        case = generate(seed)["case"]
+        assert solve(case) == independent_solve(case), seed
+
+    stmts = [generate_statement(s)["statement"] for s in range(150)]
+    base = [solve_statement(st) for st in stmts]
+    for st, b in zip(stmts, base):
+        assert independent_solve_statement(st) == b
+    for flag in FLAGS:
+        diffs = sum(
+            solve_statement_with_rules(st, frozenset({flag})) != b for st, b in zip(stmts, base)
+        )
+        assert diffs > 0, f"rule {flag} had zero ablation impact"
+
+
+def test_statement_shortcuts_fabricated_ids_severity_and_hostile_inputs():
+    import time
+
+    from fraudrl.baselines import STATEMENT_BASELINES
+    from fraudrl.grader import grade_statement
+    from fraudrl.policy import REJECT_FLAGS
+    from fraudrl.statement import generate_statement, make_statement_row
+
+    items = [generate_statement(20_000_000 + i) for i in range(120)]
+    rows = [make_statement_row(20_000_000 + i, "test") for i in range(120)]
+    ceilings = {
+        "flag_nothing": 0.20,
+        "flag_everything": 0.20,
+        "random_flags": 0.25,
+        "naive_rules": 0.70,
+        "drop_cross_ref": 0.90,
+        "fabricated_id": 0.01,
+    }
+    for name, ceiling in ceilings.items():
+        mean = sum(
+            grade_statement(STATEMENT_BASELINES[name](it["statement"]), r["answer"])["reward"]
+            for it, r in zip(items, rows)
+        ) / len(rows)
+        assert mean < ceiling, f"{name}={mean:.3f} >= {ceiling}"
+
+    # Severity weighting & hard_fail_critical
+    mixed = next(
+        r
+        for r in rows
+        if any(f in REJECT_FLAGS for _, f in r["answer"]["findings"])
+        and any(f not in REJECT_FLAGS for _, f in r["answer"]["findings"])
+    )
+    findings = mixed["answer"]["findings"]
+    rej = next(p for p in findings if p[1] in REJECT_FLAGS)
+    rev = next(p for p in findings if p[1] not in REJECT_FLAGS)
+    drop_rej = json.dumps({"findings": [{"txn_id": t, "flags": [f]} for t, f in findings if [t, f] != rej]})
+    drop_rev = json.dumps({"findings": [{"txn_id": t, "flags": [f]} for t, f in findings if [t, f] != rev]})
+    assert (
+        grade_statement(drop_rej, mixed["answer"], severity_weighted=True)["reward"]
+        < grade_statement(drop_rev, mixed["answer"], severity_weighted=True)["reward"]
+    )
+    g_crit = grade_statement(drop_rej, mixed["answer"], hard_fail_critical=True)
+    assert g_crit["reward"] == 0.0 and g_crit["hard_fail"] == "missed_critical_fraud"
+
+    # Hostile / fuzz / DoS inputs must never raise and must finish in linear time
+    t0 = time.thread_time()
+    hostile = [
+        None,
+        123,
+        [],
+        "{" + '"a":' + "[" * 20_000 + "]" * 20_000 + "}",
+        "{" * 50_000,
+        "<think>{\"findings\": []}",
+        json.dumps({"findings": [{"txn_id": None, "flags": ["SELF_APPROVAL"]}]}),
+        json.dumps({"findings": [{"txn_id": "T123", "flags": [123]}]}),
+    ]
+    for payload in hostile:
+        assert grade_statement(payload, rows[0]["answer"])["reward"] == 0.0
+        assert grade(payload, {"decision": "APPROVE", "flags": []})["reward"] == 0.0
+    assert time.thread_time() - t0 < 2.0

@@ -101,7 +101,10 @@ def make_agent_row(seed: int, split: str = "train", difficulty: str | None = Non
     """A dataset row in Halo's async-GRPO shape: prompt, answer, plus the documents as context."""
     item = generate_statement(seed, difficulty)
     stmt = item["statement"]
-    answer = {"findings": solve_statement(stmt)}
+    answer = {
+        "findings": solve_statement(stmt),
+        "txn_ids": [t["txn_id"] for t in stmt["transactions"]],
+    }
     return {
         "id": f"agent-{split}-{seed}",
         "task": "statement_agent",
@@ -114,7 +117,7 @@ def make_agent_row(seed: int, split: str = "train", difficulty: str | None = Non
 
 
 def reference_episode(statement: dict) -> list[tuple[str, dict]]:
-    """A scripted episode that fetches everything; used by tests to check the tools suffice."""
+    """Scripted episode 1: fetch every document in bulk batches."""
     ids = ",".join(t["txn_id"] for t in statement["transactions"])
     merchants = ",".join(sorted({t["merchant"] for t in statement["transactions"]}))
     return [("list_transactions", {}), ("get_receipts", {"txn_ids": ids}), ("get_approvals", {"txn_ids": ids}),
@@ -122,16 +125,74 @@ def reference_episode(statement: dict) -> list[tuple[str, dict]]:
             ("get_prior_transactions", {})]
 
 
-def rebuild_from_tools(statement: dict) -> dict:
+def reference_episode_chunked(statement: dict, chunk_size: int = 4) -> list[tuple[str, dict]]:
+    """Scripted episode 2: fetch receipts, approvals and vendors in small chunks."""
+    txn_ids = [t["txn_id"] for t in statement["transactions"]]
+    merchants = sorted({t["merchant"] for t in statement["transactions"]})
+    calls: list[tuple[str, dict]] = [("list_transactions", {})]
+    for i in range(0, len(txn_ids), chunk_size):
+        batch = ",".join(txn_ids[i : i + chunk_size])
+        calls.append(("get_receipts", {"txn_ids": batch}))
+        calls.append(("get_approvals", {"txn_ids": batch}))
+    for i in range(0, len(merchants), chunk_size):
+        calls.append(("get_vendors", {"merchants": ",".join(merchants[i : i + chunk_size])}))
+    calls.append(("get_prior_transactions", {}))
+    calls.append(("get_employee_directory", {}))
+    return calls
+
+
+def reference_episode_reverse(statement: dict) -> list[tuple[str, dict]]:
+    """Scripted episode 3: fetch directory & history first, then transactions and lookups."""
+    ids = ",".join(reversed([t["txn_id"] for t in statement["transactions"]]))
+    merchants = ",".join(sorted({t["merchant"] for t in statement["transactions"]}, reverse=True))
+    return [
+        ("get_employee_directory", {}),
+        ("get_prior_transactions", {}),
+        ("list_transactions", {}),
+        ("get_vendors", {"merchants": merchants}),
+        ("get_approvals", {"txn_ids": ids}),
+        ("get_receipts", {"txn_ids": ids}),
+    ]
+
+
+def rebuild_from_tools(statement: dict, episode: list[tuple[str, dict]] | None = None) -> dict:
     """Reassemble the statement from tool observations alone (test helper)."""
-    obs = {name: json.loads(call_tool(statement, name, args)) for name, args in reference_episode(statement)}
+    calls = episode if episode is not None else reference_episode(statement)
+    list_txns: list[dict] = []
+    receipts: dict[str, object] = {}
+    approvals: dict[str, object] = {}
+    vendors: dict[str, dict] = {}
+    directory: list[dict] = []
+    prior: list[dict] = []
+
+    for name, args in calls:
+        payload = json.loads(call_tool(statement, name, args))
+        if name == "list_transactions":
+            list_txns = payload
+        elif name == "get_receipts":
+            receipts.update(payload)
+        elif name == "get_approvals":
+            approvals.update(payload)
+        elif name == "get_vendors":
+            for v in payload.values():
+                if isinstance(v, dict):
+                    vendors[v["name"]] = v
+        elif name == "get_employee_directory":
+            directory = payload
+        elif name == "get_prior_transactions":
+            prior = payload
+
     txns = []
-    for t in obs["list_transactions"]:
-        t = dict(t)
-        r = obs["get_receipts"][t["txn_id"]]
-        t["receipt"] = None if r == "no receipt on file" else r
-        t["approved_by"] = obs["get_approvals"][t["txn_id"]]
-        txns.append(t)
-    return {"employee": statement["employee"], "employee_directory": obs["get_employee_directory"],
-            "vendor_master": list(obs["get_vendors"].values()),
-            "prior_period_transactions": obs["get_prior_transactions"], "transactions": txns}
+    for t in list_txns:
+        row = dict(t)
+        r = receipts[row["txn_id"]]
+        row["receipt"] = None if r == "no receipt on file" else r
+        row["approved_by"] = approvals[row["txn_id"]]
+        txns.append(row)
+    return {
+        "employee": statement["employee"],
+        "employee_directory": directory,
+        "vendor_master": list(vendors.values()),
+        "prior_period_transactions": prior,
+        "transactions": txns,
+    }
