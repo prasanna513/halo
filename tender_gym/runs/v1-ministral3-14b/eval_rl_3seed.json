@@ -1,0 +1,81 @@
+{
+  "eval_id": "rl-v1-ministral3-14b",
+  "model": "prasanna513/ministral-3-14b-tender-gym-grpo",
+  "eval_set": "test",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "mean_f2": 0.6573,
+  "mean_f1": 0.5527,
+  "mean_precision": 0.437,
+  "mean_recall": 0.7527,
+  "mean_false_alarm_rate": 0.2693,
+  "mean_score_natural_mix": 0.0153,
+  "per_seed": {
+    "1": {
+      "detection": {
+        "recall": 0.739,
+        "false_alarm_rate": 0.268,
+        "precision": 0.433,
+        "f1": 0.546,
+        "f2": 0.647
+      },
+      "score_natural_mix": 0.021,
+      "score_case": {
+        "tries": 88,
+        "mean": 0.068
+      },
+      "score_clean": {
+        "tries": 153,
+        "mean": 0.008
+      },
+      "credited_cover_bids": "28/45",
+      "credited_split_purchase": "37/43",
+      "false_alarms": "41/153"
+    },
+    "2": {
+      "detection": {
+        "recall": 0.769,
+        "false_alarm_rate": 0.293,
+        "precision": 0.421,
+        "f1": 0.544,
+        "f2": 0.66
+      },
+      "score_natural_mix": 0.003,
+      "score_case": {
+        "tries": 91,
+        "mean": 0.191
+      },
+      "score_clean": {
+        "tries": 150,
+        "mean": -0.049
+      },
+      "credited_cover_bids": "30/47",
+      "credited_split_purchase": "40/44",
+      "false_alarms": "44/150"
+    },
+    "3": {
+      "detection": {
+        "recall": 0.75,
+        "false_alarm_rate": 0.247,
+        "precision": 0.457,
+        "f1": 0.568,
+        "f2": 0.665
+      },
+      "score_natural_mix": 0.022,
+      "score_case": {
+        "tries": 88,
+        "mean": 0.066
+      },
+      "score_clean": {
+        "tries": 150,
+        "mean": 0.01
+      },
+      "credited_cover_bids": "28/45",
+      "credited_split_purchase": "38/43",
+      "false_alarms": "37/150"
+    }
+  }
+}

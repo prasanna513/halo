@@ -1,0 +1,81 @@
+{
+  "eval_id": "base-ministral3-14b",
+  "model": "mistralai/Ministral-3-14B-Reasoning-2512",
+  "eval_set": "test",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "mean_f2": 0.0907,
+  "mean_f1": 0.0783,
+  "mean_precision": 0.0637,
+  "mean_recall": 0.1013,
+  "mean_false_alarm_rate": 0.409,
+  "mean_score_natural_mix": -0.6063,
+  "per_seed": {
+    "1": {
+      "detection": {
+        "recall": 0.087,
+        "false_alarm_rate": 0.39,
+        "precision": 0.058,
+        "f1": 0.07,
+        "f2": 0.079
+      },
+      "score_natural_mix": -0.613,
+      "score_case": {
+        "tries": 92,
+        "mean": -1.893
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.258
+      },
+      "credited_cover_bids": "1/48",
+      "credited_split_purchase": "7/44",
+      "false_alarms": "64/164"
+    },
+    "2": {
+      "detection": {
+        "recall": 0.076,
+        "false_alarm_rate": 0.417,
+        "precision": 0.048,
+        "f1": 0.059,
+        "f2": 0.068
+      },
+      "score_natural_mix": -0.616,
+      "score_case": {
+        "tries": 92,
+        "mean": -1.923
+      },
+      "score_clean": {
+        "tries": 163,
+        "mean": -0.254
+      },
+      "credited_cover_bids": "1/48",
+      "credited_split_purchase": "6/44",
+      "false_alarms": "68/163"
+    },
+    "3": {
+      "detection": {
+        "recall": 0.141,
+        "false_alarm_rate": 0.42,
+        "precision": 0.085,
+        "f1": 0.106,
+        "f2": 0.125
+      },
+      "score_natural_mix": -0.59,
+      "score_case": {
+        "tries": 92,
+        "mean": -1.732
+      },
+      "score_clean": {
+        "tries": 162,
+        "mean": -0.273
+      },
+      "credited_cover_bids": "3/48",
+      "credited_split_purchase": "10/44",
+      "false_alarms": "68/162"
+    }
+  }
+}

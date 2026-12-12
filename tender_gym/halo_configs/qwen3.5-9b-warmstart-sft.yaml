@@ -1,0 +1,56 @@
+# Warm start: supervised fine-tuning of Qwen3.5-9B (LoRA) on Qwen3.8-27B's graded-correct investigations of training
+# tasks (tender_gym.warmstart: covers, splits, and clean tasks it correctly left alone), before environmental GRPO.
+# Launch (tender_gym/modal_app.py warmstart does all of this):
+#   torchrun --nproc_per_node=1 scripts/training/sft.py <this config>
+# then scripts/after_training/merge_peft_adapters.py folds the adapter into the base for the eval and for RL.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-9B
+attn_implementation: flash_attention_2
+
+# --- Dataset: one conversation per kept run, rendered as the RL episode renders (same system prompt, tools, template) ---
+dataset:
+- /root/lui/tender_gym/output/warmstart/sft.jsonl
+conversation_field: messages
+tools_field: tools                   # the run_sql / search_text schemas, rendered into the system turn as in RL
+test_size: 0.05
+train_on_completions_only: true      # loss on the teacher's turns (reasoning, tool calls, report), not on prompts or tool results
+assistant_message_template: "<|im_start|>assistant\n"
+chat_template: jinja-templates/qwen3/qwen3.5-reasoning-effort.jinja   # the template RL trains and vLLM serves with
+force_chat_template: true
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- LoRA (as in the RL config) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: about 120 conversations, two passes ---
+num_train_epochs: 2.0
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-04               # Halo's SFT LoRA recipes
+lr_scheduler_type: cosine
+warmup_steps: 3
+max_length: 32768                    # whole episodes; none is cut
+packing: false
+gradient_checkpointing: true
+bf16: true
+liger_kernel_config:                 # lm_head and the loss fused: no logits plane (a 29k-token row x 248k vocab is ~29 GB in fp32;
+  cross_entropy: false               # ws1 ran out of memory on one H100 at its second step without this)
+  fused_linear_cross_entropy: true
+
+# --- Output ---
+output_dir: /vol/runs/RUN_NAME/sft
+save_strategy: epoch                 # run_trainer saves nothing by itself: a checkpoint per epoch, the last kept
+save_total_limit: 1
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: ["none"]
+remove_unused_columns: false
+seed: 42

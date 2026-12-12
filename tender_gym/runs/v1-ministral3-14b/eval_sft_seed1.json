@@ -1,0 +1,37 @@
+{
+  "eval_id": "sft-ministral3-14b",
+  "model": "/outputs/runs/v1-ministral3-14b/sft_merged",
+  "eval_set": "test",
+  "seeds": [
+    1
+  ],
+  "mean_f2": 0.553,
+  "mean_f1": 0.457,
+  "mean_precision": 0.353,
+  "mean_recall": 0.644,
+  "mean_false_alarm_rate": 0.327,
+  "mean_score_natural_mix": -0.109,
+  "per_seed": {
+    "1": {
+      "detection": {
+        "recall": 0.644,
+        "false_alarm_rate": 0.327,
+        "precision": 0.353,
+        "f1": 0.457,
+        "f2": 0.553
+      },
+      "score_natural_mix": -0.109,
+      "score_case": {
+        "tries": 90,
+        "mean": -0.258
+      },
+      "score_clean": {
+        "tries": 150,
+        "mean": -0.068
+      },
+      "credited_cover_bids": "26/48",
+      "credited_split_purchase": "32/42",
+      "false_alarms": "49/150"
+    }
+  }
+}
