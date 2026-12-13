@@ -1,0 +1,74 @@
+{
+  "model": "prasanna513/nemotron-3.5-lightning-tender-gym-grpo",
+  "revision": "v1-nemotron-lightning-offline-grpo",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "per_seed": {
+    "1": {
+      "detection": {
+        "recall": 0.5,
+        "false_alarm_rate": 0.409,
+        "precision": 0.253,
+        "f1": 0.336,
+        "f2": 0.418
+      },
+      "score_natural_mix": -0.306,
+      "score_case": {
+        "tries": 92,
+        "mean": -0.723
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.19
+      },
+      "credited_cover_bids": "16/48",
+      "credited_split_purchase": "30/44",
+      "false_alarms": "67/164"
+    },
+    "2": {
+      "detection": {
+        "recall": 0.565,
+        "false_alarm_rate": 0.488,
+        "precision": 0.243,
+        "f1": 0.34,
+        "f2": 0.447
+      },
+      "score_natural_mix": -0.327,
+      "score_case": {
+        "tries": 92,
+        "mean": -0.532
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.27
+      },
+      "credited_cover_bids": "15/48",
+      "credited_split_purchase": "38/44",
+      "false_alarms": "80/164"
+    },
+    "3": {
+      "detection": {
+        "recall": 0.522,
+        "false_alarm_rate": 0.457,
+        "precision": 0.24,
+        "f1": 0.329,
+        "f2": 0.423
+      },
+      "score_natural_mix": -0.307,
+      "score_case": {
+        "tries": 92,
+        "mean": -0.654
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.211
+      },
+      "credited_cover_bids": "13/48",
+      "credited_split_purchase": "34/44",
+      "false_alarms": "75/164"
+    }
+  }
+}

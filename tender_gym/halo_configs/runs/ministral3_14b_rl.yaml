@@ -1,0 +1,89 @@
+# Stage 2 (Environmental GRPO) for ft-mistral on Verran Tender Gym.
+# Starts from the merged Stage-1 SFT checkpoint of mistralai/Ministral-3-14B-Reasoning-2512.
+# Uses SGLang 0.5.22 rollout backend (FIXED_LLAMA_4_SCALE_START=16384 matches Ministral 3's
+# original_max_position_embeddings=16384 on Halo HF-format merged checkpoints up to 65k context,
+# with Halo's llava_selected_processor patch in sglang-0.5.22-1.3.1).
+#
+# Launch (after starting sglang-0.5.22-1.3.1 on port 30000):
+#   torchrun --nproc_per_node=1 -m tender_gym.halo_run train tender_gym/halo_configs/runs/ministral3_14b_rl.yaml
+
+# --- Model ---
+model_name_or_path: outputs/ministral3_14b_sft/merged
+use_liger_kernel: false
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Environment ---
+environment_type: tender_gym
+max_turns: 16
+environment_kwargs:
+  worlds_root: tender_gym/output
+  max_length_cutoff_recoveries: 2
+  false_alarm_scale: 1.0
+rewards:
+  - source: environment
+
+# --- Rollouts (SGLang) ---
+rollout_backend: sglang
+rollout_server_configs:
+- url: "http://localhost:30000"
+  group_port: 51216
+rollout_connection_timeout: 600.0
+request_timeout: 600.0
+max_retries: 1
+episode_timeout: 1500
+max_concurrent_rollouts: 48
+rollout_actor_budget: 8
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 8192
+rollout_max_episode_tokens: 49152
+enable_prefetch: true
+train_on_sampled_tokens: false
+
+# --- Data (natural fraud mix without bid rotation: 40 blocks x 6 tasks = 240 tasks) ---
+dataset:
+- tender_gym/output/halo_data/train_natural_s2.jsonl
+context_fields: [world, task]
+shuffle_dataset: false
+max_prompt_length: null
+
+# --- GRPO ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 48
+per_device_eval_batch_size: 1
+eval_strategy: "no"
+
+# --- Optimization ---
+max_steps: 24
+learning_rate: 1.0e-05
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 2
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+bf16: true
+
+# --- Output & Logging ---
+output_dir: outputs/ministral3_14b_rl/checkpoints
+save_steps: 2
+save_total_limit: 5
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: ["none"]
+seed: 42

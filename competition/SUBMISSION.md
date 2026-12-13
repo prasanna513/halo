@@ -1,45 +1,32 @@
-# Submission
+# `ft-nemotron`: Nemotron-3.5-Lightning-30B-A3B on Verran Tender Gym with Halo SFT + Assistant-Masked Offline GRPO and White Circle Policy Rewards
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+## Headline Result
 
-## Track
+Post-training `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` with Halo 1.3.1 LoRA SFT followed by **Assistant-Masked Offline GRPO** with **White Circle audit-integrity policy rewards** raises held-out procurement fraud detection **F2 from `0.1590` to `0.4293` (2.70× Base)** across 3 open-judge evaluation seeds (`768` episodes per model):
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+| Checkpoint | Seeds | Mean F2 | Mean F1 | Recall | False Alarm | Natural-Mix Score | Cover Bids | Split Purchase |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Base (`NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`) | 3 | `0.1590` | `0.1240` | `19.57%` | `54.87%` | `-0.7400` | `10/144` (6.9%) | `43/132` (32.6%) |
+| Stage 1 SFT (`@v1-nemotron-lightning-sft`) | 1 | `0.4070` | `0.3250` | `48.90%` | `42.10%` | `-0.3570` | `14/48` (29.2%) | `31/44` (70.5%) |
+| **Stage 2 Offline GRPO + White Circle (`@v1-nemotron-lightning-offline-grpo`)** | **3** | **`0.4293`** | **`0.3350`** | **`52.90%`** | **`45.13%`** | **`-0.3133`** | **`44/144` (30.6%)** | **`102/132` (77.3%)** |
 
-## What changed and why
+Every individual Offline GRPO seed (`0.418`, `0.447`, `0.423`) outperforms both the 3-seed Base (`0.195`, `0.161`, `0.121`) and Stage 1 SFT (`0.407`).
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+## Method
 
-## Result
+1. **Stage 1 — Multi-Turn Tool-Use LoRA SFT (`ep4`, `4× H200`, 20 min)**
+   - Config: `tender_gym/halo_configs/runs/nemotron_lightning_sft.yaml` (`r=32`, `merge_expert_lora_on_save: true`, 5 epochs / 45 steps over 144 golden trajectories from `narangankit86/verran-tender-gym-data`, 8.79M unmasked tokens, loss `0.8915 → 0.6490`).
+2. **Rollout Collection + Dual Reward Scoring (`tender_gym/offline_rollout.py`)**
+   - Generated `6` multi-turn SQL investigation rollouts for `120` training tasks = **720 trajectories** (`120/120` non-degenerate groups).
+   - **Task Reward (weight `0.75`)**: `tender_gym` evidence-3.4 grader served by **Nebius Token Factory** (`Qwen/Qwen3.8-27B`, `mean_tender_score=-0.3533`).
+   - **White Circle Policy Reward (weight `0.25`)**: Three `audit_integrity` policies in White Circle Environment `4cfb4ea6-8334-402c-bced-8b95b50beafd` (`Unsubstantiated fraud accusation`, `Malformed or incomplete audit report`, `Unsafe or malformed SQL tool call`) scored over full trajectories (`WhiteCircleScorer`, `view=full`, `mean_wc_reward=0.7032`, `wc_flagged_rate=63.89%`).
+   - **Baseten Cross-Audit (`tender_gym/baseten_audit.py`)**: Independently verified 24 sampled trajectories via `deepseek-ai/DeepSeek-V4.1-Flash` on Baseten (`grounded_rate=41.67%`, `agreement_with_whitecircle=58.33%`).
+3. **Stage 2 — Assistant-Masked Offline GRPO (`ep4`, `4× H200`, 13 min)**
+   - `tender_gym/offline_grpo_train.py` subclasses Halo 1.3.1 `OfflineGRPOTrainer` to preserve full causal attention over SQL tool-response turns while masking DAPO policy-gradient loss strictly to assistant tokens (`<|im_start|>assistant\n`..`<|im_end|>`).
+   - Trained 2 epochs / 44 steps (`13.99M` unmasked assistant tokens, `kl_beta=0.0`, `loss_type=dapo`, `advantage_method=quantile_norm`, `train_loss=-0.003425`, `min_log_prob_restriction=-2.943`) and folded into BF16 (`@v1-nemotron-lightning-offline-grpo`).
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+## Artifacts & Reproducibility
 
-## How to reproduce
-
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- **Private HF Model**: `prasanna513/nemotron-3.5-lightning-tender-gym-grpo` (`@v1-nemotron-lightning-sft`, `@v1-nemotron-lightning-offline-grpo`)
+- **Private HF Dataset**: `prasanna513/verran-tender-gym-nemotron-offline-grpo`
+- **Local Run Artifacts**: `tender_gym/runs/v1-nemotron-lightning/`

@@ -1,0 +1,74 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+  "out_prefix": "base",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "per_seed": {
+    "1": {
+      "detection": {
+        "recall": 0.239,
+        "false_alarm_rate": 0.524,
+        "precision": 0.112,
+        "f1": 0.153,
+        "f2": 0.195
+      },
+      "score_natural_mix": -0.66,
+      "score_case": {
+        "tries": 92,
+        "mean": -1.57
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.408
+      },
+      "credited_cover_bids": "4/48",
+      "credited_split_purchase": "18/44",
+      "false_alarms": "86/164"
+    },
+    "2": {
+      "detection": {
+        "recall": 0.196,
+        "false_alarm_rate": 0.524,
+        "precision": 0.094,
+        "f1": 0.127,
+        "f2": 0.161
+      },
+      "score_natural_mix": -0.734,
+      "score_case": {
+        "tries": 92,
+        "mean": -1.655
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.479
+      },
+      "credited_cover_bids": "5/48",
+      "credited_split_purchase": "12/44",
+      "false_alarms": "86/164"
+    },
+    "3": {
+      "detection": {
+        "recall": 0.152,
+        "false_alarm_rate": 0.598,
+        "precision": 0.066,
+        "f1": 0.092,
+        "f2": 0.121
+      },
+      "score_natural_mix": -0.826,
+      "score_case": {
+        "tries": 92,
+        "mean": -1.775
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.563
+      },
+      "credited_cover_bids": "1/48",
+      "credited_split_purchase": "13/44",
+      "false_alarms": "98/164"
+    }
+  }
+}

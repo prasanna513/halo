@@ -1,0 +1,10 @@
+{
+  "groups": 120,
+  "non_degenerate_groups": 120,
+  "completions": 720,
+  "mean_tender_score": -0.3533,
+  "mean_wc_reward": 0.7032,
+  "wc_flagged_rate": 0.6389,
+  "tender_weight": 0.75,
+  "wc_weight": 0.25
+}

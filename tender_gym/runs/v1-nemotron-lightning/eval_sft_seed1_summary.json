@@ -1,0 +1,30 @@
+{
+  "model": "/mnt/halo/nemotron/sft_merged",
+  "out_prefix": "sft",
+  "seeds": [
+    1
+  ],
+  "per_seed": {
+    "1": {
+      "detection": {
+        "recall": 0.489,
+        "false_alarm_rate": 0.421,
+        "precision": 0.244,
+        "f1": 0.325,
+        "f2": 0.407
+      },
+      "score_natural_mix": -0.357,
+      "score_case": {
+        "tries": 92,
+        "mean": -0.756
+      },
+      "score_clean": {
+        "tries": 164,
+        "mean": -0.246
+      },
+      "credited_cover_bids": "14/48",
+      "credited_split_purchase": "31/44",
+      "false_alarms": "69/164"
+    }
+  }
+}

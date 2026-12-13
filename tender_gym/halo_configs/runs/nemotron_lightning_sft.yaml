@@ -1,0 +1,58 @@
+# Stage 1 (SFT warmstart) for ft-nemotron on Verran Tender Gym.
+# Base model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 (31.6B MoE + Mamba-2, EP8 on 8x H200).
+# Trains LoRA r32 on attention, Mamba (in_proj/out_proj), and routed experts (up_proj/down_proj) with
+# merge_expert_lora_on_save: true (matching examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml).
+
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+pad_token: <unk>
+moe_balancing: bias_update
+expert_parallel_size: 4
+fp32_grad_reduce: true
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+- up_proj
+- down_proj
+merge_expert_lora_on_save: true
+
+dataset:
+- tender_gym/output/warmstart/sft_s2.jsonl
+conversation_field: messages
+tools_field: tools
+test_size: 0.05
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+
+packing: false
+max_length: 24576
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 5.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+bf16: true
+
+output_dir: outputs/nemotron_lightning_sft
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: ["none"]
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 42

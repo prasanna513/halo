@@ -1,0 +1,59 @@
+# Stage 1 (SFT warmstart) for ft-mistral on Verran Tender Gym.
+# Base model: mistralai/Ministral-3-14B-Reasoning-2512 (BF16, 14B dense mistral3 composite).
+# Trains LoRA (r=64, alpha=128) on the language model projections only (skipping Pixtral vision tower
+# and projector per agent-docs/models/ministral3.md) over the 301 graded-correct multi-turn SQL
+# investigations from narangankit86/verran-tender-gym-data (teaching/conversations.jsonl).
+#
+# Launch:
+#   torchrun --nproc_per_node=1 scripts/training/sft.py tender_gym/halo_configs/runs/ministral3_14b_sft.yaml
+# Merge:
+#   python scripts/after_training/merge_peft_adapters.py --adapter_dir outputs/ministral3_14b_sft/checkpoint-180 --output_dir outputs/ministral3_14b_sft/merged
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-14B-Reasoning-2512
+use_liger_kernel: false               # Liger has no applier for Mistral3ForConditionalGeneration
+
+# --- Dataset ---
+dataset:
+- tender_gym/output/warmstart/sft_s2.jsonl
+conversation_field: messages
+tools_field: tools
+test_size: 0.05
+train_on_completions_only: true
+# [/INST] opens the first assistant turn; Halo's completion_spans automatically detects Mistral's
+# </s>[TOOL_RESULTS]...[/TOOL_RESULTS] InjectedBlock so every subsequent assistant turn trains too.
+assistant_message_template: "[/INST]"
+
+# --- LoRA (language model only, matching agent-docs/models/ministral3.md) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+num_train_epochs: 5.0
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+max_length: 32768
+packing: false
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+bf16: true
+
+# --- Output & Logging ---
+output_dir: outputs/ministral3_14b_sft
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: ["none"]
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 42
