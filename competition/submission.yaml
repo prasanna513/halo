@@ -25,7 +25,7 @@ description: >
 base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 
 run:
-  command: "python3 -m tender_gym.eval_http --model prasanna513/nemotron-3.5-lightning-tender-gym-grpo --seed 1"
+  command: "bash tender_gym/eval_model.sh prasanna513/nemotron-3.5-lightning-tender-gym-grpo"
   config: "tender_gym/halo_configs/runs/nemotron_lightning_offline_grpo.yaml"
   gpus: 4
   hardware: "H200"
@@ -90,7 +90,7 @@ partner:
     and scored all 720 multi-turn trajectories with Halo WhiteCircleScorer (view=full, mean_wc_reward=0.7032, flagged_rate=63.89%).
     baseten: Cross-audited 24 sampled rollouts via deepseek-ai/DeepSeek-V4.1-Flash on Baseten Model APIs
     (grounded_rate=41.67%, agreement_with_whitecircle=58.33%).
-  url: ""
+  url: "https://huggingface.co/spaces/prasanna513/verran-tender-gym-nemotron-writeup"
   video: ""
 
 final_review: false
@@ -110,7 +110,9 @@ artifacts:
   - "tender_gym/runs/v1-nemotron-lightning/eval_base_3seed_summary.json"
   - "tender_gym/runs/v1-nemotron-lightning/eval_sft_seed1_summary.json"
   - "tender_gym/runs/v1-nemotron-lightning/eval_offline_grpo_3seed_summary.json"
-agents: []
+agents:
+  - name: "Antigravity"
+    model: "Gemini"
 notes: >
   Public HF model repo prasanna513/nemotron-3.5-lightning-tender-gym-grpo (@v1-nemotron-lightning-sft and
   @v1-nemotron-lightning-offline-grpo), public dataset repo prasanna513/verran-tender-gym-nemotron-offline-grpo,
