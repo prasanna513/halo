@@ -100,7 +100,7 @@ builds_on:
   - "https://github.com/NarangAnkit/verran-tender-gym"
   - "https://huggingface.co/datasets/narangankit86/verran-tender-gym-data"
   - "Halo 1.3.1 (https://github.com/whitecircle/halo)"
-writeup: ""
+writeup: "https://huggingface.co/spaces/prasanna513/verran-tender-gym-nemotron-writeup"
 artifacts:
   - "tender_gym/runs/v1-nemotron-lightning/REGISTRY.md"
   - "tender_gym/runs/v1-nemotron-lightning/sft_train_metrics.json"
@@ -112,8 +112,9 @@ artifacts:
   - "tender_gym/runs/v1-nemotron-lightning/eval_offline_grpo_3seed_summary.json"
 agents: []
 notes: >
-  Private HF model repo prasanna513/nemotron-3.5-lightning-tender-gym-grpo (@v1-nemotron-lightning-sft and
-  @v1-nemotron-lightning-offline-grpo) and private dataset repo prasanna513/verran-tender-gym-nemotron-offline-grpo.
+  Public HF model repo prasanna513/nemotron-3.5-lightning-tender-gym-grpo (@v1-nemotron-lightning-sft and
+  @v1-nemotron-lightning-offline-grpo), public dataset repo prasanna513/verran-tender-gym-nemotron-offline-grpo,
+  and public writeup Space prasanna513/verran-tender-gym-nemotron-writeup.
   Staged with final_review: false on origin (halo-private) only.
 limitations: >
   Stage 1 SFT was evaluated on seed 1 (F2=0.4070) to conserve GPU credits; Base (0.1590) and final Stage 2

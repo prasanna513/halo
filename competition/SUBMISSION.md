@@ -27,6 +27,8 @@ Every individual Offline GRPO seed (`0.418`, `0.447`, `0.423`) outperforms both 
 
 ## Artifacts & Reproducibility
 
-- **Private HF Model**: `prasanna513/nemotron-3.5-lightning-tender-gym-grpo` (`@v1-nemotron-lightning-sft`, `@v1-nemotron-lightning-offline-grpo`)
-- **Private HF Dataset**: `prasanna513/verran-tender-gym-nemotron-offline-grpo`
-- **Local Run Artifacts**: `tender_gym/runs/v1-nemotron-lightning/`
+- **Team lead:** `@prasanna513` · **Branch:** `tender-gym-nemotron`
+- **Public Writeup Space:** https://huggingface.co/spaces/prasanna513/verran-tender-gym-nemotron-writeup
+- **Public HF Model:** https://huggingface.co/prasanna513/nemotron-3.5-lightning-tender-gym-grpo (`@v1-nemotron-lightning-sft`, `@v1-nemotron-lightning-offline-grpo`)
+- **Public HF Dataset:** https://huggingface.co/datasets/prasanna513/verran-tender-gym-nemotron-offline-grpo
+- **Local Run Artifacts:** `tender_gym/runs/v1-nemotron-lightning/`
