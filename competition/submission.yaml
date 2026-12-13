@@ -111,7 +111,7 @@ builds_on:
   - "https://huggingface.co/Qwen/Qwen3.8-27B-FP8"
   - "https://github.com/NarangAnkit/verran-tender-gym"
   - "Halo 1.3.1 (https://github.com/whitecircle/halo)"
-writeup: ""
+writeup: "https://huggingface.co/spaces/prasanna513/verran-tender-gym-hf-writeup"
 artifacts: []
 agents:
   - {name: "Claude Code", model: "claude-opus-5-5"}
@@ -123,8 +123,9 @@ notes: >
   imports, and falls back to tender_gym/local_openai_server.py if vllm is absent. Fresh test worlds:
   python -m tender_gym.author --test-seeds 3001 3002, python -m tender_gym.halo_data eval-set 3001 3024 128
   fresh.jsonl, then bash tender_gym/eval_model.sh <model> '' fresh.jsonl. Interactive replay demo:
-  https://huggingface.co/spaces/narangankit86/verran-tender-gym-demo. Model and dataset under narangankit86
-  are already public; writeup Space (prasanna513/verran-tender-gym-hf-writeup) is staged private until final push.
+  https://huggingface.co/spaces/narangankit86/verran-tender-gym-demo. Model, dataset, demo Space, and writeup
+  Space (prasanna513/verran-tender-gym-hf-writeup) are all public; staged on origin (halo-private) with
+  final_review: false pending finetune.post (X URL) and final push to the public fork.
 limitations: >
   Synthetic worlds of one process (public tenders, 13 tables) and two scored schemes (cover bids and split
   purchases; bid rotation is planted in worlds as background). A quarter of reports on clean tasks still raise
