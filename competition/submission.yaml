@@ -105,7 +105,7 @@ partner:
     real-world IRS Pub 463 ($75 receipt threshold), Visa/Mastercard restricted MCCs (5921, 5933, 7273, 7995),
     and corporate procurement card audit controls (9 grounded documents saved to
     expense_audit/data/firecrawl_policy_grounding.json).
-  url: ""
+  url: "https://huggingface.co/spaces/prasanna513/expense-audit-halo-demo"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -116,7 +116,7 @@ trajectories: []
 builds_on:
   - "https://github.com/ratnapukiran/fraudRL"
   - "https://huggingface.co/unsloth/gpt-oss-20b-BF16"
-writeup: ""
+writeup: "https://huggingface.co/spaces/prasanna513/expense-audit-halo-demo"
 artifacts:
   - "expense_audit/runs/v1-grpo-r32-ep2/train_metrics.json"
   - "expense_audit/runs/v1-grpo-r32-ep2/eval_vllm_3seed.json"
@@ -128,9 +128,9 @@ agents:
   - {name: "Antigravity", model: "Gemini"}
 notes: >
   HF repos (prasanna513/gpt-oss-20b-expense-audit-grpo@v1-grpo-r32-ep2,
-  prasanna513/expense-audit-offline-grpo@v1-300x8, prasanna513/expense-audit-eval@v1-100-heldout) are
-  currently private while working and will be made public alongside final_review: true, writeup URL, and
-  X post URL before pushing to the public prasanna513/halo fork.
+  prasanna513/expense-audit-offline-grpo@v1-300x8, prasanna513/expense-audit-eval@v1-100-heldout) and the
+  interactive demo + writeup Space (prasanna513/expense-audit-halo-demo) are now public. Staged on origin
+  (halo-private) with final_review: false pending X post URL and final push to the public prasanna513/halo fork.
 limitations: >
   (1) Because each training group includes 2 completions from openai/gpt-oss-120b alongside 6 from
   openai/gpt-oss-20b, v1 is teacher-assisted Offline GRPO (combining off-policy distillation from a stronger
