@@ -120,7 +120,7 @@ builds_on:
   - "https://huggingface.co/datasets/narangankit86/verran-tender-gym-data"
   - "https://huggingface.co/Qwen/Qwen3.8-27B-FP8"
   - "Halo 1.3.1 (https://github.com/whitecircle/halo)"
-writeup: ""
+writeup: "https://huggingface.co/spaces/prasanna513/verran-tender-gym-mistral-writeup"
 artifacts:
   - "tender_gym/runs/v1-ministral3-14b/REGISTRY.md"
   - "tender_gym/runs/v1-ministral3-14b/sft_train_metrics.json"
@@ -132,8 +132,9 @@ agents:
   - {name: "Antigravity", model: "Gemini"}
 notes: >
   HF model repo prasanna513/ministral-3-14b-tender-gym-grpo (tagged @v1-ministral3-14b-sft and
-  @v1-ministral3-14b-rl, main pointing to @v1-ministral3-14b-rl) is currently private while working and will
-  be flipped public alongside writeup, finetune.post, and final_review: true before pushing to the public fork.
+  @v1-ministral3-14b-rl, main pointing to @v1-ministral3-14b-rl) and writeup Space
+  prasanna513/verran-tender-gym-mistral-writeup are now public; staged on origin (halo-private) with
+  final_review: false pending finetune.post (X URL) and final push to the public fork.
   tender_gym/eval_model.sh is model-agnostic (auto-detects Mistral/Qwen/GPT-OSS/Gemma4 parsers via
   tender_gym/model_profile.py), requires no API keys (serves local Qwen/Qwen3.8-27B-FP8 judge), has no
   python-dotenv dependency, and falls back to tender_gym/local_openai_server.py when vllm is not on PATH.
