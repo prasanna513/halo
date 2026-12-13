@@ -106,7 +106,7 @@ partner:
     Hugging Face Jobs ran all training and evaluation (1x H200 SFT warmstart, 2x H200 network-group SGLang 0.5.22
     + Halo 1.3.1 Environmental GRPO, and 1x H200 + cpu-upgrade 3-seed evaluations) with private bucket storage
     and versioned HF Hub model tags (@v1-ministral3-14b-sft, @v1-ministral3-14b-rl).
-  url: ""
+  url: "https://huggingface.co/spaces/prasanna513/verran-tender-gym-mistral-writeup"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
