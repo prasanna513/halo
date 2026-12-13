@@ -1,0 +1,39 @@
+# In this repository: the generator, the grader, the Halo environment, the scoring command, the teacher pipeline and
+# the two small eval sets, the Halo training configs and the demo's page and data. Everything else in the folder (Modal launchers, analysis scripts, built
+# worlds, training data, run outputs) stays local: worlds rebuild from their seeds.
+/*
+!/.gitignore
+!/README.md
+!/__init__.py
+!/world.py
+!/names.py
+!/schemes.py
+!/author.py
+!/gates.py
+!/harness.py
+!/grader.py
+!/halo_env.py
+!/halo_data.py
+!/halo_run.py
+!/tests.py
+!/test_halo_env.py
+!/metrics.py
+!/score.py
+!/warmstart.py
+!/eval_api.py
+!/halo_configs/
+!/eval.sh
+!/eval_model.sh
+!/model_profile.py
+!/local_openai_server.py
+!/hf_jobs.py
+!/runs/
+!/competition/
+!/demo/
+/demo/space/
+!/output/
+/output/*
+!/output/halo_eval.jsonl
+!/output/halo_val.jsonl
+__pycache__/
+.env

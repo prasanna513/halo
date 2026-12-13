@@ -1,45 +1,43 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf`
+- Model: `Qwen/Qwen3.5-9B`
+- Best-use tracks: `modal`, `nebius`
+- Team lead: `@prasanna513`
+- Branch of the public fork that holds the final code: `tender-gym-hf`
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We integrated Verran Tender Gym (`tender_gym/`) into Halo 1.3.1 (`f46dfdbb`) with clean-checkout, model-agnostic evaluation (`tender_gym/eval_model.sh`, `tender_gym/model_profile.py`, zero-extra-dependency `tender_gym/local_openai_server.py` fallback, and optional `dotenv` imports): a deterministic generator of public-works agencies with a year of tenders, honest market look-alikes, planted bid rigging (cover bids) and split purchases, answer keys, an evidence-based grader (`evidence-3.4`), and a native Halo tool-use environment (`run_sql`, `search_text`, 12 calls). `Qwen/Qwen3.5-9B` is first taught via Halo LoRA SFT (`r=64`, 5 epochs) on 301 graded-correct investigations by `Qwen/Qwen3.8-27B` (Nebius Token Factory), then trained with Halo Environmental GRPO on Modal (`r9_rl.yaml`, stopped at step 22) under an asymmetric grade where a missed fraud costs ~5× a false alarm. Teaching brought the 9B model to the teacher's recall; Environmental GRPO then cut false alarms from `56%` to `26%` while preserving fraud recall.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+F2 on 64 held-out test tasks from 12 disjoint test worlds (`seeds 1001–1012`, 4 tries/task, `temperature=1.0`, `top_p=1.0`, `max_tokens=8192/turn`, 12 tool calls, open-weights `Qwen/Qwen3.8-27B-FP8` judge with thinking off, 1× H200), at the worlds' natural fraud mix (`21.7%`), mean of 3 runs a side: **`0.17` for untrained `Qwen/Qwen3.5-9B`, `0.61` for ours** (per run: base `0.15, 0.14, 0.21`; ours `0.60, 0.67, 0.56`).
+
+- **F2 at 5% fraud:** `0.07` → **`0.36`** | **F2 at 1% fraud:** `0.02` → **`0.11`**
+- **F1:** `0.13` → **`0.52`** | **Precision (21.7% mix):** `0.09` → **`0.43`** | **Recall:** `0.21` → **`0.69`**
+- **False-alarm rate (lower is better):** `56%` → **`26%`**
+- **Mean grade (`-3` to `+1`):** `-0.53` → **`-0.04`**
+- **Interactive replay demo (recorded test cases side by side):** `https://huggingface.co/spaces/narangankit86/verran-tender-gym-demo`
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash tender_gym/eval_model.sh narangankit86/verran-tender-gym-qwen3.5-9b
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Runs on 1× H200 (~28 minutes per run) with no API keys: deterministically rebuilds the 12 test worlds (`seeds 1001–1012`), serves open-weights `Qwen/Qwen3.8-27B-FP8` (thinking off) beside the model via vLLM (or `tender_gym/local_openai_server.py` fallback when `vllm` is absent), and scores via Halo's `eval_env.py`. Training: `torchrun --nproc_per_node=1 scripts/training/sft.py tender_gym/halo_configs/runs/s2e5_sft.yaml`, merge via `scripts/after_training/merge_peft_adapters.py`, then `torchrun --nproc_per_node=1 -m tender_gym.halo_run train tender_gym/halo_configs/runs/r9_rl.yaml` (step-22 checkpoint).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+`Qwen/Qwen3.5-9B` (base model), `Qwen/Qwen3.8-27B` / `Qwen/Qwen3.8-27B-FP8` (Apache-2.0 teacher and open judge), Verran Tender Gym (`https://github.com/NarangAnkit/verran-tender-gym`), and Halo 1.3.1.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Synthetic worlds of one process (public tenders, 13 tables) and two scored schemes (cover bids and split purchases; bid rotation is in worlds only). A quarter of clean-task reports still raise a finding (`0.12` precision at 5% fraud), so findings are leads for human auditors rather than conclusions. Evidence verification uses an open LLM judge (`Qwen/Qwen3.8-27B-FP8`) while party precision/recall/value and false-alarm classification are code.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: `@prasanna513`, 2026-12-13
