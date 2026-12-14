@@ -41,3 +41,6 @@ Synthetic worlds of one process (public tenders, 13 tables) and two scored schem
 ## Acknowledgment
 
 - Rules read and accepted by: `@prasanna513`, 2026-12-13
+- Rules read and accepted by: `@ratnapukiran`, 2026-12-13
+- Rules read and accepted by: `@NarangAnkit`, 2026-12-13
+- Rules read and accepted by: `@SrimanRatnapu`, 2026-12-13
