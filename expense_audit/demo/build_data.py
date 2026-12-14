@@ -1,7 +1,7 @@
-"""Build demo/data.json for the Space: four held-out statements, the reference findings with the reason for each,
+"""Build demo/data.json for the Space: five held-out statements, the reference findings with the reason for each,
 and every recorded reply of the base and the trained model, graded by fraudrl.grader.
 
-    python demo/build_data.py        # reads demo/runs_base.json and, if present, demo/runs_trained.json
+    python demo/build_data.py        # reads demo/runs_all_base.json and demo/runs_all_trained.json
 """
 import json
 import sys
@@ -15,8 +15,9 @@ from fraudrl.policy import MEAL_CAP_PER_ATTENDEE, RECEIPT_REQUIRED_OVER, SPLIT_W
 from fraudrl.solver import cents, norm_id  # noqa: E402
 from fraudrl.statement import make_statement_row  # noqa: E402
 
-TITLES = {20000043: "A vendor paid into an employee's account", 20000083: "A purchase split to stay under the limit",
-          20000091: "A clean statement", 20000089: "Three problems at once"}
+# Chosen by demo/pick_cases.py (its rule is in that file's docstring), from replies of both models on all 100 test statements.
+TITLES = {20000089: "Easy: three violations", 20000042: "Medium: four violations", 20000072: "Hard: five violations",
+          20000022: "A clean statement", 20000025: "A clean statement, wrongly flagged"}
 FLAG = {"DUPLICATE_RECEIPT": "Duplicate receipt", "SPLIT_PURCHASE": "Split purchase", "MISSING_RECEIPT": "Missing receipt",
         "AMOUNT_MISMATCH": "Claim above receipt", "BLOCKED_MERCHANT": "Blocked merchant", "MEAL_CAP_EXCEEDED": "Meal over cap",
         "SELF_APPROVAL": "Self-approval", "VENDOR_EMPLOYEE_ACCOUNT": "Vendor uses an employee's account"}
@@ -96,8 +97,8 @@ def main():
                               "receipt": (t["receipt"] or {}).get("receipt_id") or "none", "receipt_total": (t["receipt"] or {}).get("total") or "",
                               "approver": t["approved_by"]["employee_id"], "flagged": t["txn_id"] in flagged} for t in stmt["transactions"]],
             "reference": [{"txn_id": t, "flag": f, "label": FLAG[f], "why": why[(t, f)]} for t, f in gold],
-            "models": {"base": side(HERE / "runs_base.json", seed, row["answer"]),
-                       "trained": side(HERE / "runs_trained.json", seed, row["answer"])},
+            "models": {"base": side(HERE / "runs_all_base.json", seed, row["answer"]),
+                       "trained": side(HERE / "runs_all_trained.json", seed, row["answer"])},
         })
     policy = make_statement_row(TITLES and next(iter(TITLES)), "test")["messages"][0]["content"]
     (HERE / "data.json").write_text(json.dumps({"flags": FLAG, "policy": policy, "cases": cases}, indent=1))

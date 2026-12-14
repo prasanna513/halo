@@ -27,7 +27,7 @@
 </head>
 <body>
 <main>
-<p class="lead"><a href="index.html">← Demo: two recorded cases</a></p>
+<p class="lead"><a href="index.html">← Demo: five recorded cases</a></p>
 <h1>Post-training a small model to audit expense statements</h1>
 <p><b>Team lead:</b> @prasanna513 · Track: <code>ft-gpt-oss</code></p>
 <p><b>Collaborators:</b> Prasanna (@prasanna513, X: @prasanna513), Ankit (@NarangAnkit), Sriman (@SrimanRatnapu)</p>
@@ -54,8 +54,8 @@ of the training attempts come from the larger model, so part of this gain is lea
 <ul>
   <li>Model: <a href="https://huggingface.co/prasanna513/gpt-oss-20b-expense-audit-grpo" target="_blank" rel="noopener noreferrer">prasanna513/gpt-oss-20b-expense-audit-grpo</a></li>
   <li>Data: <a href="https://huggingface.co/datasets/prasanna513/expense-audit-offline-grpo" target="_blank" rel="noopener noreferrer">training attempts</a>, <a href="https://huggingface.co/datasets/prasanna513/expense-audit-eval" target="_blank" rel="noopener noreferrer">held-out statements</a></li>
-  <li>Demo, two recorded cases: <a href="index.html">this Space</a>. Both are easy statements, where training helps
-  least (0.80 to 0.84).</li>
+  <li>Demo, five recorded cases: <a href="index.html">this Space</a>. One statement from each difficulty band, a clean
+  one, and the one where the trained model does worst, chosen by a fixed rule.</li>
   <li>Code: <a href="https://github.com/prasanna513/halo/tree/work/expense_audit" target="_blank" rel="noopener noreferrer">prasanna513/halo, branch work, expense_audit/</a></li>
 </ul>
 
@@ -116,6 +116,9 @@ and runs out of room on 18 of the 60. The trained model reaches 0.76 while writi
 <p>We made two checks on these numbers. The same untrained model served through OpenRouter scores 0.468, so the baseline does
 not depend on how we served it. Untrained gpt-oss-120b scores 0.88 on the same statements (one seed), which is the level the
 20B model is being pulled towards.</p>
+<p>These figures move by a few points from one run to the next. When we served both models again on a different GPU to record
+the demo, the trained model scored 0.72 (0.72, 0.67 and 0.75 by seed) and the untrained model 0.45 through OpenRouter, which is
+a gain of 0.26 against the 0.28 in the table.</p>
 
 <h2>What did not work</h2>
 <ul>
@@ -131,6 +134,9 @@ not depend on how we served it. Untrained gpt-oss-120b scores 0.88 on the same s
 <ul>
   <li>Two of every eight training attempts come from the 120B model. This is closer to learning from a stronger model than to
   a model improving on its own attempts. We have not yet trained on the 20B attempts alone to separate the two.</li>
+  <li>The trained model is worse on clean statements. On the 13 test statements with no violations, in the demo recording,
+  the untrained model averages 0.80 and the trained model 0.74, and on one of them the trained model raises false flags in
+  all three tries. Overall it does better on 75 of the 100 statements and worse on 10.</li>
   <li>The trained model writes nearly twice as many tokens. We make no cost claim.</li>
   <li>2 to 6% of trained replies are cut off at 4,096 tokens on the longest statements and score 0.</li>
   <li>We have no per-rule breakdown for the trained model. On one vendor-account statement we recorded, it missed the check in two
