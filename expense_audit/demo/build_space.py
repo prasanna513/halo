@@ -10,7 +10,7 @@ D = Path(__file__).parent
 S = D / "space"
 S.mkdir(exist_ok=True)
 # The statements the Space shows, as chosen by pick_cases.py.
-SHOW = ["stmt-test-20000089", "stmt-test-20000042", "stmt-test-20000072", "stmt-test-20000022", "stmt-test-20000025"]
+SHOW = ["stmt-test-20000001", "stmt-test-20000099", "stmt-test-20000044", "stmt-test-20000022", "stmt-test-20000065"]
 full = json.loads((D / "data.json").read_text())
 full["cases"] = [c for c in full["cases"] if c["id"] in SHOW]
 assert len(full["cases"]) == len(SHOW)

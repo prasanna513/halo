@@ -116,9 +116,9 @@ and runs out of room on 18 of the 60. The trained model reaches 0.76 while writi
 <p>We made two checks on these numbers. The same untrained model served through OpenRouter scores 0.468, so the baseline does
 not depend on how we served it. Untrained gpt-oss-120b scores 0.88 on the same statements (one seed), which is the level the
 20B model is being pulled towards.</p>
-<p>These figures move by a few points from one run to the next. When we ran both models again to record the demo, the trained
-model, served on a different GPU, scored 0.72 (0.72, 0.67 and 0.75 by seed) and the untrained model scored 0.45 through
-OpenRouter, which is a gain of 0.26 against the 0.28 in the table.</p>
+<p>These figures move by a few points from one run to the next. When we served both models again on a different GPU type to
+record the demo, the trained model scored 0.72 (0.72, 0.67 and 0.75 by seed) and the untrained model 0.47, which is a gain of
+0.25 against the 0.28 in the table.</p>
 
 <h2>What did not work</h2>
 <ul>
@@ -135,8 +135,8 @@ OpenRouter, which is a gain of 0.26 against the 0.28 in the table.</p>
   <li>Two of every eight training attempts come from the 120B model. This is closer to learning from a stronger model than to
   a model improving on its own attempts. We have not yet trained on the 20B attempts alone to separate the two.</li>
   <li>The trained model is worse on clean statements. On the 13 test statements with no violations, in the demo recording,
-  the untrained model averages 0.80 and the trained model 0.74, and on one of them the trained model raises false flags in
-  all three tries. Overall it does better on 75 of the 100 statements and worse on 10.</li>
+  the untrained model averages 0.82 and the trained model 0.74, and on one of them the trained model raises false flags in
+  all three tries. Overall it does better on 68 of the 100 statements and worse on 17.</li>
   <li>The trained model writes nearly twice as many tokens. We make no cost claim.</li>
   <li>2 to 6% of trained replies are cut off at 4,096 tokens on the longest statements and score 0.</li>
   <li>We have no per-rule breakdown for the trained model. On one vendor-account statement we recorded, it missed the check in two

@@ -16,8 +16,8 @@ from fraudrl.solver import cents, norm_id  # noqa: E402
 from fraudrl.statement import make_statement_row  # noqa: E402
 
 # Chosen by demo/pick_cases.py (its rule is in that file's docstring), from replies of both models on all 100 test statements.
-TITLES = {20000089: "Easy: three violations", 20000042: "Medium: four violations", 20000072: "Hard: five violations",
-          20000022: "A clean statement", 20000025: "A clean statement, wrongly flagged"}
+TITLES = {20000001: "Easy: three violations", 20000099: "Medium: three violations", 20000044: "Hard: six violations",
+          20000022: "A clean statement", 20000065: "A clean statement, wrongly flagged"}
 FLAG = {"DUPLICATE_RECEIPT": "Duplicate receipt", "SPLIT_PURCHASE": "Split purchase", "MISSING_RECEIPT": "Missing receipt",
         "AMOUNT_MISMATCH": "Claim above receipt", "BLOCKED_MERCHANT": "Blocked merchant", "MEAL_CAP_EXCEEDED": "Meal over cap",
         "SELF_APPROVAL": "Self-approval", "VENDOR_EMPLOYEE_ACCOUNT": "Vendor uses an employee's account"}
