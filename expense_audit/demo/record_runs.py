@@ -7,6 +7,9 @@
     python demo/record_runs.py --side base    --model unsloth/gpt-oss-20b-BF16 --base-url http://127.0.0.1:8000/v1
     python demo/record_runs.py --side trained --model expense-audit-grpo       --base-url http://127.0.0.1:8000/v1
 
+    # every test statement, to choose demo cases from (writes demo/runs_all_<side>.json; then demo/pick_cases.py)
+    python demo/record_runs.py --side trained --model expense-audit-grpo --base-url http://127.0.0.1:8000/v1 --cases all
+
 Same settings as the reported eval: temperature 0.6, 4,096 tokens, low reasoning, seeds 42-44.
 Writes demo/runs_<side>.json: one record per statement and seed, with the reply and its reasoning.
 """
@@ -64,19 +67,23 @@ def main():
     p.add_argument("--temperature", type=float, default=0.6)
     p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--reasoning-effort", default="low")
+    p.add_argument("--cases", default="demo", choices=["demo", "all"], help="demo: the Space's statements; all: the 100 test statements")
+    p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
-    jobs = [(s, int(k)) for s in CASES for k in a.seeds.split(",")]
+    cases = CASES if a.cases == "demo" else list(range(20000000, 20000100))
+    jobs = [(s, int(k)) for s in cases for k in a.seeds.split(",")]
 
     def run(job):
         stmt_seed, k = job
         row = make_statement_row(stmt_seed, "test")
         return {"statement_seed": stmt_seed, "seed": k, **call(a, row["messages"], k)}
 
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(a.workers) as ex:
         runs = list(ex.map(run, jobs))
     out = {"side": a.side, "model": a.model, "served_by": a.base_url, "temperature": a.temperature,
            "max_tokens": a.max_tokens, "reasoning_effort": a.reasoning_effort, "runs": runs}
-    (HERE / f"runs_{a.side}.json").write_text(json.dumps(out, indent=1))
+    name = f"runs_{a.side}.json" if a.cases == "demo" else f"runs_all_{a.side}.json"
+    (HERE / name).write_text(json.dumps(out, indent=1))
     print(a.side, len(runs), "runs,", sum("error" in r for r in runs), "errors")
 
 
