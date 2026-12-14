@@ -69,3 +69,6 @@ Because each training group mixes 2 `openai/gpt-oss-120b` completions alongside 
 ## Acknowledgment
 
 - Rules read and accepted by: `@prasanna513`, 2026-12-07
+- Rules read and accepted by: `@ratnapukiran`, 2026-12-13
+- Rules read and accepted by: `@NarangAnkit`, 2026-12-13
+- Rules read and accepted by: `@SrimanRatnapu`, 2026-12-13
