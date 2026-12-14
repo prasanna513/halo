@@ -151,4 +151,4 @@ extra:
   model: "mistralai/Ministral-3-14B-Reasoning-2512"
   run_id: "v1-ministral3-14b"
   hf_model_tag: "v1-ministral3-14b-rl"
-  collaborators: "Prasanna (@prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
+  collaborators: "Prasanna (@prasanna513, X: @prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
