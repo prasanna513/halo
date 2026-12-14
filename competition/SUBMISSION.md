@@ -47,3 +47,6 @@ Synthetic public-tender worlds covering two scored schemes (cover bids and split
 ## Acknowledgment
 
 - Rules read and accepted by: `@prasanna513`, 2026-12-12
+- Rules read and accepted by: `@ratnapukiran`, 2026-12-13
+- Rules read and accepted by: `@NarangAnkit`, 2026-12-13
+- Rules read and accepted by: `@SrimanRatnapu`, 2026-12-13
