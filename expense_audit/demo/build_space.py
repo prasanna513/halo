@@ -9,7 +9,12 @@ from pathlib import Path
 D = Path(__file__).parent
 S = D / "space"
 S.mkdir(exist_ok=True)
-data = json.dumps(json.loads((D / "data.json").read_text()), separators=(",", ":")).replace("</", "<\\/")
+# The Space shows two of the four recorded statements; all four stay in data.json and the runs files.
+SHOW = ["stmt-test-20000091", "stmt-test-20000089"]
+full = json.loads((D / "data.json").read_text())
+full["cases"] = [c for c in full["cases"] if c["id"] in SHOW]
+assert len(full["cases"]) == len(SHOW)
+data = json.dumps(full, separators=(",", ":")).replace("</", "<\\/")
 (S / "index.html").write_text((D / "page.html").read_text().replace("/*DATA*/", data, 1))
 (S / "writeup.html").write_text((D / "writeup.html").read_text())
 (S / "README.md").write_text("""---

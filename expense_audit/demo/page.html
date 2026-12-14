@@ -78,7 +78,7 @@
       <div class="stat"><div class="big"><span class="from">0.49 → </span><span class="to">0.74</span></div><div class="what">recall: violations found</div></div>
     </div>
     <p class="note">100 held-out statements, mean of three seeds. <a href="writeup.html">Read the writeup</a></p>
-    <p class="note">The four cases below are all easy statements, where training helps least (F1 0.80 → 0.84). The gain is on
+    <p class="note">The two cases below are both easy statements, where training helps least (F1 0.80 → 0.84). The gain is on
       medium statements (0.38 → 0.78) and hard ones (0.38 → 0.71), which are too long to show here. Platforms used are listed in
       the <a href="writeup.html">writeup</a>.</p>
   </div>
@@ -160,7 +160,7 @@ function show(i) {
 }
 
 document.getElementById("tabs").innerHTML = D.cases.map((c, i) => `<button class="tab" role="tab" onclick="show(${i})">${esc(c.title)}</button>`).join("");
-show(3);
+show(D.cases.length - 1);
 </script>
 </body>
 </html>
