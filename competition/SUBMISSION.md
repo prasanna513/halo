@@ -6,6 +6,7 @@
 - Model: `Qwen/Qwen3.5-9B`
 - Best-use tracks: `modal`, `nebius`
 - Team lead: `@prasanna513`
+- **Collaborators:** Prasanna (`@prasanna513`), Ankit (`@NarangAnkit`), Kiran (`@ratnapukiran`, X: `@ratnapukiran`), Sriman (`@SrimanRatnapu`)
 - Branch of the public fork that holds the final code: `tender-gym-hf`
 
 ## What changed and why

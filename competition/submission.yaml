@@ -134,3 +134,4 @@ limitations: >
   precision/recall/value and false-alarm classification are deterministic code.
 extra:
   model: "Qwen/Qwen3.5-9B"
+  collaborators: "Prasanna (@prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
