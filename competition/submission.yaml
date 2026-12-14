@@ -84,7 +84,7 @@ finetune:
     - "nebius: openai/gpt-oss-120b"
   eval_command: "python3 expense_audit/scripts/run_judge_eval.py --model prasanna513/gpt-oss-20b-expense-audit-grpo --seeds 42,43,44 --temperature 0.6 --max-tokens 4096 --reasoning-effort low"
   eval_data: "prasanna513/expense-audit-eval"
-  post: ""
+  post: "https://x.com/aruklabs/status/2132358153555902650"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
