@@ -30,6 +30,7 @@
 <p class="lead"><a href="index.html">← Demo: four recorded cases</a></p>
 <h1>Post-training a small model to audit expense statements</h1>
 <p><b>Team lead:</b> @prasanna513 · Track: <code>ft-gpt-oss</code></p>
+<p><b>Collaborators:</b> Prasanna (@prasanna513, X: @prasanna513), Ankit (@NarangAnkit), Sriman (@SrimanRatnapu)</p>
 
 <h2>Summary</h2>
 <p>We built an environment in which a model audits a month of one employee's card spend against a written policy and lists
@@ -41,11 +42,11 @@ gpt-oss-120b, scored them all, and trained the 20B model on them with offline GR
 up from 0.52 to 0.84. A quarter of the training attempts come from the larger model, so part of the gain is learned from
 it.</p>
 <ul>
-  <li>Model: <a href="https://huggingface.co/prasanna513/gpt-oss-20b-expense-audit-grpo">prasanna513/gpt-oss-20b-expense-audit-grpo</a></li>
-  <li>Data: <a href="https://huggingface.co/datasets/prasanna513/expense-audit-offline-grpo">training attempts</a>, <a href="https://huggingface.co/datasets/prasanna513/expense-audit-eval">held-out statements</a></li>
+  <li>Model: <a href="https://huggingface.co/prasanna513/gpt-oss-20b-expense-audit-grpo" target="_blank" rel="noopener noreferrer">prasanna513/gpt-oss-20b-expense-audit-grpo</a></li>
+  <li>Data: <a href="https://huggingface.co/datasets/prasanna513/expense-audit-offline-grpo" target="_blank" rel="noopener noreferrer">training attempts</a>, <a href="https://huggingface.co/datasets/prasanna513/expense-audit-eval" target="_blank" rel="noopener noreferrer">held-out statements</a></li>
   <li>Demo, four recorded cases: <a href="index.html">this Space</a>. All four are easy statements, where training helps
   least (0.80 to 0.84).</li>
-  <li>Code: <a href="https://github.com/prasanna513/halo/tree/work/expense_audit">prasanna513/halo, branch work, expense_audit/</a></li>
+  <li>Code: <a href="https://github.com/prasanna513/halo/tree/work/expense_audit" target="_blank" rel="noopener noreferrer">prasanna513/halo, branch work, expense_audit/</a></li>
 </ul>
 
 <h2>Why this task</h2>
