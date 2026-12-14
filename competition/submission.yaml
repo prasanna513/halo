@@ -86,7 +86,7 @@ finetune:
     - "nebius: Qwen/Qwen3.8-27B"
   eval_command: "bash tender_gym/eval_model.sh <model>"
   eval_data: "https://huggingface.co/datasets/narangankit86/verran-tender-gym-data (eval/test.jsonl, worlds/test.tar.gz); tender_gym/author.py deterministically rebuilds test worlds from seeds 1001-1012"
-  post: ""
+  post: "https://x.com/aruklabs/status/2132357611530174874"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
