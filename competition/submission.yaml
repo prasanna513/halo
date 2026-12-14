@@ -125,4 +125,4 @@ extra:
   model: "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
   run_id: "v1-nemotron-lightning"
   hf_model_tag: "v1-nemotron-lightning-offline-grpo"
-  collaborators: "Prasanna (@prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
+  collaborators: "Prasanna (@prasanna513, X: @prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
