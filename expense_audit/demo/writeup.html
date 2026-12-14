@@ -35,13 +35,16 @@
 <p>We built an environment in which a model audits a month of one employee's card spend against a written policy and lists
 every transaction that breaks a rule. Each statement has planted violations and look-alikes that are allowed, and code
 scores the answer exactly.</p>
-<p>Untrained, gpt-oss-20b at low reasoning scores F1 0.48 on held-out statements. It skips the checks that need two records
-compared. We collected its own attempts and a smaller number from gpt-oss-120b, scored them all, and trained the 20B model on
-them with offline GRPO in Halo. F1 rises to 0.76, with precision up from 0.52 to 0.84.</p>
+<p>Untrained, gpt-oss-20b at low reasoning scores F1 0.48 on held-out statements. Its most common misses are the two checks
+that need records compared: split purchases and vendor accounts. We collected its own attempts and a smaller number from
+gpt-oss-120b, scored them all, and trained the 20B model on them with offline GRPO in Halo. F1 rises to 0.76, with precision
+up from 0.52 to 0.84. A quarter of the training attempts come from the larger model, so part of the gain is learned from
+it.</p>
 <ul>
   <li>Model: <a href="https://huggingface.co/prasanna513/gpt-oss-20b-expense-audit-grpo">prasanna513/gpt-oss-20b-expense-audit-grpo</a></li>
   <li>Data: <a href="https://huggingface.co/datasets/prasanna513/expense-audit-offline-grpo">training attempts</a>, <a href="https://huggingface.co/datasets/prasanna513/expense-audit-eval">held-out statements</a></li>
-  <li>Demo, four recorded cases: <a href="index.html">this Space</a></li>
+  <li>Demo, four recorded cases: <a href="index.html">this Space</a>. All four are easy statements, where training helps
+  least (0.80 to 0.84).</li>
   <li>Code: <a href="https://github.com/prasanna513/halo/tree/work/expense_audit">prasanna513/halo, branch work, expense_audit/</a></li>
 </ul>
 
@@ -93,6 +96,9 @@ judge model, and lets anyone generate new test statements from a seed.</p>
   <tr><td>Statements fully correct</td><td class="n">27%</td><td class="n">41%</td></tr>
   <tr><td>Tokens per reply</td><td class="n">about 790</td><td class="n">about 1,460</td></tr>
 </table></div>
+<p>We compare at low reasoning because that is the setting a company would run at volume. At medium reasoning the untrained
+model reaches 0.65 on a 60-statement survey, but it writes about 11,000 tokens a statement and is cut off on 18 of the 60.
+The trained model reaches 0.76 at about 1,460 tokens.</p>
 <p>Two checks on these numbers. The same untrained model through OpenRouter scores 0.468, so the baseline does not depend on
 how we served it. Untrained gpt-oss-120b scores 0.88 on the same statements (one seed), which is the level the 20B model is
 being pulled towards.</p>
@@ -113,7 +119,8 @@ being pulled towards.</p>
   a model improving on its own attempts. We have not yet trained on the 20B attempts alone to separate the two.</li>
   <li>The trained model writes nearly twice as many tokens. We make no cost claim.</li>
   <li>2 to 6% of trained replies are cut off at 4,096 tokens on the longest statements and score 0.</li>
-  <li>The two rules that need records compared, split purchases and vendor accounts, still account for most misses.</li>
+  <li>We have no per-rule breakdown for the trained model. In the demo it still misses the vendor-account check in two of
+  three tries, so the two rules that need records compared remain the weak spot.</li>
   <li>The split-purchase rule as written also flags a single purchase over the limit. About 2% of reference findings are of
   that kind.</li>
   <li>The statements are synthetic, and a rules engine can check these eight rules. What we show is a small model reading a
@@ -133,14 +140,14 @@ python3 expense_audit/scripts/run_judge_eval.py --model prasanna513/gpt-oss-20b-
 <h2>Third-party platforms and products used</h2>
 <div class="tbl"><table>
   <tr><th>Platform or product</th><th>Usage</th></tr>
-  <tr><td>Halo 1.3.0</td><td>Offline GRPO training; vLLM image for evaluation</td></tr>
+  <tr><td>Halo 1.3.0</td><td>Offline GRPO training; vLLM image for evaluation (<code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>)</td></tr>
   <tr><td>Modal</td><td>Training on one B200 (28.5 minutes); serving base and trained models on one B200 for the 600-request evaluation</td></tr>
   <tr><td>OpenRouter</td><td>1,800 gpt-oss-20b training attempts (8.85M prompt, 1.33M completion tokens); the 300-request baseline check; the untrained-model survey</td></tr>
   <tr><td>Nebius Token Factory</td><td>600 gpt-oss-120b training attempts (2.95M prompt, 0.88M completion tokens); the 120B reference evaluation</td></tr>
-  <tr><td>Firecrawl</td><td>Nine public documents used to check the policy's thresholds and blocked merchant codes against real practice</td></tr>
+  <tr><td>Firecrawl</td><td>Nine public documents, retrieved 7 December 2026, used to check the policy's thresholds and blocked merchant codes against real practice. Listed in <code>expense_audit/data/firecrawl_policy_grounding.json</code></td></tr>
   <tr><td>Hugging Face</td><td>Model, datasets and this Space</td></tr>
-  <tr><td>openai/gpt-oss-20b (as unsloth/gpt-oss-20b-BF16)</td><td>Base model</td></tr>
-  <tr><td>openai/gpt-oss-120b</td><td>Source of the stronger training attempts and the reference score</td></tr>
+  <tr><td>openai/gpt-oss-20b (as unsloth/gpt-oss-20b-BF16, revision <code>5a6fe4c</code>)</td><td>Base model</td></tr>
+  <tr><td>openai/gpt-oss-120b (as served by Nebius Token Factory, December 2026)</td><td>Source of the stronger training attempts and the reference score</td></tr>
   <tr><td>Claude Code, Antigravity</td><td>Coding agents</td></tr>
 </table></div>
 </main>
