@@ -145,4 +145,4 @@ extra:
   model: "openai/gpt-oss-20b"
   run_id: "v1-grpo-r32-ep2"
   hf_model_tag: "v1-grpo-r32-ep2"
-  collaborators: "Prasanna (@prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
+  collaborators: "Prasanna (@prasanna513, X: @prasanna513), Ankit (@NarangAnkit), Kiran (@ratnapukiran, X: @ratnapukiran), Sriman (@SrimanRatnapu)"
