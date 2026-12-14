@@ -6,6 +6,7 @@
 - Model: `mistralai/Ministral-3-14B-Reasoning-2512`
 - Best-use tracks: `nebius`
 - Team lead: `@prasanna513`
+- **Collaborators:** Prasanna (`@prasanna513`), Ankit (`@NarangAnkit`), Kiran (`@ratnapukiran`, X: `@ratnapukiran`), Sriman (`@SrimanRatnapu`)
 - Branch of the public fork that holds the final code: `tender-gym-mistral`
 
 ## What changed and why
