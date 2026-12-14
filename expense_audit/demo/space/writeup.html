@@ -43,8 +43,9 @@ bottom line of every company with more than 50 employees.</p>
 <h2>Summary</h2>
 <p>We built an environment in which a model audits a month of one employee's card spend against a written expense policy and
 lists every transaction that breaks a rule. Each statement carries planted violations along with look-alikes that the policy
-allows, so the model has to apply the policy as written and cannot simply flag anything that looks unusual. Every answer is
-scored by code against an exact reference, and no AI model is used as a judge at any point in training or evaluation.</p>
+allows, so the model has to apply the policy as written and cannot simply flag anything that looks unusual. <b>Every answer
+is scored by code against an exact reference, and no AI model is used as a judge at any point in training or
+evaluation.</b></p>
 <p>Without training, gpt-oss-20b at low reasoning scores an F1 of 0.48 on statements it has never seen, and the checks it
 misses most often are the two that require comparing records: split purchases and vendor accounts. We collected the model's
 own attempts together with a smaller number from gpt-oss-120b, scored all of them with the same code grader, and trained the
@@ -63,7 +64,7 @@ of the training attempts come from the larger model, so part of this gain is lea
 much. A small model that runs inside the company could read every statement, provided it is accurate and does not bury
 reviewers in false flags.</p>
 <p>The task also has an exact answer, which is the main reason we chose it. A receipt was either reimbursed before or it was
-not, and a meal was either over the cap or it was not. This lets us score every reply with code and no AI judge, so the result
+not, and a meal was either over the cap or it was not. This lets us <b>score every reply with code and no AI judge</b>, so the result
 does not depend on another model's opinion, and it lets anyone generate fresh test statements from a new seed and check our
 numbers.</p>
 
@@ -79,8 +80,8 @@ numbers.</p>
   shares its last four digits with an employee's.</li>
   <li><b>The reference answer:</b> a solver reads the finished statement and applies the rules. A second solver, written
   separately, has to agree with it.</li>
-  <li><b>The score:</b> each finding is a transaction and a rule. Code compares the model's findings with the
-  reference, and the score is the F1 between them. There is no AI judge. A reply with no readable answer scores 0.</li>
+  <li><b>The grader:</b> <b>no AI judge.</b> Each finding is a transaction and a rule. Code compares the model's findings
+  with the reference, and the score is the F1 between them. A reply with no readable answer scores 0.</li>
 </ul>
 
 <h2>Methodology</h2>
@@ -89,7 +90,7 @@ numbers.</p>
   low reasoning finishes its answer and gets it partly wrong, and its attempts at the same statement differ a lot, which is
   what group-based RL needs.</li>
   <li><b>Scored attempts.</b> For 300 training statements we collected 8 attempts each: 6 from gpt-oss-20b (OpenRouter) and 2
-  from gpt-oss-120b (Nebius Token Factory), with reasoning kept. Every attempt is scored by the code grader, with no AI judge involved. Statements where all
+  from gpt-oss-120b (Nebius Token Factory), with reasoning kept. Every attempt is scored by the code grader. Statements where all
   attempts tied were dropped, leaving 287 groups and 2,295 attempts.</li>
   <li><b>Training.</b> Halo offline GRPO, LoRA rank 32 on attention, 2 epochs, 272 steps, 28.5 minutes on one B200 (Modal).</li>
   <li><b>Evaluation.</b> 100 held-out statements from seeds training never used, 3 seeds, temperature 0.6, 4,096 tokens, low
@@ -113,7 +114,7 @@ medium reasoning the untrained model reaches 0.65 on a 60-statement survey, but 
 and runs out of room on 18 of the 60. The trained model reaches 0.76 while writing about 1,460 tokens.</p>
 <p>We made two checks on these numbers. The same untrained model served through OpenRouter scores 0.468, so the baseline does
 not depend on how we served it. Untrained gpt-oss-120b scores 0.88 on the same statements (one seed), which is the level the
-20B model is being pulled towards. All of these scores come from the same code grader, with no AI judge.</p>
+20B model is being pulled towards.</p>
 
 <h2>What did not work</h2>
 <ul>
@@ -136,7 +137,7 @@ not depend on how we served it. Untrained gpt-oss-120b scores 0.88 on the same s
   <li>The split-purchase rule as written also flags a single purchase over the limit. About 2% of reference findings are of
   that kind.</li>
   <li>The statements are synthetic, and a rules engine can check these eight rules. What we show is a small model reading a
-  written policy and applying it, scored exactly by code and not by an AI judge.</li>
+  written policy and applying it, scored exactly.</li>
   <li>We did not measure whether training changed the model on unrelated tasks.</li>
 </ul>
 
